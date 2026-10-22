@@ -612,6 +612,7 @@ GameObject:
   - component: {fileID: 1524412151}
   - component: {fileID: 1524412153}
   - component: {fileID: 1524412154}
+  - component: {fileID: 1524412155}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -658,6 +659,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 56cdbcc2a0f054aa2882d23b0925a08c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+--- !u!114 &1524412155
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1524412150}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7f956980ba004d7080a819db84389ab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelMananger
+  levelRoot: {fileID: 389836524}
+  levelPrefabs: []
 --- !u!1 &1832689052
 GameObject:
   m_ObjectHideFlags: 0
@@ -730,7 +745,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1832689052}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -746,7 +761,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1999445558}
-  - component: {fileID: 1999445559}
   m_Layer: 0
   m_Name: save_test_GO
   m_TagString: Untagged
@@ -769,18 +783,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1999445559
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1999445557}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 24188095943e646b381b92287a4b90b1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GameManagerTest
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -788,8 +790,8 @@ SceneRoots:
   - {fileID: 330585546}
   - {fileID: 410087041}
   - {fileID: 832575519}
+  - {fileID: 1832689055}
   - {fileID: 1524412151}
   - {fileID: 242206540}
   - {fileID: 389836524}
-  - {fileID: 1832689055}
   - {fileID: 1999445558}
