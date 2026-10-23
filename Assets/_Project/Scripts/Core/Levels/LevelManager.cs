@@ -5,9 +5,9 @@ using UnityEngine;
 
 
 
-public class LevelMananger : MonoBehaviour
+public class LevelManager : MonoBehaviour
 {
-    public static LevelMananger Instance {get; private set;}
+    public static LevelManager Instance {get; private set;}
 
     // [Header("Assign in Inspector")]
     [SerializeField] private Transform levelRoot;
@@ -49,7 +49,7 @@ public class LevelMananger : MonoBehaviour
     }
 
 
-    public void PlayLatest()
+    public void PlayLatestLevel()
     {
         StartLevel(HighestUnlocked);
     }
