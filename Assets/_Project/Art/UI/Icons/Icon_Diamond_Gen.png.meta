@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 3a3d63667ee1d46869d57188d41af694
+guid: 302f11ce97a564508bf12595edbceefc
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -5782373066700672596
-    second: Icon_Cash_0
+      213: 3618758474202867960
+    second: Icon_Diamond_Gen_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -128,13 +128,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Icon_Cash_0
+      name: Icon_Diamond_Gen_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1102
-        height: 802
+        width: 1342
+        height: 1124
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -143,8 +143,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ca135880552e0cfa0800000000000000
-      internalID: -5782373066700672596
+      spriteID: 8f8ebc6c8a9683230800000000000000
+      internalID: 3618758474202867960
       vertices: []
       indices: 
       edges: []
@@ -163,7 +163,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Icon_Cash_0: -5782373066700672596
+      Icon_Diamond_Gen_0: 3618758474202867960
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
