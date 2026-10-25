@@ -170,30 +170,36 @@ public class UIManager : MonoBehaviour
 
 
 
-
+    //----------------------------------------------------------------------------------------------------------------------
     public void ShowMenuScreen(GameObject screen)
     {
-        // Menu screens only make sense in the menu.
         if (GameManager.Instance.CurrentState != GameState.MainMenu) return;
         if (screen == null || !menuScreens.Contains(screen)) return;
 
-        CloseMenuScreens();
-        if (homePanel != null) homePanel.SetActive(false);
-        screen.SetActive(true);
+        CloseMenuScreens();                                     // CLOSE ALL THE MENU TABS
+        if (homePanel != null) homePanel.SetActive(false);      // CLOSE THE HOME PANEL AS WELL,
+        screen.SetActive(true);                                 // ONLY ENABLE TARGET TAB
     }
 
+
+    // GET MENUS SCREEN FROM LIST OF SCREENS
     public GameObject GetMenuScreen(int index)
     {
         if (index < 0 || index >= menuScreens.Count) return null;
         return menuScreens[index];
     }
 
+
+    // ON PRESSED BACK 
     public void OnMenuBackPressed()
     {
         CloseMenuScreens();
         if (GameManager.Instance.CurrentState == GameState.MainMenu && homePanel != null)
             homePanel.SetActive(true);
     }
+    //----------------------------------------------------------------------------------------------------------------------
+
+
 
 
 
