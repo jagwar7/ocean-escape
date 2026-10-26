@@ -28,6 +28,8 @@ public class UIManager : MonoBehaviour
     [SerializeField] private GameObject currencyBar;    
     
     [SerializeField] private GameObject settingsButton; 
+    [SerializeField] private GameObject homeButton; 
+    [SerializeField] private GameObject resumeButton; 
     [SerializeField] private GameObject levelBadge;     
 
     [Header("Menu screens (generic registry — core ships it EMPTY)")]
@@ -205,15 +207,18 @@ public class UIManager : MonoBehaviour
 
 
     //----------------------------------------------------------------------------------------------------------------------
+    // ---  SOUND TOGGLE AREA ----
     public void OnMusicToggled(bool on)
     {
         if (AudioManager.Instance != null)
+            Debug.Log($"ON MUSIC TOGGLE BOOL: {on}");
             AudioManager.Instance.SetMusicVolume(on ? 1f : 0f);
     }
 
     public void OnSfxToggled(bool on)
     {
         if (AudioManager.Instance != null)
+            Debug.Log($"ON SFX TOGGLE BOOL: {on}");
             AudioManager.Instance.SetSfxVolume(on ? 1f : 0f);
     }
     //----------------------------------------------------------------------------------------------------------------------
@@ -226,6 +231,7 @@ public class UIManager : MonoBehaviour
 
 
     //----------------------------------------------------------------------------------------------------------------------
+    /// --- PANEL MANAGEMENT ---
     /// <summary>
     /// First, disable all the finance, then enable the targeted panel only.
     /// </summary>
@@ -269,11 +275,7 @@ public class UIManager : MonoBehaviour
             SetActiveIf(menuScreens[i], false);
     }
 
-    private void SetPopup(GameObject popup, bool open)
-    {
-        SetActiveIf(popup, open);
-        UpdateDim();
-    }
+
     //----------------------------------------------------------------------------------------------------------------------
 
 
@@ -284,6 +286,7 @@ public class UIManager : MonoBehaviour
 
 
     //----------------------------------------------------------------------------------------------------------------------
+    /// --- SETTING PANEL AREA ---
     /// <summary>
     /// This function will toggle music and SFX based on the music volume value and SFX volume value.
     /// Then the panel will be activated.
@@ -297,7 +300,33 @@ public class UIManager : MonoBehaviour
             if (sfxToggle != null)
                 sfxToggle.SetIsOnWithoutNotify(AudioManager.Instance.SFX_Volume > 0.001f);
         }
+
         SetPopup(settingsPanel, true);
+
+        // HANDLE HOME AND RESUME BUTTON
+        bool isPaused = GameManager.Instance != null && GameManager.Instance.CurrentState == GameState.Paused;
+        SetActiveIf(homeButton, isPaused);
+        SetActiveIf(resumeButton, isPaused);
+    }
+
+
+    public void OnSettingClosePressed()
+    {
+        if (GameManager.Instance != null && GameManager.Instance.CurrentState == GameState.Paused)
+        {
+            GameManager.Instance.ResumeGame();
+        }
+        else
+        {
+            SetPopup(settingsPanel, false);
+        }
+    }
+
+
+    private void SetPopup(GameObject popup, bool open)
+    {
+        SetActiveIf(popup, open);
+        UpdateDim();
     }
     //----------------------------------------------------------------------------------------------------------------------
 

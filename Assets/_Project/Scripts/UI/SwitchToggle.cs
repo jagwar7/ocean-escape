@@ -1,5 +1,3 @@
-using NUnit.Framework.Internal.Commands;
-using Unity.AppUI.MVVM;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -16,10 +14,15 @@ public class SwitchToggle : MonoBehaviour
 
     private bool lastApplied;
 
-    private void Awake()
+    // private void Awake()
+    // {
+    //     if(toggle == null) toggle = GetComponent<Toggle>();
+    //     lastApplied = !toggle.isOn;
+    // }
+    private void OnEnable()
     {
         if(toggle == null) toggle = GetComponent<Toggle>();
-        lastApplied = !toggle.isOn;
+        lastApplied = !toggle.isOn;        
     }
 
     private void Update()
@@ -27,8 +30,7 @@ public class SwitchToggle : MonoBehaviour
         // IF STATE IS DIFFERENT THEN ONLY APPLY
         if(toggle.isOn != lastApplied)
         {
-            Apply(toggle.isOn);
-            UIManager.Instance.OnMusicToggled(toggle.isOn);
+            Apply(toggle.isOn);            
         }
     }
 
