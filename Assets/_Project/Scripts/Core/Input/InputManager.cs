@@ -37,7 +37,6 @@ public class InputManager : MonoBehaviour
 
     private void Update()
     {
-        Debug.Log("Touchscreen present: " + (Touchscreen.current != null));
 
         if(Touchscreen.current != null)
             UpdateTouch();

@@ -101,14 +101,14 @@ public class UIManager : MonoBehaviour
                 OpenSettingsPanel();
                 break;
 
-            case GameState.LevelComplete:
-                ShowOnly(rewardPanel);
-                SetChrome(currency: true, gear: false, badge: false);
-                break;
-            
             case GameState.LevelPreComplete:
                 ShowOnly(preCompletePanel);
                 SetChrome(currency: true, gear: false, badge: true);
+                break;
+
+            case GameState.LevelComplete:
+                ShowOnly(completePanel);
+                SetChrome(currency: true, gear: false, badge: false);
                 break;
 
             case GameState.LevelFail:

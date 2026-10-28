@@ -55,8 +55,8 @@ public class AudioManager : MonoBehaviour
         AudioSettings savedSetting = SaveSystem.Load(AudioSettingKey, new AudioSettings());
         MusicVolume = Mathf.Clamp01(savedSetting.musicVolume);
         SFX_Volume = Mathf.Clamp01(savedSetting.sfxVolume);
-        Debug.Log($"LOADED MUSIC VOLUME: {MusicVolume}");
-        Debug.Log($"LOADED SFX VOLUME: {SFX_Volume}");
+        // Debug.Log($"LOADED MUSIC VOLUME: {MusicVolume}");
+        // Debug.Log($"LOADED SFX VOLUME: {SFX_Volume}");
         //------------------------------------------------------------------------------------
 
         // ASSIGN SAVED SETTING TO MUSIC SETTING

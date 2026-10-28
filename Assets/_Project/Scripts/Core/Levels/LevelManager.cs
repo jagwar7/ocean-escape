@@ -34,6 +34,7 @@ public class LevelManager : MonoBehaviour
 
     void Awake()
     {
+        ResetProgress(); 
         // SINGLTON LEVEL MANAGER
         if(Instance != null && Instance != this)
         {
@@ -48,6 +49,23 @@ public class LevelManager : MonoBehaviour
 
     }
 
+    private void OnEnable()
+    {
+        EventBus.Subscribe<GameStateChanged>(OnGameStateChanged);        
+    }
+    private void OnDisable()
+    {
+       EventBus.Unsubscribe<GameStateChanged>(OnGameStateChanged);        
+    }
+
+    private void OnGameStateChanged(GameStateChanged e)
+    {
+        if(e.CurrentState == GameState.MainMenu)
+        {
+            ClearLevel();
+            SpawnLevel(HighestUnlocked);
+        }
+    }
 
     public void PlayLatestLevel()
     {
@@ -56,6 +74,7 @@ public class LevelManager : MonoBehaviour
 
     public void StartLevel(int level)
     {
+        Debug.Log($"LEVEL MANAGER: starting level = {level}");
         if(level < 1)
         {
             Debug.LogWarning($"Level Manger: level {level} is not a valid number");
@@ -149,6 +168,7 @@ public class LevelManager : MonoBehaviour
     /// </summary>
     /// <param name="level"></param>
     /// <returns></returns>
+    /// 
     private bool SpawnLevel(int level)
     {
         GameObject prefab = levelPrefabs[(level - 1) % LevelCount];
