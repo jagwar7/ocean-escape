@@ -293,6 +293,8 @@ public class UIManager : MonoBehaviour
     /// </summary>
     private void OpenSettingsPanel()
     {
+        // --- PAUSE THE GAME PLAY ---
+        GameManager.Instance.PauseGame();
         if (AudioManager.Instance != null)
         {
             if (musicToggle != null)
@@ -300,13 +302,15 @@ public class UIManager : MonoBehaviour
             if (sfxToggle != null)
                 sfxToggle.SetIsOnWithoutNotify(AudioManager.Instance.SFX_Volume > 0.001f);
         }
+        
+        bool isPaused = GameManager.Instance != null && GameManager.Instance.CurrentState == GameState.Paused;
 
+        SetActiveIf(homeButton, isPaused);   // ENABLE HOME BUTTON
+        SetActiveIf(resumeButton, isPaused); // ENABLE RESUME BUTTON
         SetPopup(settingsPanel, true);
 
         // HANDLE HOME AND RESUME BUTTON
-        bool isPaused = GameManager.Instance != null && GameManager.Instance.CurrentState == GameState.Paused;
-        SetActiveIf(homeButton, isPaused);
-        SetActiveIf(resumeButton, isPaused);
+
     }
 
 
@@ -334,6 +338,7 @@ public class UIManager : MonoBehaviour
 
 
     //----------------------------------------------------------------------------------------------------------------------
+    /// --- UI TOP BAR CONTORL AREA ----
     /// <summary>
     /// This function will use the shuffle method to toggle the three 
     /// UI Elements such as currency bar, settings button and level badge.
@@ -378,6 +383,7 @@ public class UIManager : MonoBehaviour
     //----------------------------------------------------------------------------------------------------------------------
     /// <summary>
     /// This function is static because it doesn't have any dependency on class property of UI Manager class.
+    /// 
     /// </summary>
     /// <param name="go"></param>
     /// <param name="on"></param>
