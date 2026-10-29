@@ -2,6 +2,10 @@ using UnityEngine;
 
 
 
+// ca-app-pub-3872675585568708~8760517680
+// ca-app-pub-3872675585568708/1553991830
+
+
 [RequireComponent(typeof(RectTransform))]
 public class SafeAreaFitter : MonoBehaviour
 {
