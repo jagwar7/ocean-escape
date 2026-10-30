@@ -72,6 +72,7 @@ public class GameManager : MonoBehaviour
         if(CurrentState == GameState.Playing)
         {
             SetState(GameState.LevelFail);
+            Debug.Log($"GAME MANAGER: GAME STATED: {CurrentState}");
         }
     }
 

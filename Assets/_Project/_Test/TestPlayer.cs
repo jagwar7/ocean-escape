@@ -22,6 +22,12 @@ public class TestPlayer : MonoBehaviour
             Debug.Log($"DETECTED: END TRIGGER");
             if (LevelManager.Instance != null)
                 LevelManager.Instance.CompleteCurrentLevel();
+        }else if (other.CompareTag("Fail"))
+        {
+            if(GameManager.Instance != null)
+            {
+                GameManager.Instance.FailLevel();
+            }
         }
     }
 }
