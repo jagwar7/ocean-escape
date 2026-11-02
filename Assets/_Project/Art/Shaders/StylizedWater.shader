@@ -1,17 +1,3 @@
-// OceanJumper/StylizedWater — v4 (FULL REPLACEMENT)
-// Texture-driven stylised water for URP. Why this replaces the old shader:
-// sine-wave math on a flat plane always tiles into visible rows and blobs.
-// This version takes its surface detail from two seamless painted textures
-// (soft colour blotches + foam streaks) scrolling at different scales and
-// speeds, so the eye never catches a repeating maths pattern.
-//   - Colour: distance gradient — deep blue near the camera, bright
-//     turquoise further out, then REAL scene fog melts the horizon.
-//   - Foam streaks: two scrolling foam layers multiplied together, so white
-//     whitecaps appear only where both layers overlap — broken, irregular.
-//   - Shore foam: scene-depth based (kept from v2) — foam hugs anything
-//     crossing the surface. Needs the URP Asset "Depth Texture" ON.
-//   - Vertex swell: two gentle sine waves move the surface (and stay in
-//     sync with BoatBob) — the SHAPE moves, the DETAIL comes from textures.
 Shader "OceanJumper/StylizedWater"
 {
     Properties
