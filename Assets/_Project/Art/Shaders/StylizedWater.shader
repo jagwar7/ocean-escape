@@ -1,3 +1,21 @@
+// OceanJumper/StylizedWater — v6
+// v6 (2026-11-03, jagwar's final call on the water look): the water
+// surface is STATIC — Swell Height is meant to sit at 0. What the eye
+// reads as "waves" is a texture of painted white CREST STROKES
+// (FoamCrests.png: sparse curved arcs, like the approved reference
+// snapshots) that slowly DRIFTS across the flat surface — the drift
+// is the transition that makes the water feel alive and moving.
+// v5's stretched-smear lines were too weak a change; v6 replaces the
+// foam layer outright with the crest-stroke texture. All other v4
+// property names are unchanged, so existing materials keep every
+// tuned value; _FoamTex now expects the crest texture.
+//   - Colour: distance gradient — deep blue near the camera, bright
+//     turquoise further out, then REAL scene fog melts the horizon.
+//   - Shore foam: scene-depth based (kept from v2) — foam hugs anything
+//     crossing the surface. Needs the URP Asset "Depth Texture" ON.
+//   - Vertex swell: still present but intended at 0 (static surface).
+//     BoatBob no longer syncs to the water; it is the boat's own
+//     small idle motion now.
 Shader "OceanJumper/StylizedWater"
 {
     Properties
@@ -10,8 +28,8 @@ Shader "OceanJumper/StylizedWater"
         _BlotchScale  ("Blotch Tile Size (m)", Float) = 46
         _BlotchAmount ("Blotch Amount", Range(0, 1))  = 0.5
 
-        _FoamTex      ("Foam Streak Texture", 2D)     = "black" {}
-        _FoamTileSize ("Foam Tile Size (m)", Float)   = 26
+        _FoamTex      ("Wave Crest Texture", 2D)      = "black" {}
+        _FoamTileSize ("Foam Tile Size (m)", Float)   = 30
         _FoamAmount   ("Foam Amount", Range(0, 1))    = 0.55
         _ScrollSpeed  ("Scroll Speed", Range(0, 1))   = 0.35
 
@@ -124,20 +142,29 @@ Shader "OceanJumper/StylizedWater"
                 float shade = lerp(1.0, 0.76 + blotch * 1.15, _BlotchAmount);
                 col *= shade;
 
-                // --- Foam streaks: two scrolling layers, multiplied ---
-                // Whitecaps appear where both layers are bright at once —
-                // that intersection is irregular and constantly changing.
-                float2 fuv1 = IN.positionWS.xz / _FoamTileSize + float2(t * 0.016, t * 0.006) * _ScrollSpeed;
-                float2 fuv2 = IN.positionWS.xz / (_FoamTileSize * 0.61) + float2(-t * 0.011, -t * 0.017) * _ScrollSpeed;
-                float f1 = SAMPLE_TEXTURE2D(_FoamTex, sampler_FoamTex, fuv1).r;
-                float f2 = SAMPLE_TEXTURE2D(_FoamTex, sampler_FoamTex, fuv2).r;
-                float streakField = f1 * f2 * 5.0;
-                half streakCut = lerp(1.15, 0.35, _FoamAmount); // lower cut = more foam
-                half streaks = smoothstep(streakCut, streakCut + 0.3, streakField);
-                // Streaks live in the near/mid field; far water stays clean
-                // so the fog melt at the horizon is uninterrupted.
-                streaks *= 1.0 - smoothstep(45.0, 85.0, IN.viewDepth);
-                half foam = streaks;
+                // --- Wave crest lines: painted strokes on a flat surface ---
+                // The crest texture holds the wave strokes. One sample
+                // drifts slowly AWAY from the boat, toward the horizon
+                // (+Z offset over time = pattern travels to -Z): the
+                // visible sea is BEHIND the boat, so water must stream
+                // away from the viewer, like a wake side — drifting it
+                // toward the camera reads as water flowing INTO the boat.
+                // A second, larger sample of the same texture varies the
+                // strength so the field never looks stamped or uniform.
+                float2 cuv = IN.positionWS.xz / _FoamTileSize
+                           + float2(t * 0.004, t * 0.014) * _ScrollSpeed;
+                float crest = SAMPLE_TEXTURE2D(_FoamTex, sampler_FoamTex, cuv).r;
+                float2 cuv2 = IN.positionWS.xz / (_FoamTileSize * 2.7)
+                            + float2(-t * 0.002, t * 0.006) * _ScrollSpeed;
+                float vary = SAMPLE_TEXTURE2D(_FoamTex, sampler_FoamTex, cuv2).r;
+                crest *= 0.7 + 0.6 * vary;
+                half lineCut = lerp(0.9, 0.25, _FoamAmount); // Foam Amount = how many crests show
+                half lines = smoothstep(lineCut, lineCut + 0.25, crest);
+                // Band: crests live in the MID field — none under the
+                // camera, none at the horizon (matches the references).
+                lines *= smoothstep(6.0, 18.0, IN.viewDepth);
+                lines *= 1.0 - smoothstep(45.0, 85.0, IN.viewDepth);
+                half foam = lines;
 
                 // --- Shore foam (scene depth, as v2) ---
                 float2 screenUV = IN.positionCS.xy / _ScaledScreenParams.xy;
