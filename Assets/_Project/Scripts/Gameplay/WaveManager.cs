@@ -20,14 +20,16 @@ public class WaveManager : MonoBehaviour
             // SPAWN WAVES
             WaveConfig waveConfig = GetWaveConfig();
             if(waveConfig == null || currentSpawnedEnemyIndex >= waveConfig.waveEnemies.Count) return;
-
-            if (!hasInitialEnemySpawnned)
+            
+            Debug.Log(SpawnInitialEnemies());
+            if (!SpawnInitialEnemies())
             {
-                SpawnInitialEnemies();
+                Debug.Log("Initial Enemy Spawn Failed");
             }
             else
             {   
                 SpawnRestEnemies();
+                Debug.Log("Rest Enemy Spawned");
             }
         }
     }
@@ -121,23 +123,30 @@ public class WaveManager : MonoBehaviour
     /// This function will spawn three enemies for initial enemy setup just after the gameplay starts.
     /// Current enemy pointer index will be upgraded for future tracking
     /// </summary>
-    private void SpawnInitialEnemies()
+    private bool SpawnInitialEnemies()
     {
         WaveConfig waveConfig = GetWaveConfig();
-        if(waveConfig == null) return;
+        if(waveConfig == null) return false;
 
         // SPAWN INITAL 3 ENEMY
         if(waveConfig.waveEnemies.Count >= 3)
         {
             for(int i = 0; i<waveConfig.waveEnemies.Count; i++)
             {
-                if (!SpawnBoat(waveConfig.waveEnemies[currentSpawnedEnemyIndex++]))
+                if (!SpawnBoat(waveConfig.waveEnemies[currentSpawnedEnemyIndex]))
                 {
-                    hasInitialEnemySpawnned = false;
+                    return false;
+                }else
+                {
+                    currentSpawnedEnemyIndex++;
                 }
             }
         }
-        hasInitialEnemySpawnned = true;
+        else
+        {
+            return false;
+        }
+        return true;
     }
     //------------------------------------------------------------------------------------------------------------------------------------
 
