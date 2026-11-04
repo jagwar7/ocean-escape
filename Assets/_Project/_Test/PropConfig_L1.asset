@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67d4bd472b952446599a4eef746663ec, type: 3}
+  m_Name: PropConfig_L1
+  m_EditorClassIdentifier: Assembly-CSharp::PropConfig
+  propRules:
+  - propPrefab: {fileID: 2792927592599719452, guid: 329152d91ec7746ffa2ec9065ae277cd, type: 3}
+    propSide: 2
+    maxLeft: 30
+    minLeft: 15
+    maxRight: -15
+    minRight: -30
+  - propPrefab: {fileID: 5261354783964160380, guid: 0c392a12682614b22b9513b20416f7c0, type: 3}
+    propSide: 2
+    maxLeft: 30
+    minLeft: 15
+    maxRight: -15
+    minRight: -30

@@ -8,7 +8,8 @@ public class LevelManager : MonoBehaviour
 {
     public static LevelManager Instance { get; private set; }
 
-    // [Header("Assign in Inspector")]
+    [Header("LEVEL CONFIG SETUP")]
+    [Tooltip("Drag and drop LevelConfig scriptable objects here in the order you want them to be played.")]
     [SerializeField] private List<LevelConfig> levelConfigs = new List<LevelConfig>();
 
     public int CurrentLevel { get; private set; }
@@ -17,8 +18,6 @@ public class LevelManager : MonoBehaviour
     public int LevelCount => levelConfigs.Count;
     public bool HasNextLevel => CurrentLevel >= 1 && LevelCount > 0;
 
-    // The config of the level currently applied in the scene.
-    // WaveManager reads its waves from here during Playing.
     public LevelConfig CurrentConfig { get; private set; }
 
 
