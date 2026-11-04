@@ -1,4 +1,3 @@
-
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -7,20 +6,19 @@ using UnityEngine;
 
 public class LevelManager : MonoBehaviour
 {
-    public static LevelManager Instance {get; private set;}
+    public static LevelManager Instance { get; private set; }
 
-    // [Header("Assign in Inspector")]
-    [SerializeField] private Transform levelRoot;
-    [SerializeField] private List<GameObject> levelPrefabs = new List<GameObject>();
+    [Header("LEVEL CONFIG SETUP")]
+    [Tooltip("Drag and drop LevelConfig scriptable objects here in the order you want them to be played.")]
+    [SerializeField] private List<LevelConfig> levelConfigs = new List<LevelConfig>();
 
-    public int CurrentLevel {get; private set;}
-    public int HighestUnlocked {get; private set;}
+    public int CurrentLevel { get; private set; }
+    public int HighestUnlocked { get; private set; }
     public int CompletedLevelCount => HighestUnlocked - 1;
-    public int LevelCount => levelPrefabs.Count;
+    public int LevelCount => levelConfigs.Count;
     public bool HasNextLevel => CurrentLevel >= 1 && LevelCount > 0;
 
-
-    private GameObject _currentInstance;
+    public LevelConfig CurrentConfig { get; private set; }
 
 
     [Serializable]
@@ -34,9 +32,9 @@ public class LevelManager : MonoBehaviour
 
     void Awake()
     {
-        ResetProgress(); 
+        ResetProgress();
         // SINGLTON LEVEL MANAGER
-        if(Instance != null && Instance != this)
+        if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
             return;
@@ -51,19 +49,19 @@ public class LevelManager : MonoBehaviour
 
     private void OnEnable()
     {
-        EventBus.Subscribe<GameStateChanged>(OnGameStateChanged);        
+        EventBus.Subscribe<GameStateChanged>(OnGameStateChanged);
     }
     private void OnDisable()
     {
-       EventBus.Unsubscribe<GameStateChanged>(OnGameStateChanged);        
+        EventBus.Unsubscribe<GameStateChanged>(OnGameStateChanged);
     }
 
     private void OnGameStateChanged(GameStateChanged e)
     {
-        if(e.CurrentState == GameState.MainMenu)
+        if (e.CurrentState == GameState.MainMenu)
         {
             ClearLevel();
-            SpawnLevel(HighestUnlocked);
+            ApplyLevel(HighestUnlocked);
         }
     }
 
@@ -75,16 +73,16 @@ public class LevelManager : MonoBehaviour
     public void StartLevel(int level)
     {
         Debug.Log($"LEVEL MANAGER: starting level = {level}");
-        if(level < 1)
+        if (level < 1)
         {
             Debug.LogWarning($"Level Manger: level {level} is not a valid number");
             return;
         }
-        if(LevelCount == 0)
+        if (LevelCount == 0)
         {
-            Debug.LogWarning($"Level Manger: no level prefab assigned in the inspector");
+            Debug.LogWarning($"Level Manger: no level configs assigned in the inspector");
         }
-        if(level > HighestUnlocked)
+        if (level > HighestUnlocked)
         {
             Debug.LogWarning($"Level Manger: level is locked");
         }
@@ -94,12 +92,12 @@ public class LevelManager : MonoBehaviour
 
     public void RestartLevel()
     {
-        if(CurrentLevel == 0) return;
+        if (CurrentLevel == 0) return;
         BeginLevel(CurrentLevel);
     }
     public void LoadNextLevel()
     {
-        if(!HasNextLevel) return;
+        if (!HasNextLevel) return;
         BeginLevel(CurrentLevel + 1);
     }
 
@@ -109,12 +107,12 @@ public class LevelManager : MonoBehaviour
     /// </summary>
     public void CompleteCurrentLevel()
     {
-        if(CurrentLevel == 0) return;
-        if(GameManager.Instance == null || GameManager.Instance.CurrentState != GameState.Playing) return;
+        if (CurrentLevel == 0) return;
+        if (GameManager.Instance == null || GameManager.Instance.CurrentState != GameState.Playing) return;
 
         int finished = CurrentLevel;
 
-        if(finished == HighestUnlocked)
+        if (finished == HighestUnlocked)
         {
             HighestUnlocked = finished + 1;
             SaveSystem.Save(LevelProgressKey, new LevelProgress
@@ -144,7 +142,7 @@ public class LevelManager : MonoBehaviour
 
     private void BeginLevel(int level)
     {
-        if (!SpawnLevel(level)) return;
+        if (!ApplyLevel(level)) return;
 
         GameManager gm = GameManager.Instance;
         if (gm == null) return;
@@ -164,27 +162,34 @@ public class LevelManager : MonoBehaviour
 
 
     /// <summary>
-    /// spawn current level and broadcast for the listeners
+    /// apply the config of the given level via SpawnManager and broadcast for the listeners
     /// </summary>
     /// <param name="level"></param>
     /// <returns></returns>
-    /// 
-    private bool SpawnLevel(int level)
+    ///
+    private bool ApplyLevel(int level)
     {
-        GameObject prefab = levelPrefabs[(level - 1) % LevelCount];
-        if (prefab == null)
+        if (LevelCount == 0)
         {
-            Debug.LogWarning($"LevelManager: prefab slot for level {level} is empty.");
+            Debug.LogWarning("LevelManager: no level configs assigned in the Inspector.");
             return false;
         }
-        if (levelRoot == null)
+
+        LevelConfig config = levelConfigs[(level - 1) % LevelCount];
+        if (config == null)
         {
-            Debug.LogWarning("LevelManager: LevelRoot is not assigned in the Inspector.");
+            Debug.LogWarning($"LevelManager: config slot for level {level} is empty.");
+            return false;
+        }
+        if (SpawnManager.Instance == null)
+        {
+            Debug.LogWarning("LevelManager: SpawnManager is missing from the scene.");
             return false;
         }
 
         ClearLevel();   // CLEAR EXISTING LEVEL
-        _currentInstance = Instantiate(prefab, levelRoot);
+        SpawnManager.Instance.Apply(config);
+        CurrentConfig = config;
         CurrentLevel = level;
         EventBus.Broadcast(new LevelLoaded(level));
         return true;
@@ -192,15 +197,13 @@ public class LevelManager : MonoBehaviour
 
 
     /// <summary>
-    /// it will destroy current level, which is definitely necessary to move to another level
+    /// clear everything the current level spawned (via SpawnManager)
     /// </summary>
     private void ClearLevel()
     {
-        if (_currentInstance != null)
-        {
-            Destroy(_currentInstance);
-            _currentInstance = null;
-        }
+        if (SpawnManager.Instance != null)
+            SpawnManager.Instance.Clear();
+        CurrentConfig = null;
     }
 
 
