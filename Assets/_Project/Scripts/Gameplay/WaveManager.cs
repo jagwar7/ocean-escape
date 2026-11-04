@@ -5,32 +5,30 @@ using UnityEngine;
 public class WaveManager : MonoBehaviour
 {
     [Tooltip("This list will keep track of current enemy boats")]
-    public readonly List<ObjectTracker> currentWaveTracker = new List<ObjectTracker>();
+    public readonly List<ObjectTracker> spawnedEnemyTracker = new List<ObjectTracker>();
 
     public float spawnBehindOffset = 75f;
     public float sidePosistionOffset = 30f; // SPAWN LEFT OR RIGHT SIDE
-    private int currentWaveIndex = 0;
+    private int currentSpawnedEnemyIndex = 0;
     private bool activateSpawn = false;
-    private float waveTimer = 0f;
-
+    private bool hasInitialEnemySpawnned = false;
 
     private void Update()
     {
-        if (activateSpawn && currentWaveTracker.Count == 0)
+        if (activateSpawn && spawnedEnemyTracker.Count == 0)
         {
             // SPAWN WAVES
             WaveConfig waveConfig = GetWaveConfig();
-            if(waveConfig == null || currentWaveIndex >= waveConfig.waves.Count) return;
-            waveTimer += Time.deltaTime;
-            if(waveTimer  >= waveConfig.waves[currentWaveIndex].delayBeforeWave)
+            if(waveConfig == null || currentSpawnedEnemyIndex >= waveConfig.waveEnemies.Count) return;
+
+            if (!hasInitialEnemySpawnned)
             {
-                waveTimer = 0;
-                SpawnCurrentWave();
+                SpawnInitialEnemies();
             }
-        }
-        else
-        {
-            waveTimer = 0;
+            else
+            {   
+                SpawnRestEnemies();
+            }
         }
     }
 
@@ -85,30 +83,61 @@ public class WaveManager : MonoBehaviour
 
     //------------------------------------------------------------------------------------------------------------------------------------
     /// <summary>
-    /// This function will spawn all the enemy boats of the current wave.
-    /// Then it will increase the current wave index.
-    /// 
+    /// This function will spawn a new enemy if enemy tracker has less than three enemies. 
+    /// It's mean if current level has less than three enemy it will spawn another enemy from enemy config list
     /// </summary>
-    public void SpawnCurrentWave()
+    public void SpawnRestEnemies()
     {
         WaveConfig currentLevelWaveConfig = GetWaveConfig();
         if(currentLevelWaveConfig == null) return;
 
         // IF NO THERE IS NO ENEMY IN CURRENT WAVE --> SPAWN NEW WAVE
-        if(currentWaveTracker.Count <= 0) 
+        if(spawnedEnemyTracker.Count < 3) 
         {
-            List<Wave> currentWaves = currentLevelWaveConfig.waves;
-            if(currentWaves.Count<=0) return;                           // IF NO WAVES
-            if(currentWaveIndex >= currentWaves.Count) return;          // IF WAVE INDEX EXCEED
-            Wave currentWave = currentWaves[currentWaveIndex];
+            List<WaveEnemy> waveEnemies = currentLevelWaveConfig.waveEnemies;
+            if(waveEnemies.Count<=0) return;                                   // IF NO ENEMIES
+
+            if(currentSpawnedEnemyIndex >= waveEnemies.Count) return;          // IF WAVE INDEX EXCEED
+
+            WaveEnemy currentEnemy = waveEnemies[currentSpawnedEnemyIndex];
+            if(currentEnemy == null) return;
+
+            SpawnBoat(currentEnemy);
             
-            for(int j = 0; j<currentWave.enemyBoats.Count; j++)
-            {
-                WaveEntry enemyEntry = currentWave.enemyBoats[j];
-                SpawnBoat(enemyEntry.EnemyPrefab, enemyEntry.prefabId);
-            }
-            currentWaveIndex++; // INCREASE WAVE INDEX AFTER SPAWNNING ALL THE ENEMIES 
+            currentSpawnedEnemyIndex++; // INCREASE SPAWNEED ENEMY INDEX TO TRACK THE LAST SPAWNNED ENEMY
         }
+    }
+    //------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+    //------------------------------------------------------------------------------------------------------------------------------------
+    /// <summary>
+    /// This function will spawn three enemies for initial enemy setup just after the gameplay starts.
+    /// Current enemy pointer index will be upgraded for future tracking
+    /// </summary>
+    private void SpawnInitialEnemies()
+    {
+        WaveConfig waveConfig = GetWaveConfig();
+        if(waveConfig == null) return;
+
+        // SPAWN INITAL 3 ENEMY
+        if(waveConfig.waveEnemies.Count >= 3)
+        {
+            for(int i = 0; i<waveConfig.waveEnemies.Count; i++)
+            {
+                if (!SpawnBoat(waveConfig.waveEnemies[currentSpawnedEnemyIndex++]))
+                {
+                    hasInitialEnemySpawnned = false;
+                }
+            }
+        }
+        hasInitialEnemySpawnned = true;
     }
     //------------------------------------------------------------------------------------------------------------------------------------
 
@@ -125,17 +154,18 @@ public class WaveManager : MonoBehaviour
     /// </summary>
     /// <param name="boatPrefab"></param>
     /// <param name="trackerId"></param>
-    private void SpawnBoat(GameObject boatPrefab, int trackerId)
+    private bool SpawnBoat(WaveEnemy waveEnemy)
     {   
-        if(PlayerBoatMotor.Current == null) return;
+        if(PlayerBoatMotor.Current == null) return false;
 
         //PLAYER BOAT'S Z AND X POSITOINS
         float playerBoatPosZ = PlayerBoatMotor.Current.transform.position.z - spawnBehindOffset;
         int randomX = Random.Range(1,3);
         float boatRandomPosX = PlayerBoatMotor.Current.transform.position.x - (randomX == 1? sidePosistionOffset : -sidePosistionOffset);
-        GameObject spawnnedBoat = Instantiate(boatPrefab);
+        GameObject spawnnedBoat = Instantiate(waveEnemy.EnemyPrefab);
         spawnnedBoat.transform.position = new Vector3(boatRandomPosX, 0, playerBoatPosZ);
-        AddEnemyToTracker(spawnnedBoat, trackerId);   //ADD TO TRACKER
+        AddEnemyToTracker(spawnnedBoat, waveEnemy.prefabId);   //ADD TO TRACKER
+        return true;
     }
     //------------------------------------------------------------------------------------------------------------------------------------
 
@@ -151,17 +181,17 @@ public class WaveManager : MonoBehaviour
     /// </summary>
     /// <param name="id"></param>
     // REMOVE ENEMY FROM TRACKER ON DEATH OF ENEMY
-    private void RemoveEnemyFromTracker(int id)
+    private bool RemoveEnemyFromTracker(int id)
     {
-       for(int i = 0; i<currentWaveTracker.Count; i++)
+       for(int i = 0; i<spawnedEnemyTracker.Count; i++)
         {
-            if(currentWaveTracker[i].objectId == id)
+            if(spawnedEnemyTracker[i].objectId == id)
             {
-                currentWaveTracker.RemoveAt(i);
-                return;
+                spawnedEnemyTracker.RemoveAt(i);
+                return true;
             }
         }
-       
+        return false;
     }
 
     void OnEnemyDied(EnemyDied e)
@@ -171,7 +201,7 @@ public class WaveManager : MonoBehaviour
 
     private void AddEnemyToTracker(GameObject spawnnedBoatRef, int id)
     {
-        currentWaveTracker.Add(new ObjectTracker(spawnnedBoatRef, id));
+        spawnedEnemyTracker.Add(new ObjectTracker(spawnnedBoatRef, id));
         spawnnedBoatRef.GetComponent<EnemyBoat>().Init(id);
     }
     //------------------------------------------------------------------------------------------------------------------------------------
@@ -185,15 +215,15 @@ public class WaveManager : MonoBehaviour
     private void CleanupEnemies()
     {
         activateSpawn = false;
-        for(int i = 0; i<currentWaveTracker.Count; i++)
+        for(int i = 0; i<spawnedEnemyTracker.Count; i++)
         {
-            if(currentWaveTracker[i].gameObject != null)
+            if(spawnedEnemyTracker[i].gameObject != null)
             {
-                Destroy(currentWaveTracker[i].gameObject);
+                Destroy(spawnedEnemyTracker[i].gameObject);
             }
         }
-        currentWaveTracker.Clear();
-        currentWaveIndex = 0;
+        spawnedEnemyTracker.Clear();
+        currentSpawnedEnemyIndex = 0;
     }
 
     private WaveConfig GetWaveConfig()
