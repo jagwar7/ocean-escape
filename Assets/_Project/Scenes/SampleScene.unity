@@ -1463,8 +1463,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RearChaseCamera
   boat: {fileID: 0}
-  forwardDistance: 2.5
-  height: 3.5
+  forwardDistance: 6
+  height: 4.5
   lookBackDistance: 9
   lookHeight: 0.9
 --- !u!1 &335904071
@@ -5673,7 +5673,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaveManagerX
   spawnBehindOffset: 75
-  sidePosistionOffset: 30
+  slotPositions:
+  - laneOffset: -5
+    distanceOffset: 22
+  - laneOffset: 0
+    distanceOffset: 15
+  - laneOffset: 5
+    distanceOffset: 22
 --- !u!1001 &1541581340
 PrefabInstance:
   m_ObjectHideFlags: 0

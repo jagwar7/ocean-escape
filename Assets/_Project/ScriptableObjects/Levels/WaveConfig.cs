@@ -1,27 +1,21 @@
 using System.Collections.Generic;
-using UnityEditor.Build.Content;
 using UnityEngine;
 
 
 
 [System.Serializable]
-public class WaveEntry
+public class WaveEnemy
 {
     public GameObject EnemyPrefab;
     public int prefabId;
-    public int count;
+    public int count; // NUMBER OF COPY OF THIS ENEMY TO SPAWN IN THIS WAVE
+    public float spawnDelay;
 }
 
-[System.Serializable]
-public class Wave
-{
-    public List<WaveEntry> enemyBoats = new List<WaveEntry>();
-    public float delayBeforeWave = 2f;
-}
 
 
 [CreateAssetMenu(fileName="WaveConfig", menuName ="Ocean Escape/Wave Config")]
 public class WaveConfig : ScriptableObject
 {
-    public List<Wave> waves = new List<Wave>();
+    public List<WaveEnemy> waveEnemies = new List<WaveEnemy>();
 }

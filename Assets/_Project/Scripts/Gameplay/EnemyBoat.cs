@@ -241,19 +241,18 @@ public class EnemyBoat : MonoBehaviour
         Vector3 myPos = transform.position;
 
 
-        float sway = Mathf.Sin(Time.time * swaySpeed + _swaySeed) * swayAmount;
+        float sway = Mathf.Sin(Time.time * swaySpeed + _swaySeed) * swayAmount; // LEFT RIGHT SWING
         float targetX = _player.position.x + laneOffset + sway;
         float targetZ = _player.position.z - slotDistance;
 
-        float dz = targetZ - myPos.z;
-        float speed = playerSpeed + Mathf.Clamp(dz * 1.2f, -3f, catchUpBonus);
+        float dz = targetZ - myPos.z;                                           // DISTANCE - Z
+        float speed = playerSpeed + Mathf.Clamp(dz * 1.2f, -3f, catchUpBonus);  
         speed = Mathf.Max(0f, speed);
 
 
         float newX = Mathf.Lerp(myPos.x, targetX, 1.5f * Time.deltaTime);
 
         transform.position = new Vector3(newX, 0f, myPos.z + speed * Time.deltaTime);
-
         transform.rotation = Quaternion.identity;
     }
     // ------------------------------------------------------------------------------------------------
