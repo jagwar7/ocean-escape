@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using UnityEditor.Build.Content;
 using UnityEngine;
 
 
@@ -9,7 +8,7 @@ public class WaveEnemy
 {
     public GameObject EnemyPrefab;
     public int prefabId;
-    public int count;
+    public int count; // NUMBER OF COPY OF THIS ENEMY TO SPAWN IN THIS WAVE
     public float spawnDelay;
 }
 
