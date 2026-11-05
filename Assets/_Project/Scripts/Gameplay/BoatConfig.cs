@@ -3,7 +3,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(fileName ="Boat Config", menuName ="OceanEscape/BoatConfig")]
+[CreateAssetMenu(fileName ="BoatConfig", menuName ="Ocean Escape/Boat Config")]
 public class BoatConfig : ScriptableObject
 {   
 
