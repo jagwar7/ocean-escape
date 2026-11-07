@@ -30,12 +30,12 @@ public class Health : MonoBehaviour
         if (CurrentHealth <= 0f)
         {
             IsDead = true;
-            OnDied?.Invoke();    
+            OnDied?.Invoke();    // BROADCAST ON DEATH
         }
     }
 
 
-    // until ResetHealth - reviving is a decision, not a side effect.
+    // HEAL HEALTH
     public void Heal(float amount)
     {
         if (IsDead) return;

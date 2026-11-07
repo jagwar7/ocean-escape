@@ -12,4 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5da456e799754f319622bfddf3c367b, type: 3}
   m_Name: BoatConfig_L1_B1
   m_EditorClassIdentifier: Assembly-CSharp::BoatConfig
-  crews: []
+  crews:
+  - piratePrefab: {fileID: 1603518872977389122, guid: b43ecc073b18844cf81bc631a3b14c07, type: 3}
+    role: 0
+  - piratePrefab: {fileID: 1603518872977389122, guid: b43ecc073b18844cf81bc631a3b14c07, type: 3}
+    role: 1
+  - piratePrefab: {fileID: 1603518872977389122, guid: b43ecc073b18844cf81bc631a3b14c07, type: 3}
+    role: 1
+  - piratePrefab: {fileID: 1603518872977389122, guid: b43ecc073b18844cf81bc631a3b14c07, type: 3}
+    role: 1

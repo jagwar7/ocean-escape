@@ -103,6 +103,7 @@ public class EnemyBoat : MonoBehaviour
             pirateObj.transform.SetParent(seats[i], false);
             pirateObj.transform.localPosition = Vector3.zero;
             pirateObj.transform.localRotation = Quaternion.identity;
+            Debug.Log(name + ": spawned pirate '" + crew.piratePrefab.name + "' at seat " + i, this);
             //------------------------------------------------------------
 
             EnemyPirate pirate = pirateObj.GetComponent<EnemyPirate>();

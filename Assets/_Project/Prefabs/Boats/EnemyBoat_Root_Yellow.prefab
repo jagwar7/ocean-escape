@@ -83,8 +83,12 @@ MonoBehaviour:
   catchUpBonus: 7
   swayAmount: 0.6
   swaySpeed: 0.7
-  boatConfig: {fileID: 0}
-  seats: []
+  boatConfig: {fileID: 11400000, guid: 10db4c9a7d61645debbf4fc554be0944, type: 2}
+  seats:
+  - {fileID: 7009095352311905628}
+  - {fileID: 2783142186918670801}
+  - {fileID: 1214227947419462722}
+  - {fileID: 6275296792726932743}
 --- !u!114 &768895303673047551
 MonoBehaviour:
   m_ObjectHideFlags: 0
