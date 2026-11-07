@@ -15,9 +15,3 @@ MonoBehaviour:
   crews:
   - piratePrefab: {fileID: 1603518872977389122, guid: b43ecc073b18844cf81bc631a3b14c07, type: 3}
     role: 0
-  - piratePrefab: {fileID: 1603518872977389122, guid: b43ecc073b18844cf81bc631a3b14c07, type: 3}
-    role: 1
-  - piratePrefab: {fileID: 1603518872977389122, guid: b43ecc073b18844cf81bc631a3b14c07, type: 3}
-    role: 1
-  - piratePrefab: {fileID: 1603518872977389122, guid: b43ecc073b18844cf81bc631a3b14c07, type: 3}
-    role: 1
