@@ -5852,11 +5852,11 @@ MonoBehaviour:
   spawnBehindOffset: 75
   slotPositions:
   - laneOffset: -5
-    distanceOffset: 25
+    distanceOffset: 18
   - laneOffset: 0
-    distanceOffset: 15
+    distanceOffset: 10
   - laneOffset: 5
-    distanceOffset: 25
+    distanceOffset: 22
 --- !u!1001 &1541581340
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6392,6 +6392,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy_Pirate_Root
       objectReference: {fileID: 0}
+    - target: {fileID: 1603518872977389122, guid: b43ecc073b18844cf81bc631a3b14c07, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3621062962972911672, guid: b43ecc073b18844cf81bc631a3b14c07, type: 3}
+      propertyPath: pirateConfig
+      value: 
+      objectReference: {fileID: 11400000, guid: b9bcb02ab707d4d348e07e624e38e0ee, type: 2}
     - target: {fileID: 5858093098188406181, guid: b43ecc073b18844cf81bc631a3b14c07, type: 3}
       propertyPath: m_LocalPosition.x
       value: -24.973827

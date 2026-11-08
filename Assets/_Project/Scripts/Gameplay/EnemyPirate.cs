@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 
+
 public class EnemyPirate : MonoBehaviour
 {
     
@@ -24,6 +25,9 @@ public class EnemyPirate : MonoBehaviour
     // COMPONENTS RELATED TO PIRATE
     private EnemyBoat boat;
     private Health health;
+    public PirateConfig pirateConfig;
+    public HandState handState{get; private set;}
+    public int HandValue => handState == HandState.Right ? 1 : 0;
     // ————————————————————————————————————————————————————————————————————————
 
 
@@ -33,9 +37,14 @@ public class EnemyPirate : MonoBehaviour
     // STATE MACHINE 
     private EnemyFSM stateMachince;
     private Dictionary<PirateState, IState> states; 
-    [SerializeField] private PirateState currentPirateState = PirateState.Idle;
+    [SerializeField] public PirateState currentPirateState = PirateState.Idle;
     // ————————————————————————————————————————————————————————————————————————
 
+
+
+    // ————————————————————————————————————————————————————————————————————————
+    // SHOOTING INFROMAITONS
+    public event Action OnShotFired;
 
 
 
@@ -44,8 +53,8 @@ public class EnemyPirate : MonoBehaviour
         health = GetComponent<Health>();
         states = new Dictionary<PirateState, IState>
         {
-            {PirateState.Idle, new PirateIdleState(this)},
-            {PirateState.Shooting, new PirateShootingState(this)},
+            {PirateState.Idle, new PirateIdleState(this, pirateConfig)},
+            {PirateState.Shooting, new PirateShootingState(this, pirateConfig)},
             {PirateState.Dead, new PirateDeadState(this)},
         };
 
@@ -81,10 +90,11 @@ public class EnemyPirate : MonoBehaviour
 
 
     // WILL BE CALLED BY BOAT BASED ON BOAT CONFIG -----
-    public void Init(EnemyBoat owner, PirateRole role)
+    public void Init(EnemyBoat owner, PirateRole role, HandState handState)
     {
         boat = owner;
         Role = role;
+        this.handState = handState;
     }
 
 
@@ -94,6 +104,11 @@ public class EnemyPirate : MonoBehaviour
     }
 
 
+
+    public bool IsBoatAttacking()
+    {
+        return boat != null && boat.CurrentState == BoatState.Attack;
+    }
 
 
     // ————————————————————————————————————————————————————————————————————————
@@ -108,7 +123,7 @@ public class EnemyPirate : MonoBehaviour
         ChangeState(next);
     }
 
-    private void ChangeState(PirateState nextState)
+    public void ChangeState(PirateState nextState)
     {
         if(nextState == currentPirateState) return;
 
@@ -120,12 +135,21 @@ public class EnemyPirate : MonoBehaviour
 
 
 
+    // ————————————————————————————————————————————————————————————————————————
+    // CHARACTER FUNCTIONALITIES
+    public void TryShoot()
+    {
+        if(!IsAlive) return;
+        OnShotFired?.Invoke();
+    }
+
 
     public void Die()
     {
         if (!IsAlive) return;
         IsAlive = false;
         if (boat != null) boat.OnPirateDied(this);
-        EvaluateState(BoatState.Dead);
+        EvaluateState(BoatState.Dead);  // SET BOAT AS DEAD
+        ChangeState(PirateState.Dead); // SET PIRATE DEAD
     }
 }

@@ -12,6 +12,8 @@ GameObject:
   - component: {fileID: 3621062962972911672}
   - component: {fileID: 5884970511375798469}
   - component: {fileID: 4183462447273445567}
+  - component: {fileID: 5838103850397590857}
+  - component: {fileID: 7547535143310945770}
   m_Layer: 0
   m_Name: Enemy_Pirate_Root
   m_TagString: Untagged
@@ -47,6 +49,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 62fba322ed9f847d6adf8a0a9b48a7a6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyPirate
+  pirateConfig: {fileID: 11400000, guid: b9bcb02ab707d4d348e07e624e38e0ee, type: 2}
   currentPirateState: 0
 --- !u!114 &5884970511375798469
 MonoBehaviour:
@@ -78,12 +81,59 @@ CapsuleCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 2
   m_Radius: 0.27
   m_Height: 1.8
   m_Direction: 1
   m_Center: {x: 0, y: 0.89, z: 0}
+--- !u!114 &5838103850397590857
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1603518872977389122}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5dc68365046bf42f2b453cb597336bda, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RagdollController
+  destroyAfterSecond: 5
+  ragdollBodies:
+  - {fileID: 6386663985815744939}
+  - {fileID: 6386663985815744939}
+  - {fileID: 1797172707202268723}
+  - {fileID: 1172160049478799657}
+  - {fileID: 9200505228396403955}
+  - {fileID: 3847813036027813061}
+  - {fileID: 3383739520881128906}
+  - {fileID: 8808135093861923238}
+  - {fileID: 595547214826814553}
+  - {fileID: 9150537575906100354}
+  ragdollColliders:
+  - {fileID: 2092669063957058612}
+  - {fileID: 9003907834423490276}
+  - {fileID: 1041735069716484164}
+  - {fileID: 8345279662663383820}
+  - {fileID: 7129603911112141397}
+  - {fileID: 2474837095710110981}
+  - {fileID: 5202127443044859567}
+  - {fileID: 4993868523609464713}
+  - {fileID: 2926760859382639170}
+  - {fileID: 5439523365538202286}
+--- !u!114 &7547535143310945770
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1603518872977389122}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41d04ca09f79543558c8cdaca0697c28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PirateAnimController
 --- !u!1001 &202868960327102153
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -869,7 +919,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 0.43785882, y: 0.26570714, z: 0.23822904}
   m_Center: {x: 0.000006005168, y: 0.078703, z: -0.00012420118}
