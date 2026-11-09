@@ -127,6 +127,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyBoat
   slotDistance: 16
   laneOffset: 3
+  settleDistance: 0.75
   catchUpBonus: 7
   swayAmount: 0.6
   swaySpeed: 0.7
+  boatConfig: {fileID: 11400000, guid: 10db4c9a7d61645debbf4fc554be0944, type: 2}
+  seats: []
