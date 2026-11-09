@@ -48,8 +48,8 @@ public class Gun : MonoBehaviour, IWeapon
         SpawnBullet(targetPosition);    // 2: SPAWN BULLET
         SpawnParticle();                // 3: SPAWN PARTICLE
         PlayFireSound();                // 4: PLAY AUDIO CLIP
-        OnFired?.Invoke();
-
+        OnFired?.Invoke();              // 5: BROADCAST FIRED
+        Debug.Log($"WEAPON FIRED: current ammo: {currentAmmo}");
         if (currentAmmo <= 0) StartReload();
         return true;
     }

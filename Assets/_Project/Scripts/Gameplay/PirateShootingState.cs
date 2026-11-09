@@ -20,7 +20,6 @@ public class PirateShootingState : IState
     {
         shootingTimer = 0;
         lastFiredTime = 0;
-        Debug.Log($"SHOOTING STATE: ENTERED {Time.captureDeltaTime}");
     }
 
     public void Update(float deltaTime)

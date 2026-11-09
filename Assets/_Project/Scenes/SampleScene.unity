@@ -1531,10 +1531,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RearChaseCamera
   boat: {fileID: 0}
-  forwardDistance: 4.5
-  height: 4.5
-  lookBackDistance: 9
-  lookHeight: 0.9
+  forwardDistance: 3
+  height: 3.5
+  lookBackDistance: 0
+  lookHeight: 3.2
 --- !u!1 &335904071
 GameObject:
   m_ObjectHideFlags: 0

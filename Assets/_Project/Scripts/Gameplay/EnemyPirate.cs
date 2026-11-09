@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 
 
@@ -29,6 +28,8 @@ public class EnemyPirate : MonoBehaviour
     public PirateConfig pirateConfig;
     public HandState handState{get; private set;}
     public int HandValue => handState == HandState.Right ? 1 : 0;
+    [SerializeField] private Texture2D bodyTexture1;
+    [SerializeField] private Texture2D bodyTexture2;
     // ————————————————————————————————————————————————————————————————————————
 
 
@@ -49,6 +50,7 @@ public class EnemyPirate : MonoBehaviour
     [SerializeField] private Transform weaponSocketL;
     [SerializeField] private Transform weaponSocketR;
     private IWeapon weapon;
+    // ————————————————————————————————————————————————————————————————————————
 
 
 
@@ -64,12 +66,15 @@ public class EnemyPirate : MonoBehaviour
 
         stateMachince = new EnemyFSM();
         stateMachince.ChangeState(states[PirateState.Idle]); //INITILAS STATE
+        int randomVal = UnityEngine.Random.Range(0,2);
+        SkinnedMeshRenderer skinnedMeshRenderer = GetComponentInChildren<SkinnedMeshRenderer>();
+        skinnedMeshRenderer.material.SetTexture("_BaseMap", randomVal == 0? bodyTexture1 : bodyTexture2);
     }
 
 
 
 
-    // ------------------------------------------------------------------------------------------------------------------------------------------------
+    // ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
     // EVENT SUBSCRIPTION CONTROL
     private void OnEnable()
     {
@@ -80,7 +85,7 @@ public class EnemyPirate : MonoBehaviour
     {
         if(health != null) health.OnDied -= Die;
     }
-    // ------------------------------------------------------------------------------------------------------------------------------------------------
+    // ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
 
     private void Update()
@@ -92,7 +97,7 @@ public class EnemyPirate : MonoBehaviour
     }
 
 
-
+    // ————————————————————————————————————————————————————————————————————————
     // WILL BE CALLED BY BOAT BASED ON BOAT CONFIG -----
     public void Init(EnemyBoat owner, PirateRole role, HandState handState)
     {
@@ -101,6 +106,7 @@ public class EnemyPirate : MonoBehaviour
         this.handState = handState;
         SpawnWeapon();
     }
+    // ————————————————————————————————————————————————————————————————————————
 
 
     public void OnBoatStateChanged(BoatState next)
@@ -120,7 +126,7 @@ public class EnemyPirate : MonoBehaviour
 
 
     // ————————————————————————————————————————————————————————————————————————
-    // 
+    // —————— STATE MANAGEMENT ——————
     private void EvaluateState(BoatState boatState)
     {
         PirateState next;
@@ -161,8 +167,6 @@ public class EnemyPirate : MonoBehaviour
         enemyWeapon.transform.localPosition = Vector3.zero;
         enemyWeapon.transform.localRotation = Quaternion.identity;
         weapon = enemyWeapon.GetComponent<IWeapon>();
-
-        Debug.Log($"WEAPON SPAWNNED ON HAND: {socket.gameObject.name}");
     }
 
     public void TryShoot()
@@ -171,7 +175,15 @@ public class EnemyPirate : MonoBehaviour
         // if(weapon.TryFire())
         OnShotFired?.Invoke();
     }
+
+    private Vector3 GetTargetPosition()
+    {
+        return new Vector3(0,0,0);
+    }
     // ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+
+
+
 
 
     public void Die()
