@@ -100,6 +100,7 @@ public class EnemyBoat : MonoBehaviour
 
             // INSTANTIATE ENEMY AND ATTACH TO SEAT-----------------------
             GameObject pirateObj = Instantiate(crew.piratePrefab);
+            bool IsRightSide = seats[i].localPosition.x > 0f;
             pirateObj.transform.SetParent(seats[i], false);
             pirateObj.transform.localPosition = Vector3.zero;
             pirateObj.transform.localRotation = Quaternion.identity;
@@ -113,7 +114,7 @@ public class EnemyBoat : MonoBehaviour
                 continue;
             }
 
-            pirate.Init(this, crew.role);
+            pirate.Init(this, crew.role, IsRightSide? HandState.Right : HandState.Left);
             crews.Add(pirate);
         }
     }

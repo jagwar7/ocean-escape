@@ -118,8 +118,6 @@ MonoBehaviour:
   seats:
   - {fileID: 2098876582248138624}
   - {fileID: 5866469550817325147}
-  - {fileID: 0}
-  - {fileID: 0}
 --- !u!114 &4710567774334050741
 MonoBehaviour:
   m_ObjectHideFlags: 0

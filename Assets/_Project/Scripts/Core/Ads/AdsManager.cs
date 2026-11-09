@@ -28,7 +28,7 @@ public class AdsManager : MonoBehaviour
     {
         if (Application.isEditor)
         {
-            Debug.Log($"ADS MANAGER: could not show ads in editor");
+            // Debug.Log($"ADS MANAGER: could not show ads in editor");
             return;
         }
 
