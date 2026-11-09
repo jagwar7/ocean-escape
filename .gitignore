@@ -109,3 +109,12 @@ InitTestScene*.unity*
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
 .DS_Store
+
+
+/Ocean Escape Build_BackUpThisFolder_ButDontShipItWithYourGame
+.utmp/
+.vscode/
+GeneratedAssets/
+mono_crash.*.json
+Ocean Escape Build.apk
+Ocean Escape.slnx / *.sln / *.csproj
