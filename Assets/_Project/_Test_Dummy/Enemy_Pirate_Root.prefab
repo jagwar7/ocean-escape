@@ -51,6 +51,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyPirate
   pirateConfig: {fileID: 11400000, guid: b9bcb02ab707d4d348e07e624e38e0ee, type: 2}
   currentPirateState: 0
+  weaponSocketL: {fileID: 936064119458520718}
+  weaponSocketR: {fileID: 2563867756685197151}
 --- !u!114 &5884970511375798469
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -134,6 +136,68 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41d04ca09f79543558c8cdaca0697c28, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PirateAnimController
+--- !u!1 &3036352465160203793
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 936064119458520718}
+  m_Layer: 0
+  m_Name: WeaponSocketL
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &936064119458520718
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3036352465160203793}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.6756752, y: 0.21071118, z: 0.09613009, w: 0.69987345}
+  m_LocalPosition: {x: -0.022, y: -0.063, z: 0.012}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 251043508119323291}
+  m_LocalEulerAnglesHint: {x: -99.5, y: -89.35, z: 114.5}
+--- !u!1 &6223958700544716933
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2563867756685197151}
+  m_Layer: 0
+  m_Name: WeaponSocketR
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2563867756685197151
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6223958700544716933}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.6940827, y: -0.1015862, z: -0.043651674, w: 0.7113537}
+  m_LocalPosition: {x: -0.001, y: -0.013, z: -0.015}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4679849831250241680}
+  m_LocalEulerAnglesHint: {x: -94.9, y: 100.7, z: -112.5}
 --- !u!1001 &202868960327102153
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -196,7 +260,13 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 120293731933957202, guid: e72fea1c2dc25490d8705d84006b6eeb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 936064119458520718}
+    - targetCorrespondingSourceObject: {fileID: 4765536965186045529, guid: e72fea1c2dc25490d8705d84006b6eeb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2563867756685197151}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 6093997876536371099, guid: e72fea1c2dc25490d8705d84006b6eeb, type: 3}
       insertIndex: -1
@@ -295,6 +365,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 2155148831240425332}
   m_SourcePrefab: {fileID: 100100000, guid: e72fea1c2dc25490d8705d84006b6eeb, type: 3}
+--- !u!4 &251043508119323291 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 120293731933957202, guid: e72fea1c2dc25490d8705d84006b6eeb, type: 3}
+  m_PrefabInstance: {fileID: 202868960327102153}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &895443000022492115 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1062282802143989018, guid: e72fea1c2dc25490d8705d84006b6eeb, type: 3}
@@ -897,6 +972,11 @@ CharacterJoint:
   m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
+--- !u!4 &4679849831250241680 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4765536965186045529, guid: e72fea1c2dc25490d8705d84006b6eeb, type: 3}
+  m_PrefabInstance: {fileID: 202868960327102153}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &6215678829408586066 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6093997876536371099, guid: e72fea1c2dc25490d8705d84006b6eeb, type: 3}

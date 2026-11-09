@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 
@@ -45,6 +46,9 @@ public class EnemyPirate : MonoBehaviour
     // ————————————————————————————————————————————————————————————————————————
     // SHOOTING INFROMAITONS
     public event Action OnShotFired;
+    [SerializeField] private Transform weaponSocketL;
+    [SerializeField] private Transform weaponSocketR;
+    private IWeapon weapon;
 
 
 
@@ -95,6 +99,7 @@ public class EnemyPirate : MonoBehaviour
         boat = owner;
         Role = role;
         this.handState = handState;
+        SpawnWeapon();
     }
 
 
@@ -109,6 +114,9 @@ public class EnemyPirate : MonoBehaviour
     {
         return boat != null && boat.CurrentState == BoatState.Attack;
     }
+
+
+
 
 
     // ————————————————————————————————————————————————————————————————————————
@@ -135,13 +143,35 @@ public class EnemyPirate : MonoBehaviour
 
 
 
-    // ————————————————————————————————————————————————————————————————————————
-    // CHARACTER FUNCTIONALITIES
+
+
+
+    // ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+    // CHARACTER SHOOTING FUNCTIONALITIES
+    /// <summary>
+    /// THIS BLOCK OF CODE CONTAINING SHOOTING LOGIC...
+    /// </summary>
+    private void SpawnWeapon()
+    {
+        if(handState == HandState.None || pirateConfig.WeaponPrefab == null) return;
+        GameObject enemyWeapon = Instantiate(pirateConfig.WeaponPrefab);
+        Transform socket = handState == HandState.Left ? weaponSocketL : weaponSocketR;
+
+        enemyWeapon.transform.SetParent(socket);
+        enemyWeapon.transform.localPosition = Vector3.zero;
+        enemyWeapon.transform.localRotation = Quaternion.identity;
+        weapon = enemyWeapon.GetComponent<IWeapon>();
+
+        Debug.Log($"WEAPON SPAWNNED ON HAND: {socket.gameObject.name}");
+    }
+
     public void TryShoot()
     {
-        if(!IsAlive) return;
+        if(!IsAlive || weapon == null) return;
+        // if(weapon.TryFire())
         OnShotFired?.Invoke();
     }
+    // ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
 
     public void Die()

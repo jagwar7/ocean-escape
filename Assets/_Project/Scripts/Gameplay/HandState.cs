@@ -1,5 +1,6 @@
 public enum HandState
 {
     Left,
-    Right
+    Right,
+    None
 }
