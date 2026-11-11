@@ -46,7 +46,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc5ed0a7924f14a0690537906c663b0b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gun
-  Config: {fileID: 0}
+  Config: {fileID: 11400000, guid: 2c3b988c740a44431988fefa56b9ddbf, type: 2}
   MuzzlePoint: {fileID: 1004479983028306037}
 --- !u!1 &8545064750122311570
 GameObject:
