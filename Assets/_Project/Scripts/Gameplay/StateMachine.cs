@@ -1,6 +1,6 @@
 using UnityEngine.InputSystem.XR.Haptics;
 
-public class EnemyFSM
+public class StateMachine
 {
     public IState currentState;
 

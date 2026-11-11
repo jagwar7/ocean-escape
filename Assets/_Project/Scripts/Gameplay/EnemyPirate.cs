@@ -37,7 +37,7 @@ public class EnemyPirate : MonoBehaviour
 
     // ————————————————————————————————————————————————————————————————————————
     // STATE MACHINE 
-    private EnemyFSM stateMachince;
+    private StateMachine stateMachince;
     private Dictionary<PirateState, IState> states; 
     [SerializeField] public PirateState currentPirateState = PirateState.Idle;
     // ————————————————————————————————————————————————————————————————————————
@@ -64,7 +64,7 @@ public class EnemyPirate : MonoBehaviour
             {PirateState.Dead, new PirateDeadState(this)},
         };
 
-        stateMachince = new EnemyFSM();
+        stateMachince = new StateMachine();
         stateMachince.ChangeState(states[PirateState.Idle]); //INITILAS STATE
         int randomVal = UnityEngine.Random.Range(0,2);
         SkinnedMeshRenderer skinnedMeshRenderer = GetComponentInChildren<SkinnedMeshRenderer>();
