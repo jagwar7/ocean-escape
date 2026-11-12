@@ -36,7 +36,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 150, y: 150}
+  m_SizeDelta: {x: 75, y: 75}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1722208069881030243
 CanvasRenderer:
@@ -5717,11 +5717,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WaveManagerX
   spawnBehindOffset: 75
   slotPositions:
-  - laneOffset: -5
+  - laneOffset: -2
     distanceOffset: 18
   - laneOffset: 0
     distanceOffset: 10
-  - laneOffset: 5
+  - laneOffset: 2
     distanceOffset: 22
 --- !u!1 &8325696069948622019
 GameObject:

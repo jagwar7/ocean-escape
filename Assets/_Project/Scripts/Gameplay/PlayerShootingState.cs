@@ -1,9 +1,12 @@
 
 
+using System.Diagnostics;
+
 public class PlayerShootingState : IState
 {
 
     private readonly PlayerController player;
+
 
     public PlayerShootingState(PlayerController player)
     {
@@ -16,10 +19,14 @@ public class PlayerShootingState : IState
     }
     public void Update(float deltaTime)
     {
-        
+        player.TryShoot();
     }
     public void Exit()
     {
         
     }
+
+
+    
+
 }

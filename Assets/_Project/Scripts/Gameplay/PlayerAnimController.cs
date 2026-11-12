@@ -6,13 +6,25 @@ public class PlayerAnimController : MonoBehaviour
     private PlayerController player;
     private Transform playerBodyTransform;
     
-    public Vector3 TargetRotation;
+    public Vector3 shootingRotaion;
+    public Vector3 defaultRotaion;
+
 
     void Awake()
     {
         player = GetComponentInParent<PlayerController>();
         animator = GetComponentInChildren<Animator>();
         playerBodyTransform = animator.transform;
+
+        if(player != null)
+        {
+            defaultRotaion = new Vector3(player.transform.localRotation.x, 
+                                        player.transform.localRotation.y-90,
+                                        player.transform.localRotation.z);
+            shootingRotaion = new Vector3(player.transform.localRotation.x, 
+                                        player.transform.localRotation.y-165,
+                                        player.transform.localRotation.z);
+        }
     }
 
 
@@ -31,7 +43,16 @@ public class PlayerAnimController : MonoBehaviour
     // ————————————————————————————————————————————————————————————————————————
 
 
-
+    void Update()
+    {
+        if(player.CurrentState == PlayerState.Shooting)
+        {
+            HandleLookRotation(shootingRotaion);
+        }else if(player.CurrentState == PlayerState.IdleCover)
+        {
+            HandleLookRotation(defaultRotaion);
+        }
+    }
 
 
     // ————————————————————————————————————————————————————————————————————————
@@ -46,11 +67,9 @@ public class PlayerAnimController : MonoBehaviour
         switch (playerState)
         {
             case PlayerState.IdleCover:
-                HandleLookRotation(new Vector3(0,0,0));
                 PlayIdleAnimation();
                 break;
             case PlayerState.Shooting:
-                HandleLookRotation(TargetRotation);
                 PlayShootingAnimation();
                 break;
             default:
@@ -68,15 +87,13 @@ public class PlayerAnimController : MonoBehaviour
     {
        animator.SetBool("IsShooting", true);
     }
-    void HandleLookRotation(Vector3 targetPosition)
+    void HandleLookRotation(Vector3 eulerAngles)
     {
-        Vector3 targetDir = targetPosition - transform.position;
-        targetDir.y = 0; // IGNORE LEAN ROTAION
-        if(targetDir.sqrMagnitude < 0.001f) return;
-        
-        Quaternion targetRotaion = Quaternion.LookRotation(targetDir.normalized);
-        transform.rotation = Quaternion.Slerp(playerBodyTransform.rotation, targetRotaion, 30f * Time.deltaTime);
+        Debug.Log("ROTATING CHARACTER BY 90 DEG");
+        Quaternion targetRotation = Quaternion.Euler(eulerAngles);
+        playerBodyTransform.rotation = Quaternion.Slerp(playerBodyTransform.rotation, targetRotation, 10f * Time.deltaTime);
     }
+
     // ————————————————————————————————————————————————————————————————————————
 
 }
