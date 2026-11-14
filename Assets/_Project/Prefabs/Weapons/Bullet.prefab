@@ -54,10 +54,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.02020755
-  m_Height: 0.08881244
+  m_Radius: 0.14699972
+  m_Height: 0.713716
   m_Direction: 2
-  m_Center: {x: 0.00020357035, y: -0.00061015785, z: 0.0109475255}
+  m_Center: {x: -0.002745092, y: -0.00061015785, z: 0.058127254}
 --- !u!54 &-6345797694928616794
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -81,10 +81,10 @@ Rigidbody:
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 0
-  m_IsKinematic: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 3
 --- !u!114 &2494687339292150346
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -97,6 +97,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 420851e21ccd74440affc37f9b99e8c2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bullet
+  maxTurnRate: 25
+  lifeTime: 2.5
 --- !u!1001 &6928059593162161807
 PrefabInstance:
   m_ObjectHideFlags: 0

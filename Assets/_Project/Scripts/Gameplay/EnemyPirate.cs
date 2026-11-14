@@ -173,7 +173,7 @@ public class EnemyPirate : MonoBehaviour
     {
         if(!IsAlive || weapon == null) return;
         // if(weapon.TryFire())
-        OnShotFired?.Invoke();
+        // OnShotFired?.Invoke();
     }
 
     private Vector3 GetTargetPosition()

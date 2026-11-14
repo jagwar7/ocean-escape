@@ -353,10 +353,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RearChaseCamera
   boat: {fileID: 0}
-  forwardDistance: 3
-  height: 3.5
+  forwardDistance: 2
+  height: 4
   lookBackDistance: 0
-  lookHeight: 3.2
+  lookHeight: 3.75
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -765,13 +765,17 @@ PrefabInstance:
       value: Water_Plane (1)
       objectReference: {fileID: 0}
     - target: {fileID: 842065101269924911, guid: 760e5a9d27ec84c2a814413472d4b95b, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 842065101269924911, guid: 760e5a9d27ec84c2a814413472d4b95b, type: 3}
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4723637292936307910, guid: 760e5a9d27ec84c2a814413472d4b95b, type: 3}
       propertyPath: waterMaterial
       value: 
-      objectReference: {fileID: 2100000, guid: b0a3e1918873c47ee8a7e62e425662c5, type: 2}
+      objectReference: {fileID: 2100000, guid: cb1781cbba227443dbe457d28919912b, type: 2}
     - target: {fileID: 6933796122756982601, guid: 760e5a9d27ec84c2a814413472d4b95b, type: 3}
       propertyPath: m_LocalScale.x
       value: 1000
@@ -901,6 +905,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3238518086071352610, guid: c1e3c8bf209b34593a94bee3a1c1ce03, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4974482590614004280, guid: c1e3c8bf209b34593a94bee3a1c1ce03, type: 3}
       propertyPath: m_LocalPosition.x
       value: -5.61055
@@ -940,6 +948,14 @@ PrefabInstance:
     - target: {fileID: 4974482590614004280, guid: c1e3c8bf209b34593a94bee3a1c1ce03, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5098696898349719957, guid: c1e3c8bf209b34593a94bee3a1c1ce03, type: 3}
+      propertyPath: enemyLayer.m_Bits
+      value: 128
+      objectReference: {fileID: 0}
+    - target: {fileID: 5098696898349719957, guid: c1e3c8bf209b34593a94bee3a1c1ce03, type: 3}
+      propertyPath: environmentLayer.m_Bits
+      value: 256
       objectReference: {fileID: 0}
     - target: {fileID: 6180166950096446026, guid: c1e3c8bf209b34593a94bee3a1c1ce03, type: 3}
       propertyPath: m_Name

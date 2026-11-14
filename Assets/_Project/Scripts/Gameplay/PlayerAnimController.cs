@@ -89,7 +89,6 @@ public class PlayerAnimController : MonoBehaviour
     }
     void HandleLookRotation(Vector3 eulerAngles)
     {
-        Debug.Log("ROTATING CHARACTER BY 90 DEG");
         Quaternion targetRotation = Quaternion.Euler(eulerAngles);
         playerBodyTransform.rotation = Quaternion.Slerp(playerBodyTransform.rotation, targetRotation, 10f * Time.deltaTime);
     }

@@ -37,7 +37,6 @@ public class PirateShootingState : IState
         shootingTimer += deltaTime;
         if(shootingTimer >= config.ShootingDuration)
         {
-            Debug.Log($"SHOOTING STATE: MOVING BACK TO IDLE--->");
             stateOwner.ChangeState(PirateState.Idle);
         }
     }

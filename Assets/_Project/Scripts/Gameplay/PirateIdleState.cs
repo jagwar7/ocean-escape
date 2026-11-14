@@ -18,7 +18,6 @@ public class PirateIdleState : IState
     public void Enter()
     {
         timer = 0;
-        Debug.Log($"IDLE STATE: ENTERED");
     }
 
     public void Update(float deltaTime)

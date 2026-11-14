@@ -34,7 +34,10 @@ public class PlayerController : MonoBehaviour
     // ————————————————————————————————————————————————————————————————————————
 
 
-
+    // ————————————————————————————————————————————————————————————————————————
+    // FIELDS REALATED TO SHOOTING MECHANISM
+    public Vector3 CurrentAimPosition{get; private set;}
+    public Transform CurrentTarget{get; private set;}
 
     void Awake()
     {
@@ -87,6 +90,9 @@ public class PlayerController : MonoBehaviour
         {
             ChangeState(PlayerState.IdleCover);
         }
+
+        stateMachine.Update(Time.deltaTime);
+
     }
 
 
@@ -108,27 +114,56 @@ public class PlayerController : MonoBehaviour
 
 
 
-
-
-    // ————————————————————————————————————————————————————————————————————————
-    //  PALYER SHOOTING MEACHANISM
+// ————————————————————————————————————————————————————————————————————————
+    //  PLAYER SHOOTING MECHANISM
     private Vector3 GetAimPosition()
-    { 
-        return InputManager.Instance.AimPosition;
+    {
+        if (AimCursor.Instance != null)
+        {
+            Transform cursorTarget = AimCursor.Instance.CurrentTarget;
+
+            // Validate that the detected collider belongs to an enemy with Health
+            if (cursorTarget != null && cursorTarget.GetComponentInParent<Health>() != null)
+            {
+                CurrentTarget = cursorTarget;
+                return AimCursor.Instance.AimWorldPoint;
+            }
+
+            CurrentTarget = null;
+            return AimCursor.Instance.AimWorldPoint;
+        }
+
+        // Fallback if AimCursor is not in scene
+        Vector3 currentAimPoint = Vector3.zero;
+        Ray ray = Camera.main.ScreenPointToRay(InputManager.Instance.AimPosition);
+        if (Physics.Raycast(ray, out RaycastHit hit, 200f))
+        {
+            currentAimPoint = hit.point;
+            CurrentTarget = hit.collider.GetComponentInParent<Health>() != null ? hit.collider.transform : null;
+        }
+        else if (new Plane(Vector3.up, Vector3.zero).Raycast(ray, out float distance))
+        {
+            currentAimPoint = ray.GetPoint(distance);
+            CurrentTarget = null;
+        }
+
+        return currentAimPoint;
     }
+
     public void TryShoot()
     {
-        if(weapon == null) return;
-        Debug.Log($"TRYING TO SHOOT");
+        if (weapon == null) return;
         ChangeState(PlayerState.Shooting);
-        if (weapon.TryFire(GetAimPosition()))
+
+        if (weapon.TryFire(GetAimPosition(), CurrentTarget))
         {
-            Debug.Log($"WEAPON FIRED");
             OnShotFired?.Invoke();
+        }else if(weapon.IsReloading)
+        {
+            ChangeState(PlayerState.IdleCover);
         }
     }
     // ————————————————————————————————————————————————————————————————————————
-
 
 
 

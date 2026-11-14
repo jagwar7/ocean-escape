@@ -32,7 +32,7 @@ public class EnemyBoat : MonoBehaviour
     public int Id { get; set; } = -1;
     
     // INTITIAL STATE OF BOAT
-    public BoatState CurrentState { get; private set; } = BoatState.Chase;
+    public BoatState CurrentState  = BoatState.Chase;
 
     // LIST OF ENEMIES
     private readonly List<EnemyPirate> crews = new List<EnemyPirate>();
@@ -104,13 +104,11 @@ public class EnemyBoat : MonoBehaviour
             pirateObj.transform.SetParent(seats[i], false);
             pirateObj.transform.localPosition = Vector3.zero;
             pirateObj.transform.localRotation = Quaternion.identity;
-            Debug.Log(name + ": spawned pirate '" + crew.piratePrefab.name + "' at seat " + i, this);
             //------------------------------------------------------------
 
             EnemyPirate pirate = pirateObj.GetComponent<EnemyPirate>();
             if (pirate == null)
             {
-                Debug.LogWarning(name + ": crew prefab '" + crew.piratePrefab.name + "' has no EnemyPirate script.", this);
                 continue;
             }
 

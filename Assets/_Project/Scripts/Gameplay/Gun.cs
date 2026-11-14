@@ -17,6 +17,7 @@ public class Gun : MonoBehaviour, IWeapon
 
     private int currentAmmo;
     private bool isReloading;
+    private float lastFireTime;
 
     private void Awake()
     {
@@ -26,7 +27,7 @@ public class Gun : MonoBehaviour, IWeapon
             return;
         }
         currentAmmo = Config.MaxAmmo;
-
+        lastFireTime = Time.time;
     }
 
 
@@ -40,16 +41,17 @@ public class Gun : MonoBehaviour, IWeapon
     /// </summary>
     /// <param name="targetPosition"></param>
     /// <returns></returns>
-    public bool TryFire(Vector3 targetPosition)
+    public bool TryFire(Vector3 targetPosition, Transform currentTarget)
     {
         if (Config == null || MuzzlePoint == null || !CanFire) return false;
+        if (lastFireTime + Config.FireRate > Time.time) return false;
 
+        lastFireTime = Time.time;
         currentAmmo--;                  // 1: REDUCE AMMO
-        SpawnBullet(targetPosition);    // 2: SPAWN BULLET
+        SpawnBullet(targetPosition, currentTarget);    // 2: SPAWN BULLET
         SpawnParticle();                // 3: SPAWN PARTICLE
         PlayFireSound();                // 4: PLAY AUDIO CLIP
         OnFired?.Invoke();              // 5: BROADCAST FIRED
-        Debug.Log($"WEAPON FIRED: current ammo: {currentAmmo}");
         if (currentAmmo <= 0) StartReload();
         return true;
     }
@@ -111,11 +113,11 @@ public class Gun : MonoBehaviour, IWeapon
         return true;
     }
 
-    public void SpawnBullet(Vector3 targetPosition)
+    public void SpawnBullet(Vector3 targetPosition, Transform currentTarget)
     {
         if (Config.BulletPrefab == null) return;
         GameObject bullet = Instantiate(Config.BulletPrefab, MuzzlePoint.position, MuzzlePoint.rotation);
-        bullet.GetComponent<Bullet>().Init(targetPosition, Config.BulletSpeed, Config.Damage);
+        bullet.GetComponent<Bullet>().Init(targetPosition, Config.BulletSpeed, Config.Damage, currentTarget);
     }
     // ----------------------------------------------------------------------------------------------------
 

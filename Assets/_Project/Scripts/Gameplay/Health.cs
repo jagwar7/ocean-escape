@@ -5,13 +5,16 @@ using UnityEngine;
 
 public class Health : MonoBehaviour
 {
-    [Tooltip("Health this object starts with. The only difference between a pirate (20), a boat (100) and the player (100) is this number.")]
+    [Tooltip("Maximum health value for this entity.")]
     public float maxHealth = 100f;
-    public float CurrentHealth { get; private set; }
+    public float CurrentHealth ;
     public bool IsDead { get; private set; }
     public float Health01 => maxHealth > 0f ? CurrentHealth / maxHealth : 0f;
     public event Action<float, float> OnHealthChanged;
     public event Action OnDied;
+    
+
+
 
     private void Awake()
     {
@@ -55,9 +58,9 @@ public class Health : MonoBehaviour
     }
 
 
-    [ContextMenu("Take 10 Damage (test)")]
-    private void TestDamage()
-    {
-        TakeDamage(10f);
-    }
+    // [ContextMenu("Take 10 Damage (test)")]
+    // private void TestDamage()
+    // {
+    //     TakeDamage(10f);
+    // }
 }
