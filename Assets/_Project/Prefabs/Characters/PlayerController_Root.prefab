@@ -76,7 +76,7 @@ PrefabInstance:
       objectReference: {fileID: 9100000, guid: 233160b370f844a809a2b8d54459d45d, type: 2}
     - target: {fileID: 1603518872977389122, guid: b43ecc073b18844cf81bc631a3b14c07, type: 3}
       propertyPath: m_Name
-      value: PlayerController_Root Variant
+      value: PlayerController_Root
       objectReference: {fileID: 0}
     - target: {fileID: 2563867756685197151, guid: b43ecc073b18844cf81bc631a3b14c07, type: 3}
       propertyPath: m_LocalPosition.x
@@ -179,9 +179,9 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 4002112352443347271}
   m_SourcePrefab: {fileID: 100100000, guid: b43ecc073b18844cf81bc631a3b14c07, type: 3}
---- !u!4 &2437123466855873061 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 6831185579384844467, guid: b43ecc073b18844cf81bc631a3b14c07, type: 3}
+--- !u!1 &3069685066767933599 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6162876729840986633, guid: b43ecc073b18844cf81bc631a3b14c07, type: 3}
   m_PrefabInstance: {fileID: 9160139080958691990}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &6668680762041775561 stripped
@@ -206,8 +206,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e380b886033eb4338a7884f582d17fd2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
-  playerBody: {fileID: 2437123466855873061}
+  PlayerBody: {fileID: 0}
   CurrentState: 0
+  playerModelPrefab: {fileID: 3069685066767933599}
+  playerSeat: {fileID: 0}
 --- !u!114 &4002112352443347271
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -220,5 +222,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2f7d6ae28ac2d44219bf6731940f7488, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimController
-  shootingRotaion: {x: 0, y: 0, z: 0}
-  defaultRotaion: {x: 0, y: 0, z: 0}
+  shootingRotation: {x: 0, y: 0, z: 0}
+  defaultRotation: {x: 0, y: 0, z: 0}

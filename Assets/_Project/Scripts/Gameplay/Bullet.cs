@@ -11,7 +11,7 @@ public class Bullet : MonoBehaviour
     private Health cachedTargetHealth;
     private bool didHit;
 
-    [SerializeField] private float maxTurnRate = 25f; // Radians/sec (~1430 deg/sec for crisp tracking)
+    [SerializeField] private float maxTurnRate = 25f; 
     [SerializeField] private float lifeTime = 2.5f;
 
     void Awake()
@@ -21,6 +21,7 @@ public class Bullet : MonoBehaviour
 
     public void Init(Vector3 targetPosition, float speed, float damage, Transform currentTarget)
     {
+        Debug.Log($"BULLET IS INITALIZED");
         moveSpeed = speed;
         damageValue = damage;
         target = currentTarget;
@@ -57,14 +58,14 @@ public class Bullet : MonoBehaviour
     {
         if (didHit) return;
 
-        // Steer cleanly toward the locked enemy's chest/collider center
+
         if (target != null && target.gameObject.activeInHierarchy)
         {
             Vector3 aimPoint = GetTargetAimPoint();
             Vector3 toTarget = aimPoint - rb.position;
             float distThisFrame = moveSpeed * Time.fixedDeltaTime;
 
-            // Prevent tunneling: if the bullet reaches the target within this physics step, register the hit immediately
+
             if (toTarget.sqrMagnitude <= distThisFrame * distThisFrame)
             {
                 rb.MovePosition(aimPoint);
@@ -83,6 +84,7 @@ public class Bullet : MonoBehaviour
             if (movementDirection != Vector3.zero)
                 rb.MoveRotation(Quaternion.LookRotation(movementDirection));
         }
+        Debug.Log("BULLET MOVING");
 
         rb.MovePosition(rb.position + movementDirection * moveSpeed * Time.fixedDeltaTime);
     }

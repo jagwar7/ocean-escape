@@ -1,12 +1,12 @@
 
 
 
-public struct GameStateChanged
+public struct OnGameStateChanged
 {
     public GameState PreviousState;
     public GameState CurrentState;
 
-    public GameStateChanged(GameState previous, GameState current)
+    public OnGameStateChanged(GameState previous, GameState current)
     {
         PreviousState = previous;
         CurrentState = current;

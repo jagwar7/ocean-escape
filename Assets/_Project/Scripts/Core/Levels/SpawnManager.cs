@@ -25,6 +25,11 @@ public class SpawnManager : MonoBehaviour
 
     private readonly List<GameObject> _props = new List<GameObject>();
 
+
+
+
+
+
     private class RuleState
     {
         public PropRule rule;
@@ -44,15 +49,82 @@ public class SpawnManager : MonoBehaviour
         Instance = this;
     }
 
+
+
+    private void Update()
+    {
+        if (_ruleStates.Count == 0) return;
+        if (PlayerBoatMotor.Current == null) return;
+
+        FillProps();
+        DespawnProps();
+    }
+
+
+
+
+
+    // —————————————————————————————————————————————————————————————————————————————————————————————————
+    // void OnEnable()
+    // {
+    //     EventBus.Subscribe<OnGameStateChanged>(OnGameStateChanged);
+    // }
+    // void OnDisable()
+    // {
+    //     EventBus.Unsubscribe<OnGameStateChanged>(OnGameStateChanged);
+    // }
+    // —————————————————————————————————————————————————————————————————————————————————————————————————
+
+
+
+
+
+
+    // —————————————————————————————————————————————————————————————————————————————————————————————————
+    // private void OnGameStateChanged(OnGameStateChanged e)
+    // {
+    //     if (e.CurrentState == GameState.MainMenu)
+    //     {
+    //         SpawnPlayer();
+    //     }
+    // }
+    // —————————————————————————————————————————————————————————————————————————————————————————————————
+
+
+
+
+
+    // —————————————————————————————————————————————————————————————————————————————————————————————————
     /// <summary>
-    /// Build a level from its config. Always starts from a clean scene:
-    /// clears the previous level, resets the boat, places start content,
-    /// and arms the prop streamer with the config's rules.
+    /// THIS FUNCTION WILL SPAWN THE PLAYER AND TELL THE BOAT TO ASSIGN IT ON BOAT
     /// </summary>
+    // public void SpawnPlayer()
+    // {
+    //     if(playerControllerPrefab == null || PlayerBoatMotor.Current == null) return;
+
+    //     // 2: THE PLAYER — clear the old one, spawn a fresh one.
+    //     if (playerController != null)
+    //         Destroy(playerController.gameObject);
+
+    //     GameObject player = Instantiate(playerControllerPrefab);
+    //     playerController = player.GetComponent<PlayerController>();
+    //     PlayerBoatMotor.Current.Init(player);
+    // }
+    // —————————————————————————————————————————————————————————————————————————————————————————————————
+
+
+
+
+
+
+    // —————————————————————————————————————————————————————————————————————————————————————————————————
+    /// <summary>
+    /// APPLY LEVEL CONFIGURATION TO SPAWN MANAGER, SPAWNING CARGO SHIP AND PROPS BASED ON CONFIGURATION
+    /// </summary>
+    /// <param name="config"></param>
     public void Apply(LevelConfig config)
     {
-        Clear();
-        ResetPlayerBoat();
+        ClearSpawnnedItems();
         if (config == null) return;
 
         if (config.cargoShipAtStart && cargoShipPrefab != null)
@@ -80,17 +152,19 @@ public class SpawnManager : MonoBehaviour
 
         FillProps();   // fill the whole window immediately (Home backdrop)
     }
+    // —————————————————————————————————————————————————————————————————————————————————————————————————
 
-    private void Update()
-    {
-        if (_ruleStates.Count == 0) return;
-        if (PlayerBoatMotor.Current == null) return;
 
-        FillProps();
-        DespawnProps();
-    }
 
-    // Place props until every rule's cursor is past the front of the window.
+
+
+    
+
+    // —————————————————————————————————————————————————————————————————————————————————————————————————
+    // ------- SPAWN AND TRACK OBJECTS (ENEMIES, PROPS, ETC) -------
+    /// <summary>
+    /// THIS FUNCTION WILL SPAWN PROPS BASED ON THE GIVEN RULES AND CONFIGURATION IN REALITIME
+    /// </summary>
     private void FillProps()
     {
         float boatZ = PlayerBoatMotor.Current.transform.position.z;
@@ -125,7 +199,18 @@ public class SpawnManager : MonoBehaviour
             }
         }
     }
+    // —————————————————————————————————————————————————————————————————————————————————————————————————
 
+
+
+
+
+
+
+    // —————————————————————————————————————————————————————————————————————————————————————————————————
+    /// <summary>
+    /// THIS FUNCTION WILL MOVE THE SPAWNNED PROPS ON FORWARD
+    /// </summary>
     private void DespawnProps()
     {
         float despawnZ = PlayerBoatMotor.Current.transform.position.z - fillBehind;
@@ -146,12 +231,16 @@ public class SpawnManager : MonoBehaviour
             }
         }
     }
+    // —————————————————————————————————————————————————————————————————————————————————————————————————
 
-    /// <summary>
-    /// Instantiate a prefab under this manager and track it for Clear().
-    /// All future spawning (enemies) goes through here too, so nothing
-    /// spawned is ever forgotten.
-    /// </summary>
+
+
+
+
+
+
+
+
     public GameObject Spawn(GameObject prefab, Vector3 position, Quaternion rotation)
     {
         if (prefab == null) return null;
@@ -160,8 +249,16 @@ public class SpawnManager : MonoBehaviour
         return obj;
     }
 
-    /// <summary>Destroy everything this manager has spawned and disarm the streamer.</summary>
-    public void Clear()
+
+
+
+
+    
+    // ————————————————————————————————————————————————————————————————————————
+    /// <summary>
+    /// THIS FUNCTION WILL DESTROY ALL SPAWNED OBJECTS AND CLEAR THE TRACKER LISTS
+    /// </summary>
+    public void ClearSpawnnedItems()
     {
         for (int i = 0; i < _spawned.Count; i++)
         {
@@ -172,12 +269,6 @@ public class SpawnManager : MonoBehaviour
         _props.Clear();
         _ruleStates.Clear();
     }
+    // ————————————————————————————————————————————————————————————————————————
 
-    // The boat is a persistent scene object now, so nothing else resets
-    // it between levels — this is where the reset lives.
-    private void ResetPlayerBoat()
-    {
-        if (PlayerBoatMotor.Current != null)
-            PlayerBoatMotor.Current.ResetToStart();
-    }
 }

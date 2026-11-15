@@ -1,10 +1,10 @@
 
 
-public struct LevelLoaded
+public struct OnLevelLoaded
 {
     public int Level;
 
-    public LevelLoaded(int level)
+    public OnLevelLoaded(int level)
     {
         Level = level;
     }   
