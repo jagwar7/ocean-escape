@@ -2,87 +2,99 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class PlayerController : MonoBehaviour
+public class PlayerController : MonoBehaviour, IResettable
 {
-    
+    public static PlayerController Instance { get; private set; }
 
-    // ————————————————————————————————————————————————————————————————————————
-    // COMPONENET FIELDS 
+    [Header("Body & Mount References")]
+    [SerializeField] public Transform PlayerBody;
+    [SerializeField] private Transform playerSeat;
+    [SerializeField] private GameObject playerModelPrefab;
+
+
+    // ----------------------------------------------------------------
+    // COMPONENTS REALTED TO PLAYER FUNCTIONALITY
     private Health health;
-    [SerializeField] private Transform playerBody;
-    // ————————————————————————————————————————————————————————————————————————
+    private RagdollController ragdollController;
+    private Animator animator;
+    private IWeapon weapon;
+    // ----------------------------------------------------------------
 
 
 
 
-    // ————————————————————————————————————————————————————————————————————————
-    // STATE FILEDS
     private StateMachine stateMachine;
     private Dictionary<PlayerState, IState> states;
     public event Action<PlayerState> OnStateChanged;
-    public PlayerState CurrentState= PlayerState.IdleCover;
-    public static PlayerController Instance{get; private set;}
-    // ————————————————————————————————————————————————————————————————————————
+    public PlayerState CurrentState { get; private set; } = PlayerState.IdleCover;
 
-
-
-
-    // ————————————————————————————————————————————————————————————————————————
-    // WEAPON SETUP AND CONFIGS
-    private IWeapon weapon;
     public event Action OnShotFired;
-    // ————————————————————————————————————————————————————————————————————————
+    public event Action<Transform> OnPlayerReset;
+    public Vector3 CurrentAimPosition { get; private set; }
+    public Transform CurrentTarget { get; private set; }
 
+    public bool IsAlive => health != null && !health.IsDead;
 
-    // ————————————————————————————————————————————————————————————————————————
-    // FIELDS REALATED TO SHOOTING MECHANISM
-    public Vector3 CurrentAimPosition{get; private set;}
-    public Transform CurrentTarget{get; private set;}
+    public int ResetPriority => 10;
 
-    void Awake()
+    private void Awake()
     {
-        if(Instance != null && Instance != this)
+        if (Instance != null && Instance != this)
         {
-            Destroy(Instance);
+            Destroy(gameObject);
             return;
         }
         Instance = this;
 
-        weapon = GetComponentInChildren<IWeapon>();
+        weapon = GetComponentInChildren<IWeapon>(true);
         health = GetComponent<Health>();
+        ragdollController = GetComponent<RagdollController>();
+        animator = GetComponentInChildren<Animator>(true);
 
         states = new Dictionary<PlayerState, IState>
         {
-            {PlayerState.IdleCover, new PlayerIdleState(this)},
-            {PlayerState.Shooting, new PlayerShootingState(this)},
-            {PlayerState.Died, new PlayerDeadState(this)},
+            { PlayerState.IdleCover, new PlayerIdleState(this) },
+            { PlayerState.Shooting,  new PlayerShootingState(this) },
+            { PlayerState.Died,      new PlayerDeadState(this) },
         };
+
         stateMachine = new StateMachine();
         stateMachine.ChangeState(states[PlayerState.IdleCover]);
+
+        if (ResetManager.Instance != null)
+        {
+            ResetManager.Instance.Register(this);
+        }
     }
 
-
-
-    // ————————————————————————————————————————————————————————————————————————
-    // EVENT SUBSRIPTIONS
-    void OnEnable()
+    private void OnEnable()
     {
-        if(health != null) health.OnDied += HandleDeath;
+        if (health != null) health.OnDied += HandleDeath;
     }
-    void OnDisable()
+
+    private void OnDisable()
     {
-        if(health != null) health.OnDied -= HandleDeath;
+        if (health != null) health.OnDied -= HandleDeath;
     }
-    // ————————————————————————————————————————————————————————————————————————
 
-
-
-
-
-    // ————————————————————————————————————————————————————————————————————————
-    void Update()
+    private void OnDestroy()
     {
-        if (InputManager.Instance.IsTouching)
+        if (Instance == this) Instance = null;
+        if (ResetManager.Instance != null)
+        {
+            ResetManager.Instance.Unregister(this);
+        }
+    }
+
+    private void Update()
+    {
+        if (GameManager.Instance == null || GameManager.Instance.CurrentState != GameState.Playing)
+            return;
+
+        if (!IsAlive || CurrentState == PlayerState.Died)
+            return;
+
+        if (InputManager.Instance != null && InputManager.Instance.IsTouching)
         {
             ChangeState(PlayerState.Shooting);
         }
@@ -92,37 +104,35 @@ public class PlayerController : MonoBehaviour
         }
 
         stateMachine.Update(Time.deltaTime);
-
     }
 
 
 
-
-
-
-    // ————————————————————————————————————————————————————————————————————————
-    // HANDLE PLAYER DEATH
-    void ChangeState(PlayerState nextState)
+    // ----------------------------------------------------------------
+    // --- CONTROL PLAYER STATE ------
+    private void ChangeState(PlayerState nextState)
     {
-        if(nextState == CurrentState) return;   // EARLY EXIT
+        if (nextState == CurrentState) return;
         CurrentState = nextState;
         stateMachine.ChangeState(states[nextState]);
         OnStateChanged?.Invoke(CurrentState);
     }
-    // ————————————————————————————————————————————————————————————————————————
+    // ----------------------------------------------------------------
 
 
 
 
-// ————————————————————————————————————————————————————————————————————————
-    //  PLAYER SHOOTING MECHANISM
+
+    // --------------------------------------------------------------------------------------------------------------------------------
+    /// <summary>
+    /// ---- HANDLE PLAYER SHOOTING LOGIC -----
+    /// </summary>
+    /// <returns></returns>
     private Vector3 GetAimPosition()
     {
         if (AimCursor.Instance != null)
         {
             Transform cursorTarget = AimCursor.Instance.CurrentTarget;
-
-            // Validate that the detected collider belongs to an enemy with Health
             if (cursorTarget != null && cursorTarget.GetComponentInParent<Health>() != null)
             {
                 CurrentTarget = cursorTarget;
@@ -133,7 +143,6 @@ public class PlayerController : MonoBehaviour
             return AimCursor.Instance.AimWorldPoint;
         }
 
-        // Fallback if AimCursor is not in scene
         Vector3 currentAimPoint = Vector3.zero;
         Ray ray = Camera.main.ScreenPointToRay(InputManager.Instance.AimPosition);
         if (Physics.Raycast(ray, out RaycastHit hit, 200f))
@@ -152,30 +161,81 @@ public class PlayerController : MonoBehaviour
 
     public void TryShoot()
     {
-        if (weapon == null) return;
+        if (weapon == null || !IsAlive) return;
         ChangeState(PlayerState.Shooting);
 
         if (weapon.TryFire(GetAimPosition(), CurrentTarget))
         {
             OnShotFired?.Invoke();
-        }else if(weapon.IsReloading)
+        }
+        else if (weapon.IsReloading)
         {
             ChangeState(PlayerState.IdleCover);
         }
     }
-    // ————————————————————————————————————————————————————————————————————————
+    // --------------------------------------------------------------------------------------------------------------------------------
 
 
 
 
 
-    // ————————————————————————————————————————————————————————————————————————
-    // HANDLE PLAYER DEATH
-    void HandleDeath()
+
+
+    private void HandleDeath()
     {
-        
+        ChangeState(PlayerState.Died);
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.FailLevel();
+        }
     }
-    // ————————————————————————————————————————————————————————————————————————
 
+    public void ResetState()
+    {
+        if (!gameObject.activeSelf)
+        {
+            gameObject.SetActive(true);
+        }
+        if (PlayerBody != null && !PlayerBody.gameObject.activeSelf)
+        {
+            PlayerBody.gameObject.SetActive(true);
+        }
 
+        //  PASS PLAYER CONTROLLER TO PLAYERBOATMOTOR FOR RE-ATTACH
+        if (PlayerBoatMotor.Current != null)
+        {
+            PlayerBoatMotor.Current.Init(gameObject);
+        }
+
+        // DISABLE PLAYER RAGDOLL CONTROLLER AND REVIVE PLAYER BODY
+        if (ragdollController != null)
+        {
+            ragdollController.ReviveRagdoll();
+        }
+
+        // RESET PLAYER BODY TO PLAYER SEAT
+        if (PlayerBody != null && playerSeat != null)
+        {
+            PlayerBody.SetParent(playerSeat, false);
+            PlayerBody.localPosition = Vector3.zero;
+            PlayerBody.localRotation = Quaternion.identity;
+        }
+
+        // RESET ANIMATOR TO INITIAL STATE
+        if (animator != null)
+        {
+            animator.Rebind();
+            animator.Update(0f);
+        }
+
+        // RESET PLAYER HEALTH AND TARGET
+        CurrentTarget = null;
+        if (health != null)
+        {
+            health.ResetHealth();
+        }
+
+        OnPlayerReset?.Invoke(PlayerBody);
+        ChangeState(PlayerState.IdleCover);
+    }
 }

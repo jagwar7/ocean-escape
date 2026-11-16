@@ -168,7 +168,7 @@ public class EnemyBoat : MonoBehaviour
     {
         if (CurrentState == BoatState.Dead) return;
         SetState(BoatState.Dead);
-        EventBus.Broadcast(new EnemyDied(Id));
+        EventBus.Broadcast(new OnEnemyDied(Id));
     }
     // ------------------------------------------------------------------------------------------------
 
@@ -233,7 +233,7 @@ public class EnemyBoat : MonoBehaviour
     {
         if (_player == null)
         {
-            if (PlayerBoatMotor.Current == null) return;
+            if (PlayerBoatMotor.Current == null || PlayerController.Instance.IsAlive == false) return;
             _player = PlayerBoatMotor.Current.transform;
         }
 

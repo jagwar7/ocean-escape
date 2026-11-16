@@ -5,64 +5,68 @@ public class PlayerAnimController : MonoBehaviour
     private Animator animator;
     private PlayerController player;
     private Transform playerBodyTransform;
-    
-    public Vector3 shootingRotaion;
-    public Vector3 defaultRotaion;
 
+    public Vector3 shootingRotation;
+    public Vector3 defaultRotation;
 
     void Awake()
     {
         player = GetComponentInParent<PlayerController>();
         animator = GetComponentInChildren<Animator>();
-        playerBodyTransform = animator.transform;
+        playerBodyTransform = animator != null ? animator.transform : null;
 
-        if(player != null)
+        if (player != null)
         {
-            defaultRotaion = new Vector3(player.transform.localRotation.x, 
-                                        player.transform.localRotation.y-90,
-                                        player.transform.localRotation.z);
-            shootingRotaion = new Vector3(player.transform.localRotation.x, 
-                                        player.transform.localRotation.y-165,
-                                        player.transform.localRotation.z);
+            Vector3 euler = player.transform.localEulerAngles;
+            defaultRotation = new Vector3(euler.x, euler.y - 90f, euler.z);
+            shootingRotation = new Vector3(euler.x, euler.y - 165f, euler.z);
         }
     }
 
-
-
-
     // ————————————————————————————————————————————————————————————————————————
-    // SUBSCRIPTIPON OF PLAYER STATES...
+    // SUBSCRIPTION OF PLAYER STATES…
     void OnEnable()
     {
-        if(player != null) player.OnStateChanged += OnPlayerStateChanged;   
+        if (player != null)
+        {
+            player.OnStateChanged += OnPlayerStateChanged;
+            player.OnPlayerReset += ResetAnimController;
+            ResetAnimController(player.PlayerBody);
+        }
     }
+
     void OnDisable()
     {
-        if(player != null) player.OnStateChanged -= OnPlayerStateChanged;
+        if (player != null)
+        {
+            player.OnStateChanged -= OnPlayerStateChanged;
+            player.OnPlayerReset -= ResetAnimController;
+        }
     }
     // ————————————————————————————————————————————————————————————————————————
-
 
     void Update()
     {
-        if(player.CurrentState == PlayerState.Shooting)
+        if (player == null) return;
+
+        if (player.CurrentState == PlayerState.Shooting)
         {
-            HandleLookRotation(shootingRotaion);
-        }else if(player.CurrentState == PlayerState.IdleCover)
+            HandleLookRotation(shootingRotation);
+        }
+        else if (player.CurrentState == PlayerState.IdleCover)
         {
-            HandleLookRotation(defaultRotaion);
+            HandleLookRotation(defaultRotation);
         }
     }
 
-
     // ————————————————————————————————————————————————————————————————————————
     /// <summary>
-    /// ---- SWTICH ANIMATION STATE BASED ON PLAYER CURRENT STATES ----- 
+    /// ---- SWITCH ANIMATION STATE BASED ON PLAYER CURRENT STATES ——
     /// </summary>
     /// <param name="playerState"></param>
     private void OnPlayerStateChanged(PlayerState playerState)
     {
-        if(player == null || animator == null) return;
+        if (player == null || animator == null) return;
 
         switch (playerState)
         {
@@ -75,7 +79,6 @@ public class PlayerAnimController : MonoBehaviour
             default:
                 PlayIdleAnimation();
                 break;
-
         }
     }
 
@@ -83,16 +86,23 @@ public class PlayerAnimController : MonoBehaviour
     {
         animator.SetBool("IsShooting", false);
     }
+
     void PlayShootingAnimation()
     {
-       animator.SetBool("IsShooting", true);
+        animator.SetBool("IsShooting", true);
     }
+
     void HandleLookRotation(Vector3 eulerAngles)
     {
+        if (playerBodyTransform == null) return;
         Quaternion targetRotation = Quaternion.Euler(eulerAngles);
         playerBodyTransform.rotation = Quaternion.Slerp(playerBodyTransform.rotation, targetRotation, 10f * Time.deltaTime);
     }
-
     // ————————————————————————————————————————————————————————————————————————
 
+    void ResetAnimController(Transform newBody)
+    {
+        animator = newBody != null ? newBody.GetComponentInChildren<Animator>() : null;
+        playerBodyTransform = animator != null ? animator.transform : null;
+    }
 }
