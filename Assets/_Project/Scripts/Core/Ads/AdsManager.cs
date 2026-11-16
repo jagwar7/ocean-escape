@@ -41,12 +41,12 @@ public class AdsManager : MonoBehaviour
 
     private void OnEnable()
     {
-        EventBus.Subscribe<GameStateChanged>(OnGameStateChanged);       
+        EventBus.Subscribe<OnGameStateChanged>(OnGameStateChanged);       
     }
 
     private void OnDisable()
     {
-        EventBus.Unsubscribe<GameStateChanged>(OnGameStateChanged);
+        EventBus.Unsubscribe<OnGameStateChanged>(OnGameStateChanged);
     }
 
     private void OnDestroy()
@@ -58,7 +58,7 @@ public class AdsManager : MonoBehaviour
         }       
     }
 
-    private void OnGameStateChanged(GameStateChanged e)
+    private void OnGameStateChanged(OnGameStateChanged e)
     {
         if(GameManager.Instance == null) return;
 
