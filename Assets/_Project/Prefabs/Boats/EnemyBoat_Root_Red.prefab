@@ -355,6 +355,7 @@ GameObject:
   - component: {fileID: 6599354955783388147}
   - component: {fileID: 4710567774334050741}
   - component: {fileID: 2478960905153870931}
+  - component: {fileID: 8903238188612657053}
   m_Layer: 6
   m_Name: EnemyBoat_Root_Red
   m_TagString: Untagged
@@ -1099,3 +1100,31 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0827132eeee044e8eac1daaa9ae5367d, type: 3}
   m_PrefabInstance: {fileID: 3200826857042055736}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &8903238188612657053
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5005777962104158635}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dbe2a9122b92442bbc2897c086be21b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BoatSplash
+  splashMaterial: {fileID: 2100000, guid: dd2040900a7a4af0954a73ad3b21dda7, type: 2}
+  bowOffset: {x: 0, y: 0.15, z: 2.1}
+  sternOffset: {x: 0, y: 0.25, z: -3}
+  sideOffsetX: 1.6
+  sideOffsetZ: 0.5
+  maxSpeed: 12
+  bowRate: 200
+  sideRate: 180
+  sternRate: 100
+  spraySizeMin: 0.15
+  spraySizeMax: 0.45
+  sprayLifeMin: 0.25
+  sprayLifeMax: 0.5
+  sternLifeMin: 0.6
+  sternLifeMax: 1.2
+  alwaysEmit: 0

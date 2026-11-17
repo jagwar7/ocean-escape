@@ -89,6 +89,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AimCursor
   panel: {fileID: 191060381938621113}
+  cursorImage: {fileID: 0}
+  normalColor: {r: 1, g: 1, b: 1, a: 1}
+  lockedColor: {r: 1, g: 0.25, b: 0.25, a: 1}
+  mainCamera: {fileID: 0}
+  enemyLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  environmentLayer:
+    serializedVersion: 2
+    m_Bits: 256
+  radiusMultiplier: 1
+  maxAimDistance: 150
 --- !u!1 &1289900174585912811
 GameObject:
   m_ObjectHideFlags: 0
@@ -4827,7 +4839,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 4699057040877721490}
         m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
-        m_MethodName: OnHomePressed
+        m_MethodName: OnRestartPressed
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -5571,6 +5583,7 @@ GameObject:
   - component: {fileID: 2047226954354347529}
   - component: {fileID: 3238518086071352610}
   - component: {fileID: 2592266148845851427}
+  - component: {fileID: 7818974442525583284}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -5723,6 +5736,18 @@ MonoBehaviour:
     distanceOffset: 10
   - laneOffset: 2
     distanceOffset: 22
+--- !u!114 &7818974442525583284
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8282437744781055121}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80d2cbab9905f462fa0d6baba8b53849, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ResetManager
 --- !u!1 &8325696069948622019
 GameObject:
   m_ObjectHideFlags: 0

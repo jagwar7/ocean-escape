@@ -26,12 +26,14 @@ public class PlayerController : MonoBehaviour, IResettable
     private StateMachine stateMachine;
     private Dictionary<PlayerState, IState> states;
     public event Action<PlayerState> OnStateChanged;
-    public PlayerState CurrentState { get; private set; } = PlayerState.IdleCover;
+    public PlayerState CurrentState = PlayerState.IdleCover;
 
     public event Action OnShotFired;
     public event Action<Transform> OnPlayerReset;
     public Vector3 CurrentAimPosition { get; private set; }
     public Transform CurrentTarget { get; private set; }
+    public float ShootPositionX;
+    public float DefaultPositionX;
 
     public bool IsAlive => health != null && !health.IsDead;
 
@@ -50,6 +52,8 @@ public class PlayerController : MonoBehaviour, IResettable
         health = GetComponent<Health>();
         ragdollController = GetComponent<RagdollController>();
         animator = GetComponentInChildren<Animator>(true);
+        DefaultPositionX = transform.position.x;
+
 
         states = new Dictionary<PlayerState, IState>
         {
@@ -97,12 +101,17 @@ public class PlayerController : MonoBehaviour, IResettable
         if (InputManager.Instance != null && InputManager.Instance.IsTouching)
         {
             ChangeState(PlayerState.Shooting);
+            MoveToPosition(ShootPositionX);
         }
         else
         {
             ChangeState(PlayerState.IdleCover);
+            MoveToPosition(DefaultPositionX);
         }
-
+        if (InputManager.Instance != null && InputManager.Instance.IsTouching && CurrentState != PlayerState.Shooting)
+        {
+            Debug.Log($"[LAG] IsTouching=TRUE, but CurrentState={CurrentState} at {Time.time:F2}");
+        }
         stateMachine.Update(Time.deltaTime);
     }
 
@@ -180,6 +189,17 @@ public class PlayerController : MonoBehaviour, IResettable
 
 
 
+
+    // --------------------------------------------------------------------------------------------------------------------------------
+    // THIS FUNTION WILL MOVE PLAYER POSITION TO SLIGHT RIGHT WHILE SHOOTIG
+    public void MoveToPosition(float targetX)
+    {
+        Vector3 pos = transform.position;
+        pos.x = Mathf.Lerp(pos.x, targetX, 10f * Time.deltaTime);
+        transform.position = pos;
+    }
+
+    // --------------------------------------------------------------------------------------------------------------------------------
 
     private void HandleDeath()
     {
