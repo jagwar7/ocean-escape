@@ -357,7 +357,7 @@ GameObject:
   - component: {fileID: 2478960905153870931}
   - component: {fileID: 8903238188612657053}
   m_Layer: 6
-  m_Name: EnemyBoat_Root_Red
+  m_Name: EnemyBoat_Root_WHITE
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

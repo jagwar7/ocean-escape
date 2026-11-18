@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1785160102726272827}
   - component: {fileID: 1722208069881030243}
   - component: {fileID: 4842338850684513285}
-  - component: {fileID: 5098696898349719957}
+  - component: {fileID: 8113533558640054930}
   m_Layer: 0
   m_Name: Curson_IMG
   m_TagString: Untagged
@@ -66,7 +66,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 3175409576550755008, guid: 0a0e91d1210964a2cb52de9108629f38, type: 3}
+  m_Sprite: {fileID: -4078077724932401508, guid: de7a0e634faf345b59bc453026316699, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -76,7 +76,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &5098696898349719957
+--- !u!114 &8113533558640054930
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -85,22 +85,20 @@ MonoBehaviour:
   m_GameObject: {fileID: 992083910045537775}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6b274d0ff9a6d45efae421c2e59a7c8f, type: 3}
+  m_Script: {fileID: 11500000, guid: 310384927c1af49f1895cf590b4288a6, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AimCursor
-  panel: {fileID: 191060381938621113}
-  cursorImage: {fileID: 0}
-  normalColor: {r: 1, g: 1, b: 1, a: 1}
-  lockedColor: {r: 1, g: 0.25, b: 0.25, a: 1}
+  m_EditorClassIdentifier: Assembly-CSharp::AimCrosshair
+  crosshairImage: {fileID: 4842338850684513285}
+  defaultColor: {r: 1, g: 1, b: 1, a: 1}
+  detectColor: {r: 0.0022608931, g: 0.9622642, b: 0, a: 1}
+  hitColor: {r: 1, g: 0, b: 0, a: 1}
   mainCamera: {fileID: 0}
-  enemyLayer:
+  enmeyLayer:
     serializedVersion: 2
     m_Bits: 128
   environmentLayer:
     serializedVersion: 2
     m_Bits: 256
-  radiusMultiplier: 1
-  maxAimDistance: 150
 --- !u!1 &1289900174585912811
 GameObject:
   m_ObjectHideFlags: 0
@@ -5579,11 +5577,11 @@ GameObject:
   - component: {fileID: 7826188774632365044}
   - component: {fileID: 1056017796620527166}
   - component: {fileID: 4699057040877721490}
-  - component: {fileID: 6309801039832189191}
   - component: {fileID: 2047226954354347529}
   - component: {fileID: 3238518086071352610}
   - component: {fileID: 2592266148845851427}
   - component: {fileID: 7818974442525583284}
+  - component: {fileID: 901802735556141460}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -5673,19 +5671,6 @@ MonoBehaviour:
   menuScreens: []
   musicToggle: {fileID: 7041580151505513286}
   sfxToggle: {fileID: 5668157654192018621}
---- !u!114 &6309801039832189191
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8282437744781055121}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 99d7dae11e461405a9245259d72e40b4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InputManager
-  IsTouching: 0
 --- !u!114 &2047226954354347529
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5748,6 +5733,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 80d2cbab9905f462fa0d6baba8b53849, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ResetManager
+--- !u!114 &901802735556141460
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8282437744781055121}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c720ce53a1c24a3aadd50796d173b2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InputManagerX
+  bannerHeight: 50
+  sensitivity: 1
+  IsTouching: 0
 --- !u!1 &8325696069948622019
 GameObject:
   m_ObjectHideFlags: 0

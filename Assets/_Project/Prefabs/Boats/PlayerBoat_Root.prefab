@@ -1,5 +1,58 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &438844753904102578
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8883193525143986347}
+  - component: {fileID: 1298627259760960263}
+  m_Layer: 0
+  m_Name: Boat_back_collider
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8883193525143986347
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 438844753904102578}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7037821058890106825}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &1298627259760960263
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 438844753904102578}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.0028837393, y: 0.03348572, z: 0.019602887}
+  m_Center: {x: 0.0373282, y: -0.0009722519, z: -0.0013260376}
 --- !u!1 &2543067352293761782
 GameObject:
   m_ObjectHideFlags: 0
@@ -246,8 +299,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.01840675, y: 0.0125904055, z: 0.028479232}
-  m_Center: {x: 0.0016944086, y: 0, z: 0.010279235}
+  m_Size: {x: 0.01840675, y: 0.01772308, z: 0.030890059}
+  m_Center: {x: 0.0016944086, y: -0.0012066334, z: 0.011484675}
 --- !u!4 &3019794812962020150 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: d2f29007e4caa4939be8baf7317d0161, type: 3}
@@ -479,6 +532,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0827132eeee044e8eac1daaa9ae5367d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7671153798703917084}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0827132eeee044e8eac1daaa9ae5367d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8883193525143986347}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0827132eeee044e8eac1daaa9ae5367d, type: 3}
 --- !u!4 &7037821058890106825 stripped

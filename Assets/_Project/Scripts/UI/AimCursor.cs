@@ -59,7 +59,8 @@ public class AimCursor : MonoBehaviour
         if (InputManager.Instance == null || panel == null || _rect == null)
             return;
 
-        Vector2 screenAimPos = InputManager.Instance.AimPosition;
+        Vector2 screenAimPos = InputManager.Instance.CrosshairPosition;
+        Debug.Log("AIM POSITION");
 
         if (RectTransformUtility.ScreenPointToLocalPointInRectangle(panel, screenAimPos, _uiCamera, out Vector2 local))
         {
@@ -118,6 +119,7 @@ public class AimCursor : MonoBehaviour
                 AimWorldPoint = aimRay.GetPoint(maxAimDistance);
 
             if (cursorImage != null) cursorImage.color = normalColor;
+
         }
     }
 

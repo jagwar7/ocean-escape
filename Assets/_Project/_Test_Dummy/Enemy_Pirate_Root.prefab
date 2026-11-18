@@ -80,7 +80,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5dc68365046bf42f2b453cb597336bda, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RagdollController
-  destroyAfterSecond: 5
   ragdollBodies:
   - {fileID: 6386663985815744939}
   - {fileID: 6386663985815744939}
@@ -103,6 +102,7 @@ MonoBehaviour:
   - {fileID: 4993868523609464713}
   - {fileID: 2926760859382639170}
   - {fileID: 5439523365538202286}
+  keepCollidersAsHitboxesWhenAlive: 1
 --- !u!114 &7547535143310945770
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -494,9 +494,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.10037684
-  m_Height: 0.33458945
+  m_Height: 0.45693824
   m_Direction: 1
-  m_Center: {x: 0, y: 0.16729473, z: 0}
+  m_Center: {x: 8.922692e-11, y: 0.22846936, z: -9.503715e-12}
 --- !u!54 &1797172707202268723
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -595,9 +595,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.08657362
-  m_Height: 0.3462945
+  m_Height: 0.52961147
   m_Direction: 1
-  m_Center: {x: 0, y: 0.17314725, z: 0}
+  m_Center: {x: -0.000000001402645, y: 0.26480594, z: -0.0000000031275889}
 --- !u!54 &1172160049478799657
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -695,10 +695,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.06303401
-  m_Height: 0.31517005
+  m_Radius: 0.11896966
+  m_Height: 0.39649963
   m_Direction: 1
-  m_Center: {x: 0, y: 0.15758502, z: 0}
+  m_Center: {x: -0.0000000031394072, y: 0.19824986, z: 0.0152655365}
 --- !u!54 &595547214826814553
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -796,10 +796,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.060804464
-  m_Height: 0.24321786
+  m_Radius: 0.126886
+  m_Height: 0.3652154
   m_Direction: 1
-  m_Center: {x: 0, y: 0.12160893, z: 0}
+  m_Center: {x: 0.0000000016548817, y: 0.18260774, z: -0.00509236}
 --- !u!54 &3847813036027813061
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -897,8 +897,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.43785882, y: 0.21076667, z: 0.23826039}
-  m_Center: {x: 0.00000093877316, y: 0.10538346, z: -0.0017338023}
+  m_Size: {x: 0.71235824, y: 0.515779, z: 0.23826039}
+  m_Center: {x: -0.005082369, y: 0.1663903, z: -0.0017338024}
 --- !u!54 &9200505228396403955
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -996,8 +996,8 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.109464705
-  m_Center: {x: 0, y: 0.109464705, z: 0}
+  m_Radius: 0.45513093
+  m_Center: {x: 6.9304827e-13, y: 0.37379754, z: -2.0136978e-12}
 --- !u!54 &9150537575906100354
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1100,8 +1100,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.43785882, y: 0.26570714, z: 0.23822904}
-  m_Center: {x: 0.000006005168, y: 0.078703, z: -0.00012420118}
+  m_Size: {x: 0.43785882, y: 0.28604043, z: 0.23822904}
+  m_Center: {x: 0.000006005168, y: 0.08886963, z: -0.00012420118}
 --- !u!54 &2570652255047660306
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1153,10 +1153,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.060801126
-  m_Height: 0.2432045
+  m_Radius: 0.14214195
+  m_Height: 0.40586224
   m_Direction: 1
-  m_Center: {x: 0, y: 0.12160225, z: 0}
+  m_Center: {x: -0.0000000021071016, y: 0.1520972, z: 0.020335346}
 --- !u!54 &8808135093861923238
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1259,10 +1259,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.0630339
-  m_Height: 0.3151695
+  m_Radius: 0.113872156
+  m_Height: 0.3761695
   m_Direction: 1
-  m_Center: {x: 0, y: 0.15758476, z: 0}
+  m_Center: {x: 0.0000000016112962, y: 0.18808478, z: 0.0000000076473725}
 --- !u!54 &3383739520881128906
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1361,9 +1361,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.10040677
-  m_Height: 0.33468923
+  m_Height: 0.465778
   m_Direction: 1
-  m_Center: {x: 0, y: 0.16734461, z: 0}
+  m_Center: {x: 5.0548804e-10, y: 0.23288947, z: 1.2608116e-12}
 --- !u!54 &6386663985815744939
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1462,9 +1462,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.08623185
-  m_Height: 0.3449274
+  m_Height: 0.5287415
   m_Direction: 1
-  m_Center: {x: 0, y: 0.1724637, z: 0}
+  m_Center: {x: 0.0000000027504092, y: 0.26437002, z: 0.0000000028190146}
 --- !u!54 &8890511961960793939
 Rigidbody:
   m_ObjectHideFlags: 0
