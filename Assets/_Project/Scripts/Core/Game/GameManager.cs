@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
@@ -8,7 +7,7 @@ public class GameManager : MonoBehaviour
 
     private void Awake()
     {
-        if(Instance != null && Instance != this)
+        if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
             return;
@@ -16,20 +15,23 @@ public class GameManager : MonoBehaviour
         Instance = this;
     }
 
-
     private void Start()
     {
-        EventBus.Broadcast(new GameStateChanged(GameState.MainMenu, CurrentState));
+        EventBus.Broadcast(new OnGameStateChanged(GameState.MainMenu, GameState.MainMenu));
     }
 
-    public void GoToMainMenu() => SetState(GameState.MainMenu);
-
+    public void GoToMainMenu()
+    {
+        if (ResetManager.Instance != null)
+        {
+            ResetManager.Instance.ResetAll();
+        }
+        SetState(GameState.MainMenu);
+    }
 
     public void StartPlaying()
     {
-        if(CurrentState == GameState.MainMenu ||
-            CurrentState == GameState.LevelFail
-        )
+        if (CurrentState == GameState.MainMenu)
         {
             SetState(GameState.Playing);
         }
@@ -37,7 +39,7 @@ public class GameManager : MonoBehaviour
 
     public void PauseGame()
     {
-        if(CurrentState == GameState.Playing)
+        if (CurrentState == GameState.Playing)
         {
             SetState(GameState.Paused);
         }
@@ -45,7 +47,7 @@ public class GameManager : MonoBehaviour
 
     public void ResumeGame()
     {
-        if(CurrentState == GameState.Paused)
+        if (CurrentState == GameState.Paused)
         {
             SetState(GameState.Playing);
         }
@@ -53,7 +55,7 @@ public class GameManager : MonoBehaviour
 
     public void PreCompleteLevel()
     {
-        if(CurrentState == GameState.Playing)
+        if (CurrentState == GameState.Playing)
         {
             SetState(GameState.LevelPreComplete);
         }
@@ -61,7 +63,7 @@ public class GameManager : MonoBehaviour
 
     public void CompleteLevel()
     {
-        if(CurrentState == GameState.Playing || CurrentState == GameState.LevelPreComplete)
+        if (CurrentState == GameState.Playing || CurrentState == GameState.LevelPreComplete)
         {
             SetState(GameState.LevelComplete);
         }
@@ -69,19 +71,17 @@ public class GameManager : MonoBehaviour
 
     public void FailLevel()
     {
-        if(CurrentState == GameState.Playing)
+        if (CurrentState == GameState.Playing)
         {
             SetState(GameState.LevelFail);
-            Debug.Log($"GAME MANAGER: GAME STATED: {CurrentState}");
         }
     }
 
-
     private void SetState(GameState newState)
     {
-        if(newState == CurrentState) return;
+        if (newState == CurrentState) return;
         GameState previous = CurrentState;
         CurrentState = newState;
-        EventBus.Broadcast(new GameStateChanged(previous, newState));
+        EventBus.Broadcast(new OnGameStateChanged(previous, newState));
     }
 }

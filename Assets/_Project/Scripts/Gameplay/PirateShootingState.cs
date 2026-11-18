@@ -9,6 +9,7 @@ public class PirateShootingState : IState
     private PirateConfig config;
     private float shootingTimer;
     private float lastFiredTime;
+    private int randomOffset;
 
     public PirateShootingState(EnemyPirate stateOwner, PirateConfig config)
     {
@@ -20,6 +21,7 @@ public class PirateShootingState : IState
     {
         shootingTimer = 0;
         lastFiredTime = 0;
+        randomOffset = Random.Range(1, 5);
     }
 
     public void Update(float deltaTime)
@@ -35,7 +37,7 @@ public class PirateShootingState : IState
         
 
         shootingTimer += deltaTime;
-        if(shootingTimer >= config.ShootingDuration)
+        if(shootingTimer >= config.ShootingDuration + randomOffset)
         {
             stateOwner.ChangeState(PirateState.Idle);
         }

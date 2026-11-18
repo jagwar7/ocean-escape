@@ -1,46 +1,60 @@
-// OceanJumper/StylizedWater — v6
-// v6 (2026-11-03, jagwar's final call on the water look): the water
-// surface is STATIC — Swell Height is meant to sit at 0. What the eye
-// reads as "waves" is a texture of painted white CREST STROKES
-// (FoamCrests.png: sparse curved arcs, like the approved reference
-// snapshots) that slowly DRIFTS across the flat surface — the drift
-// is the transition that makes the water feel alive and moving.
-// v5's stretched-smear lines were too weak a change; v6 replaces the
-// foam layer outright with the crest-stroke texture. All other v4
-// property names are unchanged, so existing materials keep every
-// tuned value; _FoamTex now expects the crest texture.
-//   - Colour: distance gradient — deep blue near the camera, bright
-//     turquoise further out, then REAL scene fog melts the horizon.
-//   - Shore foam: scene-depth based (kept from v2) — foam hugs anything
-//     crossing the surface. Needs the URP Asset "Depth Texture" ON.
-//   - Vertex swell: still present but intended at 0 (static surface).
-//     BoatBob no longer syncs to the water; it is the boat's own
-//     small idle motion now.
+// OceanJumper/StylizedWater — v8
+// v7 (2026-11-16, target = COMBAT / RELOADING reference snapshots):
+// structural rebuild of the COLOUR chain, not a value tweak of v6.
+// What was wrong in the scene (verified from the project files):
+//   - Fog was OFF, skybox was the Unity default, ambient was dark grey,
+//     and the post profile (ACES / Bloom / Saturation 28) existed on disk
+//     but was in NO scene Volume, so nothing lifted the picture.
+//   - Water colours were close in hue but the distance gradient was only
+//     2 stops (Deep -> Far) with no sky reflection, so the far field
+//     never went pale cyan the way the reference does.
+// What v7 changes (same property names as v6, so Water_Mat keeps its values):
+//   - 3-stop distance gradient, sampled from the reference by code:
+//     Deep #1784A5 (near, 0-8 m) -> Mid #2A94BC (8-30 m) -> Far #56B7D5 (30-90 m).
+//   - Fresnel sky tint: at grazing angles (low camera looking forward,
+//     the real play camera) water lerps toward pale sky #9EF6FC.
+//   - Blotch drift kept, gentler (0.4). Crest strokes kept on jagwar's OWN
+//     WaterWave_Texture 2.png (NOT FoamCrests.png — retired, never used).
+//   - Swell stays 0 (static surface, v6 decision). Shore foam via scene
+//     depth (needs Depth Texture ON — it is ON in all three RP assets).
+//   - Mobile-cheap: 4 texture samples, no refraction, no real reflections.
+//   - Fog: MixFog kept — it only works once Fog is ON in Lighting (done
+//     separately in the scene: Linear fog, colour #9EF6FC, 45-110).
+// v8 (2026-11-16, jagwar: water gets lighter as the boat sails, centre
+// dark / edges pale — must not happen): the far field was washed out by
+// THREE pale pushes at once — Far colour #56B7D5 (light blue), Fresnel
+// 0.25 toward near-white sky #9EF6FC, and FULL scene fog to #9EF6FC.
+// Fix: Far colour is a saturated cyan now (#1F9CBF, near Mid), Fresnel
+// cut to 0.12 with a saturated blue tint, and the water takes only 30%
+// of the scene fog. The water keeps one saturated cyan family from the
+// boat to the horizon; the scene fog itself is untouched.
 Shader "OceanJumper/StylizedWater"
 {
     Properties
     {
-        _DeepColor    ("Deep Color (near)", Color)    = (0.02, 0.30, 0.60, 1)
-        _FarColor     ("Far Color", Color)            = (0.08, 0.58, 0.82, 1)
+        _DeepColor    ("Deep Color (near)", Color)    = (0.09, 0.52, 0.65, 1)
+        _MidColor     ("Mid Color", Color)            = (0.16, 0.58, 0.74, 1)
+        _FarColor     ("Far Color", Color)            = (0.34, 0.72, 0.84, 1)
+        _SkyColor     ("Sky Reflection Color", Color) = (0.62, 0.96, 0.99, 1)
         _FoamColor    ("Foam Color", Color)           = (0.96, 0.99, 1.0, 1)
 
         _BlotchTex    ("Blotch Texture", 2D)          = "gray" {}
         _BlotchScale  ("Blotch Tile Size (m)", Float) = 46
-        _BlotchAmount ("Blotch Amount", Range(0, 1))  = 0.5
+        _BlotchAmount ("Blotch Amount", Range(0, 1))  = 0.4
 
         _FoamTex      ("Wave Crest Texture", 2D)      = "black" {}
-        _FoamTileSize ("Foam Tile Size (m)", Float)   = 30
-        _FoamAmount   ("Foam Amount", Range(0, 1))    = 0.55
-        _ScrollSpeed  ("Scroll Speed", Range(0, 1))   = 0.35
+        _FoamTileSize ("Foam Tile Size (m)", Float)   = 26
+        _FoamAmount   ("Foam Amount", Range(0, 1))    = 0.65
+        _ScrollSpeed  ("Scroll Speed", Range(0, 1))   = 0.6
 
-        _WaveHeight   ("Swell Height", Range(0, 1))   = 0.35
+        _WaveHeight   ("Swell Height", Range(0, 1))   = 0
         _WaveLength   ("Swell Length", Range(6, 30))  = 18
         _WaveSpeed    ("Swell Speed", Range(0, 4))    = 1.1
 
-        _ShoreFoamWidth    ("Shore Foam Width", Range(0.05, 3)) = 1.1
-        _ShoreFoamStrength ("Shore Foam Strength", Range(0, 1)) = 0.9
+        _ShoreFoamWidth    ("Shore Foam Width", Range(0.05, 3)) = 1.6
+        _ShoreFoamStrength ("Shore Foam Strength", Range(0, 1)) = 1.0
 
-        _SpecularStrength ("Specular Strength", Range(0, 1)) = 0.25
+        _SpecularStrength ("Specular Strength", Range(0, 1)) = 0.3
     }
 
     SubShader
@@ -68,7 +82,9 @@ Shader "OceanJumper/StylizedWater"
 
             CBUFFER_START(UnityPerMaterial)
                 half4 _DeepColor;
+                half4 _MidColor;
                 half4 _FarColor;
+                half4 _SkyColor;
                 half4 _FoamColor;
                 float _BlotchScale;
                 half  _BlotchAmount;
@@ -103,6 +119,7 @@ Shader "OceanJumper/StylizedWater"
                 float3 posWS = TransformObjectToWorld(IN.positionOS.xyz);
 
                 // Gentle two-wave swell (shape only — no colour comes from it).
+                // _WaveHeight is 0 in the material, so the surface stays flat.
                 float t = _Time.y * _WaveSpeed;
                 float k1 = 6.28318 / _WaveLength;
                 float k2 = 6.28318 / (_WaveLength * 0.53);
@@ -126,31 +143,32 @@ Shader "OceanJumper/StylizedWater"
             {
                 float t = _Time.y;
 
-                // --- Base colour: distance gradient deep -> far ---
-                half distMix = smoothstep(3.0, 45.0, IN.viewDepth);
-                half3 col = lerp(_DeepColor.rgb, _FarColor.rgb, distMix);
+                // --- Base colour: 3-stop distance gradient ---
+                // Near (under the boat) deep teal, mid bright cyan,
+                // far a saturated cyan near Mid — the whole field stays
+                // one cyan family instead of fading pale with distance.
+                half3 col = lerp(_DeepColor.rgb, _MidColor.rgb, smoothstep(6.0, 22.0, IN.viewDepth));
+                col = lerp(col, _FarColor.rgb, smoothstep(28.0, 85.0, IN.viewDepth));
+
+                // --- Fresnel sky reflection ---
+                // At grazing angles the water picks up a little sky tint.
+                // v8: strength cut 0.25 -> 0.12 and the tint is a saturated
+                // blue now (was near-white #9EF6FC), so grazing water stays
+                // a rich cyan instead of washing out to pale.
+                float3 N = normalize(IN.normalWS);
+                float3 V = normalize(_WorldSpaceCameraPos - IN.positionWS);
+                half fres = pow(1.0 - saturate(dot(N, V)), 3.0);
+                col = lerp(col, _SkyColor.rgb, fres * 0.12);
 
                 // --- Blotch layer: slow large-scale colour drift ---
-                // One texture, sampled twice at different scales/offsets and
-                // multiplied, so its own tiling never shows as a pattern.
                 float2 buv1 = IN.positionWS.xz / _BlotchScale + float2(t * 0.006, t * 0.004) * _ScrollSpeed;
                 float2 buv2 = IN.positionWS.xz / (_BlotchScale * 0.37) + float2(-t * 0.009, t * 0.005) * _ScrollSpeed;
                 float blotch = SAMPLE_TEXTURE2D(_BlotchTex, sampler_BlotchTex, buv1).r
                              * SAMPLE_TEXTURE2D(_BlotchTex, sampler_BlotchTex, buv2).r;
-                // blotch is ~0..1 centred near 0.25 (product of two fields);
-                // remap to a gentle brightness swing around 1.0.
                 float shade = lerp(1.0, 0.76 + blotch * 1.15, _BlotchAmount);
                 col *= shade;
 
                 // --- Wave crest lines: painted strokes on a flat surface ---
-                // The crest texture holds the wave strokes. One sample
-                // drifts slowly AWAY from the boat, toward the horizon
-                // (+Z offset over time = pattern travels to -Z): the
-                // visible sea is BEHIND the boat, so water must stream
-                // away from the viewer, like a wake side — drifting it
-                // toward the camera reads as water flowing INTO the boat.
-                // A second, larger sample of the same texture varies the
-                // strength so the field never looks stamped or uniform.
                 float2 cuv = IN.positionWS.xz / _FoamTileSize
                            + float2(t * 0.004, t * 0.014) * _ScrollSpeed;
                 float crest = SAMPLE_TEXTURE2D(_FoamTex, sampler_FoamTex, cuv).r;
@@ -158,7 +176,7 @@ Shader "OceanJumper/StylizedWater"
                             + float2(-t * 0.002, t * 0.006) * _ScrollSpeed;
                 float vary = SAMPLE_TEXTURE2D(_FoamTex, sampler_FoamTex, cuv2).r;
                 crest *= 0.7 + 0.6 * vary;
-                half lineCut = lerp(0.9, 0.25, _FoamAmount); // Foam Amount = how many crests show
+                half lineCut = lerp(0.9, 0.25, _FoamAmount);
                 half lines = smoothstep(lineCut, lineCut + 0.25, crest);
                 // Band: crests live in the MID field — none under the
                 // camera, none at the horizon (matches the references).
@@ -166,7 +184,7 @@ Shader "OceanJumper/StylizedWater"
                 lines *= 1.0 - smoothstep(45.0, 85.0, IN.viewDepth);
                 half foam = lines;
 
-                // --- Shore foam (scene depth, as v2) ---
+                // --- Shore foam (scene depth) ---
                 float2 screenUV = IN.positionCS.xy / _ScaledScreenParams.xy;
                 float sceneDepth = LinearEyeDepth(SampleSceneDepth(screenUV), _ZBufferParams);
                 float gap = sceneDepth - IN.viewDepth;
@@ -179,15 +197,20 @@ Shader "OceanJumper/StylizedWater"
                 col = lerp(col, _FoamColor.rgb, saturate(foam));
 
                 // --- Soft sun glint from the swell normals ---
-                float3 N = normalize(IN.normalWS);
-                float3 V = normalize(_WorldSpaceCameraPos - IN.positionWS);
                 Light mainLight = GetMainLight();
                 float3 H = normalize(mainLight.direction + V);
                 half spec = pow(saturate(dot(N, H)), 60.0);
                 col += mainLight.color * spec * _SpecularStrength * (1.0 - foam * 0.7);
 
-                // --- Real scene fog: the horizon melt ---
-                col = MixFog(col, IN.fogFactor);
+                // --- Real scene fog: a light atmospheric touch only ---
+                // v8: the water used to take the FULL scene fog (pale
+                // #9EF6FC, 60-140 m), which washed all far water to
+                // near-white and made the whole frame lighter as the boat
+                // sailed. The water now takes only 30% of the fog, so the
+                // far field keeps its saturated cyan and only breathes a
+                // little paler toward the horizon. The scene fog itself is
+                // untouched, so islands and boats still fade into the sky.
+                col = MixFog(col, IN.fogFactor * 0.3);
 
                 return half4(col, 1.0);
             }

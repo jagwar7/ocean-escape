@@ -1,8 +1,7 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-
-
 
 public class LevelManager : MonoBehaviour
 {
@@ -17,9 +16,7 @@ public class LevelManager : MonoBehaviour
     public int CompletedLevelCount => HighestUnlocked - 1;
     public int LevelCount => levelConfigs.Count;
     public bool HasNextLevel => CurrentLevel >= 1 && LevelCount > 0;
-
-    public LevelConfig CurrentConfig { get; private set; }
-
+    public LevelConfig LevelConfig { get; private set; }
 
     [Serializable]
     private class LevelProgress
@@ -29,11 +26,8 @@ public class LevelManager : MonoBehaviour
 
     private const string LevelProgressKey = "level.progress";
 
-
-    void Awake()
+    private void Awake()
     {
-        ResetProgress();
-        // SINGLTON LEVEL MANAGER
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
@@ -41,30 +35,40 @@ public class LevelManager : MonoBehaviour
         }
         Instance = this;
 
-        // TRY GET SAVED LEVEL OR SAVE NEW PROGRESS
-        LevelProgress savedProgess = SaveSystem.Load(LevelProgressKey, new LevelProgress());
-        HighestUnlocked = Mathf.Max(1, savedProgess.highestUnlocked);
-
+        LevelProgress savedProgress = SaveSystem.Load(LevelProgressKey, new LevelProgress());
+        HighestUnlocked = Mathf.Max(1, savedProgress.highestUnlocked);
     }
 
     private void OnEnable()
     {
-        EventBus.Subscribe<GameStateChanged>(OnGameStateChanged);
-    }
-    private void OnDisable()
-    {
-        EventBus.Unsubscribe<GameStateChanged>(OnGameStateChanged);
+        EventBus.Subscribe<OnGameStateChanged>(OnGameStateChanged);
     }
 
-    private void OnGameStateChanged(GameStateChanged e)
+    private void OnDisable()
     {
+        EventBus.Unsubscribe<OnGameStateChanged>(OnGameStateChanged);
+    }
+
+    private void OnGameStateChanged(OnGameStateChanged e)
+    {
+        // Whenever we enter MainMenu (on boot, after Win->Next, after Fail->Retry, or Pause->Home),
+        // stage the current HighestUnlocked level in the background.
         if (e.CurrentState == GameState.MainMenu)
         {
-            ClearLevel();
-            ApplyLevel(HighestUnlocked);
+            StageLevel(HighestUnlocked);
         }
     }
 
+
+
+
+
+
+
+    // --------------------------------------------------------------------------------
+    /// <summary>
+    /// This function will be called by the Play button on the Home screen.
+    /// </summary>
     public void PlayLatestLevel()
     {
         StartLevel(HighestUnlocked);
@@ -72,38 +76,50 @@ public class LevelManager : MonoBehaviour
 
     public void StartLevel(int level)
     {
-        Debug.Log($"LEVEL MANAGER: starting level = {level}");
         if (level < 1)
         {
-            Debug.LogWarning($"Level Manger: level {level} is not a valid number");
+            Debug.LogWarning($"[LevelManager] Level {level} is not a valid number.");
             return;
         }
         if (LevelCount == 0)
         {
-            Debug.LogWarning($"Level Manger: no level configs assigned in the inspector");
+            Debug.LogWarning("[LevelManager] No LevelConfigs assigned in the Inspector.");
+            return;
         }
         if (level > HighestUnlocked)
         {
-            Debug.LogWarning($"Level Manger: level is locked");
+            Debug.LogWarning($"[LevelManager] Level {level} is locked.");
+            return;
         }
-        BeginLevel(level);
+
+        if (CurrentLevel != level || LevelConfig == null)
+        {
+            if (!StageLevel(level)) return;
+        }
+
+        GameManager gm = GameManager.Instance;
+        if (gm == null) return;
+
+        if (gm.CurrentState == GameState.Paused)
+        {
+            gm.ResumeGame();
+        }
+        else if (gm.CurrentState != GameState.Playing)
+        {
+            StartCoroutine(PlayCoroutine(gm));
+        }
     }
+    // --------------------------------------------------------------------------------
 
 
-    public void RestartLevel()
-    {
-        if (CurrentLevel == 0) return;
-        BeginLevel(CurrentLevel);
-    }
-    public void LoadNextLevel()
-    {
-        if (!HasNextLevel) return;
-        BeginLevel(CurrentLevel + 1);
-    }
 
 
+
+
+
+    // --------------------------------------------------------------------------------
     /// <summary>
-    /// complete the current level, save progress, and broadcast the event for the listeners...
+    /// THIS FUNCTION WILL BROADCAST LEVEL COMPLETE, SAVE CURRENT UNCLOCKED LEVEL 
     /// </summary>
     public void CompleteCurrentLevel()
     {
@@ -121,90 +137,86 @@ public class LevelManager : MonoBehaviour
             });
         }
 
-        EventBus.Broadcast(new LevelCompleted(finished));
+        EventBus.Broadcast(new OnLevelCompleted(finished));
         GameManager.Instance.CompleteLevel();
     }
+    // --------------------------------------------------------------------------------
 
-    // Home button: unload the level, back to the menu state.
+
+
+
+
+
+    /// <summary>
+    /// Universal exit from gameplay, win screen, or fail screen back to MainMenu.
+    /// Triggers ResetManager via GameManager before staging the next/current level.
+    /// </summary>
     public void QuitToMenu()
     {
         ClearLevel();
         CurrentLevel = 0;
-        if (GameManager.Instance != null) GameManager.Instance.GoToMainMenu();
-    }
 
-    // FOR TESTING RESET IN EDITOR PLAY MODE
-    public void ResetProgress()
-    {
-        HighestUnlocked = 1;
-        SaveSystem.Save(LevelProgressKey, new LevelProgress { highestUnlocked = 1 });
-    }
-
-    private void BeginLevel(int level)
-    {
-        if (!ApplyLevel(level)) return;
-
-        GameManager gm = GameManager.Instance;
-        if (gm == null) return;
-
-        switch (gm.CurrentState)
+        if (GameManager.Instance != null)
         {
-            case GameState.Paused:
-                gm.ResumeGame();
-                break;
-            case GameState.Playing:
-                break;
-            default:
-                gm.StartPlaying();
-                break;
+            GameManager.Instance.GoToMainMenu();
         }
     }
 
-
     /// <summary>
-    /// apply the config of the given level via SpawnManager and broadcast for the listeners
+    /// Clears old spawned entities and spawns the target level's config without starting gameplay yet.
     /// </summary>
-    /// <param name="level"></param>
-    /// <returns></returns>
-    ///
-    private bool ApplyLevel(int level)
+    private bool StageLevel(int level)
     {
         if (LevelCount == 0)
         {
-            Debug.LogWarning("LevelManager: no level configs assigned in the Inspector.");
+            Debug.LogWarning("[LevelManager] No LevelConfigs assigned in the Inspector.");
             return false;
         }
 
         LevelConfig config = levelConfigs[(level - 1) % LevelCount];
         if (config == null)
         {
-            Debug.LogWarning($"LevelManager: config slot for level {level} is empty.");
-            return false;
-        }
-        if (SpawnManager.Instance == null)
-        {
-            Debug.LogWarning("LevelManager: SpawnManager is missing from the scene.");
+            Debug.LogWarning($"[LevelManager] Config slot for level {level} is empty.");
             return false;
         }
 
-        ClearLevel();   // CLEAR EXISTING LEVEL
+        if (SpawnManager.Instance == null)
+        {
+            Debug.LogWarning("[LevelManager] SpawnManager is missing from the scene.");
+            return false;
+        }
+
+        ClearLevel();
         SpawnManager.Instance.Apply(config);
-        CurrentConfig = config;
+        LevelConfig = config;
         CurrentLevel = level;
-        EventBus.Broadcast(new LevelLoaded(level));
+
+        EventBus.Broadcast(new OnLevelLoaded(level));
         return true;
     }
 
-
-    /// <summary>
-    /// clear everything the current level spawned (via SpawnManager)
-    /// </summary>
     private void ClearLevel()
     {
         if (SpawnManager.Instance != null)
-            SpawnManager.Instance.Clear();
-        CurrentConfig = null;
+        {
+            SpawnManager.Instance.ClearSpawnnedItems();
+        }
+        LevelConfig = null;
+    }
+
+    [ContextMenu("Reset Saved Progress")]
+    public void ResetProgress()
+    {
+        HighestUnlocked = 1;
+        SaveSystem.Save(LevelProgressKey, new LevelProgress { highestUnlocked = 1 });
+        Debug.Log("[LevelManager] Progress reset to Level 1.");
     }
 
 
+    private IEnumerator PlayCoroutine(GameManager gm)
+    {
+        
+        yield return new WaitForSeconds(0.25f);
+        gm.StartPlaying();
+    }
 }
