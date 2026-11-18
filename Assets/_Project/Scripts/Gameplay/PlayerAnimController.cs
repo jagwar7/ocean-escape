@@ -71,12 +71,15 @@ public class PlayerAnimController : MonoBehaviour
         switch (playerState)
         {
             case PlayerState.IdleCover:
+                // Debug.Log("PLAYING IDLE ANIMAITON");
                 PlayIdleAnimation();
                 break;
             case PlayerState.Shooting:
+                // Debug.Log("PLAYING SHOOTING ANIMATION");
                 PlayShootingAnimation();
                 break;
             default:
+                // Debug.Log("PLAYING DEFAULT IDLE ANIMATION");
                 PlayIdleAnimation();
                 break;
         }
@@ -96,7 +99,7 @@ public class PlayerAnimController : MonoBehaviour
     {
         if (playerBodyTransform == null) return;
         Quaternion targetRotation = Quaternion.Euler(eulerAngles);
-        playerBodyTransform.rotation = Quaternion.Slerp(playerBodyTransform.rotation, targetRotation, 10f * Time.deltaTime);
+        playerBodyTransform.rotation = Quaternion.Slerp(playerBodyTransform.rotation, targetRotation, 30f * Time.deltaTime);
     }
     // ————————————————————————————————————————————————————————————————————————
 

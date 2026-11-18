@@ -118,6 +118,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -291.075
       objectReference: {fileID: 0}
+    - target: {fileID: 5439523365538202286, guid: b43ecc073b18844cf81bc631a3b14c07, type: 3}
+      propertyPath: m_Radius
+      value: 0.39834332
+      objectReference: {fileID: 0}
+    - target: {fileID: 5439523365538202286, guid: b43ecc073b18844cf81bc631a3b14c07, type: 3}
+      propertyPath: m_Center.x
+      value: 5.877599e-13
+      objectReference: {fileID: 0}
+    - target: {fileID: 5439523365538202286, guid: b43ecc073b18844cf81bc631a3b14c07, type: 3}
+      propertyPath: m_Center.y
+      value: 0.31700993
+      objectReference: {fileID: 0}
+    - target: {fileID: 5439523365538202286, guid: b43ecc073b18844cf81bc631a3b14c07, type: 3}
+      propertyPath: m_Center.z
+      value: -1.7078379e-12
+      objectReference: {fileID: 0}
     - target: {fileID: 5858093098188406181, guid: b43ecc073b18844cf81bc631a3b14c07, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.19992
@@ -207,9 +223,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   PlayerBody: {fileID: 0}
-  CurrentState: 0
-  playerModelPrefab: {fileID: 3069685066767933599}
   playerSeat: {fileID: 0}
+  playerModelPrefab: {fileID: 3069685066767933599}
+  CurrentState: 0
+  IsTouching: 0
+  ShootPositionX: 0
+  DefaultPositionX: 0
 --- !u!114 &4002112352443347271
 MonoBehaviour:
   m_ObjectHideFlags: 0

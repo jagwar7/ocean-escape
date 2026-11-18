@@ -20,4 +20,4 @@ MonoBehaviour:
   ParticleDuration: 1
   MuzzleFlashParticle: {fileID: 0}
   BulletPrefab: {fileID: 7210392346409140921, guid: 1068943a92754426cbf89ceeb7c385fd, type: 3}
-  ShotClip: {fileID: 0}
+  ShotClip: {fileID: 21300000, guid: 1e749c03320ab4641958cb0b11300300, type: 3}

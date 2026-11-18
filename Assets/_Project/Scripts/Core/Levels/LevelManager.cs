@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -105,7 +106,7 @@ public class LevelManager : MonoBehaviour
         }
         else if (gm.CurrentState != GameState.Playing)
         {
-            gm.StartPlaying();
+            StartCoroutine(PlayCoroutine(gm));
         }
     }
     // --------------------------------------------------------------------------------
@@ -209,5 +210,13 @@ public class LevelManager : MonoBehaviour
         HighestUnlocked = 1;
         SaveSystem.Save(LevelProgressKey, new LevelProgress { highestUnlocked = 1 });
         Debug.Log("[LevelManager] Progress reset to Level 1.");
+    }
+
+
+    private IEnumerator PlayCoroutine(GameManager gm)
+    {
+        
+        yield return new WaitForSeconds(0.25f);
+        gm.StartPlaying();
     }
 }
