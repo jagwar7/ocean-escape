@@ -52,7 +52,7 @@ public class AimCrosshair : MonoBehaviour
             // IF ENVIRONMENT ---> WHITE COLOR
             if(IsInMask(hitInfo.collider.gameObject, enmeyLayer))
             {
-                UpdateColor(TargetColor.Green);
+                UpdateColor(TargetColor.Red);
             }
             else
             {

@@ -179,7 +179,6 @@ public class PlayerController : MonoBehaviour, IResettable
     {
         if (weapon == null || !IsAlive) return;
         // Debug.Log(GetAimPosition());
-
         if (weapon.TryFire(GetAimPosition(), null))
         {
             OnShotFired?.Invoke();
