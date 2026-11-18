@@ -1,27 +1,25 @@
+
+
+
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 public class InputManager : MonoBehaviour
 {
-   public static InputManager Instance {get; private set;}
+    public static InputManager Instance {get; private set;}
 
-    [Header("Tuning")]
-    private float bannerHeight = 50f;
-    private float sensitivity = 1f;
+    [Header("Banner Height")]
+    [SerializeField] private float bannerHeight = 50f;
+    [SerializeField] private float sensitivity = 1f;
 
-    public Vector2 AimPosition {get; private set;}
-    public bool IsTouching = false;
+    public Vector2 CrosshairPosition {get; private set;}
 
-    public bool IsFiring => IsTouching && (GameManager.Instance == null || GameManager.Instance.CurrentState == GameState.Playing);
+    public bool IsTouching;
+    public bool IsFiring => IsTouching && GameManager.Instance != null && GameManager.Instance.CurrentState == GameState.Playing;
 
 
-    private bool _touchClaimed;
-
-    // Mouse fallback state (editor).
-    private bool _mouseHeld;
-    private Vector2 _lastMousePos;
-
+    private bool touchClaimed;
+    private int claimedTouchId = -1;
 
     private void Awake()
     {
@@ -32,84 +30,102 @@ public class InputManager : MonoBehaviour
         }
         Instance = this;
 
-        AimPosition = new Vector2(Screen.width * 0.5f, Screen.height * 0.75f);
+        // DEFAULT CROSSHAIR POSITION
+        CrosshairPosition = new Vector2(Screen.width * 0.5f , Screen.height * 0.5f);
     }
+
 
     private void Update()
     {
-
+        //  CHECK IF TOUCH SCREEN SUPPORTED
         if(Touchscreen.current != null)
+        {
             UpdateTouch();
-        else
-            UpdateMouse();
-    }
-
-    //----------------------------------------------------------------------------------------------------------------------
-    // ---- TOUCH INPUT AREA ----
-    /// <summary>
-    /// PRIMARY TOUCH  = FIRST TOUCH
-    /// PHASE = TOUCH STATE
-    /// 
-    /// </summary>
-    void UpdateTouch()
-    {
-        var touch = Touchscreen.current.primaryTouch;
-        var phase = touch.phase.ReadValue();
-
-        if(phase == UnityEngine.InputSystem.TouchPhase.Began && !_touchClaimed){
-            if(IsOverUI(touch.touchId.ReadValue())) // IF TOUCH IS ON UI ELEMENTS (Pause BTN etc.) -> IGNORE
-                return;
-
-            _touchClaimed = true;
-            IsTouching = true;
         }
-        else if(phase == UnityEngine.InputSystem.TouchPhase.Moved && _touchClaimed)
-        {
-            AimPosition += touch.delta.ReadValue() * sensitivity;
-            AimPosition = ClampAim(AimPosition);
-        }else if ((phase == UnityEngine.InputSystem.TouchPhase.Ended || phase == UnityEngine.InputSystem.TouchPhase.Canceled) && _touchClaimed)
-        {
-            IsTouching = false;
-            _touchClaimed = false;
-        }
-
-    }
-    void UpdateMouse()
-    {
         
     }
 
-
-
-
-
-    //----------------------------------------------------------------------------------------------------------------------
-    // ----- HELPER FUNCTIONS ------
-    private static bool IsOverUI(int fingerId)
+    private void UpdateTouch()
     {
-        if(EventSystem.current == null)
-            return false;
-        return fingerId >= 0 
-                ? EventSystem.current.IsPointerOverGameObject(fingerId)
-                : EventSystem.current.IsPointerOverGameObject();
+        var touchscreen = Touchscreen.current;
+        if (touchscreen == null)
+            return;
+
+
+        // IF TOUCH CLAIMED
+        if (touchClaimed)
+        {
+            foreach (var touch in touchscreen.touches)
+            {
+                if (touch.touchId.ReadValue() != claimedTouchId)
+                    continue;
+
+                var touchState = touch.phase.ReadValue();
+
+                // IF TOUCH REMOVED --> RESET TOUCH ID
+                if (touchState == UnityEngine.InputSystem.TouchPhase.Ended ||
+                    touchState == UnityEngine.InputSystem.TouchPhase.Canceled)
+                {
+                    touchClaimed = false;
+                    IsTouching = false;
+                    claimedTouchId = -1;
+                }
+                else if (touchState == UnityEngine.InputSystem.TouchPhase.Moved)
+                {
+                    CrosshairPosition += touch.delta.ReadValue() * sensitivity;
+                    CrosshairPosition = ClampCrosshair(CrosshairPosition);
+                }
+
+                return;
+            }
+
+            // RESET TOUCH ID, TOUCH CLAIM
+            touchClaimed = false;
+            IsTouching = false;
+            claimedTouchId = -1;
+            return;
+        }
+
+        // CLAIM TOUCH AND TOUCH ID
+        foreach (var touch in touchscreen.touches)
+        {
+            var touchState = touch.phase.ReadValue();
+
+            if (touchState == UnityEngine.InputSystem.TouchPhase.Began ||
+                touchState == UnityEngine.InputSystem.TouchPhase.Moved ||
+                touchState == UnityEngine.InputSystem.TouchPhase.Stationary)
+            {
+                touchClaimed = true;
+                IsTouching = true;
+                claimedTouchId = touch.touchId.ReadValue();
+                break;
+            }
+        }
     }
 
-    private Vector2 ClampAim(Vector2 aim)
+
+    private Vector2 ClampCrosshair(Vector2 currentPosition)
     {
         Rect safeArea = Screen.safeArea;
-        if(safeArea.width <= 0f || safeArea.height <= 0f)
+        if(safeArea.width <= 0f || safeArea.height == 0f)
         {
-            safeArea = new Rect(0, 0, Screen.width, Screen.height);
+            safeArea = new Rect(0,0, Screen.width, Screen.height);
         }
 
         float bannerPx = bannerHeight * Screen.height / 1920f;
         float halfScreen = Screen.height * 0.5f;
-        float minY = Mathf.Max(safeArea.yMin + bannerPx, halfScreen);
+
+        // START WILL BE SCREEN Y / 2;
+        float yBottom = Mathf.Max(safeArea.yMin + bannerPx, halfScreen);
 
         return new Vector2(
-            Mathf.Clamp(aim.x, safeArea.xMin, safeArea.xMax),
-            Mathf.Clamp(aim.y, minY, safeArea.yMax)
+            // BOUNDARY ( CROSSHAIR  X    , SCREEN LEFT,     SCREEN RIGHT)
+            Mathf.Clamp(currentPosition.x, safeArea.xMin, safeArea.xMax),
+
+            // BOUNDARY ( CROSSHAIR Y    , SCREEN HALF,    SCREEN TOP)
+            Mathf.Clamp(currentPosition.y,   yBottom,   safeArea.yMax)
         );
     }
-    //----------------------------------------------------------------------------------------------------------------------
+
+
 }

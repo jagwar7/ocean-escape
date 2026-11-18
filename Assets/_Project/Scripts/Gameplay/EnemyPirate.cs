@@ -50,6 +50,7 @@ public class EnemyPirate : MonoBehaviour
     [SerializeField] private Transform weaponSocketL;
     [SerializeField] private Transform weaponSocketR;
     private IWeapon weapon;
+    private Transform currentTarget;
     // ————————————————————————————————————————————————————————————————————————
 
 
@@ -127,6 +128,12 @@ public class EnemyPirate : MonoBehaviour
 
     // ————————————————————————————————————————————————————————————————————————
     // —————— STATE MANAGEMENT ——————
+    /// <summary>
+    /// THIS FUNCTION WILL SET ENEMY-PIRATE STATE BASED ON BOAT STATE
+    /// THEN, BASED ON ENEMY PIRATE STATE THE ENEMY WILL TAKE DECISIONS
+    /// SUCH AS : ATTACK, DEAD, OR IDLE
+    /// </summary>
+    /// <param name="boatState"></param>
     private void EvaluateState(BoatState boatState)
     {
         PirateState next;
@@ -171,14 +178,32 @@ public class EnemyPirate : MonoBehaviour
 
     public void TryShoot()
     {
-        if(!IsAlive || weapon == null) return;
-        // if(weapon.TryFire())
-        // OnShotFired?.Invoke();
+        if(!IsAlive || weapon == null || PlayerController.Instance == null || !PlayerController.Instance.IsAlive) return;
+        if(weapon.TryFire(GetTargetPosition(), null))
+        {
+            OnShotFired?.Invoke();
+        }
     }
 
     private Vector3 GetTargetPosition()
     {
-        return new Vector3(0,0,0);
+        if(PlayerController.Instance == null)return Vector3.zero;
+        currentTarget = PlayerController.Instance.transform;
+        Vector3 aimPosition = currentTarget.position;
+        if(PlayerController.Instance.CurrentState == PlayerState.Shooting)
+        {
+            // PROPAR AIM
+            aimPosition.y += UnityEngine.Random.Range(0, 2);
+            // aimPosition.x +=
+        }
+        else
+        {
+            // FALSE AIM
+            aimPosition.y += UnityEngine.Random.Range(-1, 3);
+            aimPosition.x += UnityEngine.Random.Range(-1, 2);
+        }
+
+        return aimPosition;
     }
     // ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
