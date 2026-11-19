@@ -123,7 +123,6 @@ public class PlayerController : MonoBehaviour, IResettable
         if (nextState == CurrentState) return;
         CurrentState = nextState;
         stateMachine.ChangeState(states[nextState]);
-        Debug.Log($"STATE CHANGED to : {CurrentState}");
         OnStateChanged?.Invoke(CurrentState);
     }
     // ----------------------------------------------------------------
@@ -145,40 +144,11 @@ public class PlayerController : MonoBehaviour, IResettable
             return AimCrosshair.Instance.GetHitPoint();
         }
         return Vector3.zero;
-
-        // if (AimCursor.Instance != null)
-        // {
-        //     Transform cursorTarget = AimCursor.Instance.CurrentTarget;
-        //     if (cursorTarget != null && cursorTarget.GetComponentInParent<Health>() != null)
-        //     {
-        //         CurrentTarget = cursorTarget;
-        //         return AimCursor.Instance.AimWorldPoint;
-        //     }
-
-        //     CurrentTarget = null;
-        //     return AimCursor.Instance.AimWorldPoint;
-        // }
-
-        // Vector3 currentAimPoint = Vector3.zero;
-        // Ray ray = Camera.main.ScreenPointToRay(InputManager.Instance.CrosshairPosition);
-        // if (Physics.Raycast(ray, out RaycastHit hit, 200f))
-        // {
-        //     currentAimPoint = hit.point;
-        //     CurrentTarget = hit.collider.GetComponentInParent<Health>() != null ? hit.collider.transform : null;
-        // }
-        // else if (new Plane(Vector3.up, Vector3.zero).Raycast(ray, out float distance))
-        // {
-        //     currentAimPoint = ray.GetPoint(distance);
-        //     CurrentTarget = null;
-        // }
-
-        // return currentAimPoint;
     }
 
     public void TryShoot()
     {
         if (weapon == null || !IsAlive) return;
-        // Debug.Log(GetAimPosition());
         if (weapon.TryFire(GetAimPosition(), null))
         {
             OnShotFired?.Invoke();

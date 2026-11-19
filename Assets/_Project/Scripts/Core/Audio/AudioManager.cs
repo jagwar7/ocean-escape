@@ -96,6 +96,7 @@ public class AudioManager : MonoBehaviour
             Debug.LogWarning("AudioManager: SFX Audio clip is not defined.");
             return;
         }
+        Debug.Log($"SFX VOLUME: {SFX_Volume}");
         _sfx.PlayOneShot(clip, Mathf.Clamp01(SFX_Volume * volumeScale));
     }
     //------------------------------------------------------------------------------------

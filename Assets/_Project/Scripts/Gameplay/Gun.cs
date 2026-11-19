@@ -7,6 +7,7 @@ public class Gun : MonoBehaviour, IWeapon
     [Header("Weapon Data")]
     public WeaponConfig Config;
     public Transform MuzzlePoint;
+    [SerializeField] private Transform muzzleFlashHolder;
 
     public bool CanFire => currentAmmo > 0 && !IsReloading;
     public bool IsReloading => isReloading;
@@ -98,7 +99,7 @@ public class Gun : MonoBehaviour, IWeapon
     public bool SpawnParticle()
     {
         if (Config.MuzzleFlashParticle == null || MuzzlePoint == null) return false;
-        ParticleSystem muzzleFlash = Instantiate(Config.MuzzleFlashParticle, MuzzlePoint);
+        ParticleSystem muzzleFlash = Instantiate(Config.MuzzleFlashParticle, muzzleFlashHolder);
         muzzleFlash.transform.localPosition = Vector3.zero;
         muzzleFlash.transform.localRotation = Quaternion.identity;
         Destroy(muzzleFlash.gameObject, Config.ParticleDuration);
@@ -109,6 +110,7 @@ public class Gun : MonoBehaviour, IWeapon
     public bool PlayFireSound()
     {
         if(AudioManager.Instance == null || Config.ShotClip == null) return false;
+        Debug.Log($"TRY FIRE SOUND");
         AudioManager.Instance.PlaySFX(Config.ShotClip);
         return true;
     }
