@@ -957,6 +957,10 @@ PrefabInstance:
       value: ---ROOT-CONTAINER---
       objectReference: {fileID: 0}
     - target: {fileID: 6668639626066903636, guid: c1e3c8bf209b34593a94bee3a1c1ce03, type: 3}
+      propertyPath: emptyColor.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6668639626066903636, guid: c1e3c8bf209b34593a94bee3a1c1ce03, type: 3}
       propertyPath: bulletIconPrefab
       value: 
       objectReference: {fileID: 7562168133786229708, guid: 1563ee38a5d1d4c8ea05c259e46409c3, type: 3}
@@ -974,6 +978,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6668639626066903636, guid: c1e3c8bf209b34593a94bee3a1c1ce03, type: 3}
       propertyPath: bulletIconColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6668639626066903636, guid: c1e3c8bf209b34593a94bee3a1c1ce03, type: 3}
+      propertyPath: bulletLoadedColor.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6668639626066903636, guid: c1e3c8bf209b34593a94bee3a1c1ce03, type: 3}
+      propertyPath: bulletLoadedColor.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6668639626066903636, guid: c1e3c8bf209b34593a94bee3a1c1ce03, type: 3}
+      propertyPath: bulletLoadedColor.g
+      value: 0.7118232
+      objectReference: {fileID: 0}
+    - target: {fileID: 6668639626066903636, guid: c1e3c8bf209b34593a94bee3a1c1ce03, type: 3}
+      propertyPath: bulletLoadedColor.r
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6925086741941296575, guid: c1e3c8bf209b34593a94bee3a1c1ce03, type: 3}

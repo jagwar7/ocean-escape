@@ -155,6 +155,7 @@ public class PlayerController : MonoBehaviour, IResettable
         if (weapon.TryFire(GetAimPosition()))
         {
             OnShotFired?.Invoke();
+            EventBus.Broadcast(new OnBulletFired());
         }
     }
 
