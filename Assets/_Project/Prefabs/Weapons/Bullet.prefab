@@ -99,7 +99,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Bullet
   layerMasks:
     serializedVersion: 2
-    m_Bits: 640
+    m_Bits: 1664
   bloodSplash: {fileID: 0}
 --- !u!1001 &6928059593162161807
 PrefabInstance:

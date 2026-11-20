@@ -243,7 +243,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4382112150673226485, guid: e72fea1c2dc25490d8705d84006b6eeb, type: 3}
       propertyPath: m_Layer
-      value: 7
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 5260849860783951484, guid: e72fea1c2dc25490d8705d84006b6eeb, type: 3}
       propertyPath: m_Layer
@@ -996,8 +996,8 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.45513093
-  m_Center: {x: 6.9304827e-13, y: 0.37379754, z: -2.0136978e-12}
+  m_Radius: 0.46362042
+  m_Center: {x: 7.0878844e-13, y: 0.38228703, z: -2.0594375e-12}
 --- !u!54 &9150537575906100354
 Rigidbody:
   m_ObjectHideFlags: 0

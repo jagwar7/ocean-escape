@@ -150,7 +150,6 @@ public class Gun : MonoBehaviour, IWeapon
         bullet.transform.rotation = muzzlePoint.transform.rotation;
         bullet.Init(targetPosition, Config.BulletSpeed, Config.Damage);
 
-        Debug.Log($"<color=green> BULLET SPAWNNED {bullet.transform.position} </color>");
         return true;
     }
     // ----------------------------------------------------------------------------------------------------

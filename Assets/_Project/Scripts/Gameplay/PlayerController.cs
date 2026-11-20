@@ -75,11 +75,14 @@ public class PlayerController : MonoBehaviour, IResettable
     private void OnEnable()
     {
         if (health != null) health.OnDied += HandleDeath;
+        if (weapon != null) weapon.OnReloadStarted += OnWeaponReload;
     }
 
     private void OnDisable()
     {
         if (health != null) health.OnDied -= HandleDeath;
+        if (weapon != null) weapon.OnReloadStarted -= OnWeaponReload;
+
     }
 
     private void OnDestroy()
@@ -153,6 +156,11 @@ public class PlayerController : MonoBehaviour, IResettable
         {
             OnShotFired?.Invoke();
         }
+    }
+
+    public void OnWeaponReload()
+    {
+        EventBus.Broadcast(new OnWeaponReload());
     }
     // --------------------------------------------------------------------------------------------------------------------------------
 
