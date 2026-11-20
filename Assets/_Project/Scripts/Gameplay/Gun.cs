@@ -6,7 +6,7 @@ public class Gun : MonoBehaviour, IWeapon
 {
     [Header("Weapon Data")]
     public WeaponConfig Config;
-    public Transform MuzzlePoint;
+    [SerializeField] private Transform muzzlePoint;
     [SerializeField] private Transform muzzleFlashHolder;
     [SerializeField] private AudioClip weaponReloadSFX;
 
@@ -20,6 +20,9 @@ public class Gun : MonoBehaviour, IWeapon
     private int currentAmmo;
     private bool isReloading;
     private float lastFireTime;
+
+
+
 
     private void Awake()
     {
@@ -43,15 +46,15 @@ public class Gun : MonoBehaviour, IWeapon
     /// </summary>
     /// <param name="targetPosition"></param>
     /// <returns></returns>
-    public bool TryFire(Vector3 targetPosition, Transform currentTarget)
+    public bool TryFire(Vector3 targetPosition)
     {
-        if (Config == null || MuzzlePoint == null || !CanFire) return false;
+        if (Config == null || muzzlePoint == null || !CanFire) return false;
         if (lastFireTime + Config.FireRate > Time.time) return false;
 
         lastFireTime = Time.time;
-        currentAmmo--;                  // 1: REDUCE AMMO
-        SpawnBullet(targetPosition, currentTarget);    // 2: SPAWN BULLET
-        SpawnParticle();                // 3: SPAWN PARTICLE
+        currentAmmo--;                                  // 1: REDUCE AMMO
+        SpawnBullet(targetPosition);    // 2: SPAWN BULLET
+        SpawnParticle();            // 3: SPAWN PARTICLE
         PlayFireSound();                // 4: PLAY AUDIO CLIP
         OnFired?.Invoke();              // 5: BROADCAST FIRED
         if (currentAmmo <= 0) StartReload();
@@ -103,7 +106,7 @@ public class Gun : MonoBehaviour, IWeapon
     /// </summary>
     public bool SpawnParticle()
     {
-        if (Config.MuzzleFlashParticle == null || MuzzlePoint == null) return false;
+        if (Config.MuzzleFlashParticle == null || muzzlePoint == null) return false;
         ParticleSystem muzzleFlash = Instantiate(Config.MuzzleFlashParticle, muzzleFlashHolder);
         muzzleFlash.transform.localPosition = Vector3.zero;
         muzzleFlash.transform.localRotation = Quaternion.identity;
@@ -111,20 +114,46 @@ public class Gun : MonoBehaviour, IWeapon
         return true;
         
     }
+    // ----------------------------------------------------------------------------------------------------
 
+
+
+
+
+
+
+    // ----------------------------------------------------------------------------------------------------
     public bool PlayFireSound()
     {
         if(AudioManager.Instance == null || Config.ShotClip == null) return false;
         AudioManager.Instance.PlaySFX(Config.ShotClip);
         return true;
     }
+    // ----------------------------------------------------------------------------------------------------
 
-    public void SpawnBullet(Vector3 targetPosition, Transform currentTarget)
+
+
+
+
+
+
+    // ----------------------------------------------------------------------------------------------------
+    public bool SpawnBullet(Vector3 targetPosition)
     {
-        if (Config.BulletPrefab == null) return;
-        GameObject bullet = Instantiate(Config.BulletPrefab, MuzzlePoint.position, MuzzlePoint.rotation);
-        bullet.GetComponent<Bullet>().Init(targetPosition, Config.BulletSpeed, Config.Damage, currentTarget);
+        if (Config.BulletPrefab == null) return false;
+        if(PoolManager.Instance == null) return false;
+
+        Bullet bullet = PoolManager.Instance.GetBullet();
+        if(bullet == null) return false;
+
+        bullet.transform.position = muzzlePoint.transform.position;
+        bullet.transform.rotation = muzzlePoint.transform.rotation;
+        bullet.Init(targetPosition, Config.BulletSpeed, Config.Damage);
+
+        Debug.Log($"<color=green> BULLET SPAWNNED {bullet.transform.position} </color>");
+        return true;
     }
     // ----------------------------------------------------------------------------------------------------
 
 }
+    

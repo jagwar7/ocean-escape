@@ -179,7 +179,7 @@ public class EnemyPirate : MonoBehaviour
     public void TryShoot()
     {
         if(!IsAlive || weapon == null || PlayerController.Instance == null || !PlayerController.Instance.IsAlive) return;
-        if(weapon.TryFire(GetTargetPosition(), null))
+        if(weapon.TryFire(GetTargetPosition()))
         {
             OnShotFired?.Invoke();
         }
