@@ -19,6 +19,7 @@ public class AimCrosshair : MonoBehaviour
     [SerializeField] private LayerMask environmentLayer;
 
     private Vector3 hitPoint = Vector3.zero;
+    private Transform currentHitTarget = null;
 
 
     void Awake()
@@ -59,6 +60,7 @@ public class AimCrosshair : MonoBehaviour
                 UpdateColor(TargetColor.White);
             }
             hitPoint = hitInfo.point;
+            currentHitTarget = hitInfo.collider.gameObject.transform;
         }
         else
         {

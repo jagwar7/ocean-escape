@@ -215,7 +215,7 @@ public class EnemyPirate : MonoBehaviour
     {
         if (!IsAlive) return;
         IsAlive = false;
-        if (boat != null) boat.OnPirateDied(this);
+        if (boat != null) boat.OnPirateDied();
         EvaluateState(BoatState.Dead);  // SET BOAT AS DEAD
         ChangeState(PirateState.Dead); // SET PIRATE DEAD
     }

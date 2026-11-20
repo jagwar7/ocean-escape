@@ -1,7 +1,7 @@
-public struct OnEnemyDied
+public struct OnEnemyBoatDestroyed
 {
     public readonly int Id;
-    public OnEnemyDied(int id)
+    public OnEnemyBoatDestroyed(int id)
     {
         Id = id;
     }
