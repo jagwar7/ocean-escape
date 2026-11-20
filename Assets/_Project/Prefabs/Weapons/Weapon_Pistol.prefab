@@ -50,6 +50,7 @@ MonoBehaviour:
   Config: {fileID: 11400000, guid: 2c3b988c740a44431988fefa56b9ddbf, type: 2}
   MuzzlePoint: {fileID: 1004479983028306037}
   muzzleFlashHolder: {fileID: 2365200623584430558}
+  weaponReloadSFX: {fileID: 8300000, guid: 6f9997c0410ff44548d97efafe80f91b, type: 3}
 --- !u!1 &5312535324593391104
 GameObject:
   m_ObjectHideFlags: 0

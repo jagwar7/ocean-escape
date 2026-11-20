@@ -50,7 +50,7 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
@@ -100,7 +100,7 @@ MonoBehaviour:
   maxTurnRate: 25
   lifeTime: 2.5
   trailLength: 12
-  bloodSplash: {fileID: 787187783045393176, guid: 88728bfe96f2d43afad88fd9191309fe, type: 3}
+  bloodSplash: {fileID: 0}
 --- !u!1001 &6928059593162161807
 PrefabInstance:
   m_ObjectHideFlags: 0

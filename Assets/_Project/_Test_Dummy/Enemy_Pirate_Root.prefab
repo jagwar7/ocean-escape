@@ -82,7 +82,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RagdollController
   ragdollBodies:
   - {fileID: 6386663985815744939}
-  - {fileID: 6386663985815744939}
+  - {fileID: 8890511961960793939}
   - {fileID: 1797172707202268723}
   - {fileID: 1172160049478799657}
   - {fileID: 9200505228396403955}
@@ -523,7 +523,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!144 &425634022526714282
 CharacterJoint:
   m_ObjectHideFlags: 0
@@ -725,7 +725,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!144 &2155148831240425332
 CharacterJoint:
   m_ObjectHideFlags: 0
@@ -826,7 +826,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!144 &3976375584719576571
 CharacterJoint:
   m_ObjectHideFlags: 0
@@ -925,7 +925,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!144 &3291790711668149332
 CharacterJoint:
   m_ObjectHideFlags: 0
@@ -1024,7 +1024,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!144 &3525411663774511483
 CharacterJoint:
   m_ObjectHideFlags: 0
@@ -1128,7 +1128,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!1 &6582191250473293086 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6451433056822295511, guid: e72fea1c2dc25490d8705d84006b6eeb, type: 3}
@@ -1183,7 +1183,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!144 &6983889234633214594
 CharacterJoint:
   m_ObjectHideFlags: 0
@@ -1289,7 +1289,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!144 &6863457980560728421
 CharacterJoint:
   m_ObjectHideFlags: 0
@@ -1390,7 +1390,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!144 &6244835460022706070
 CharacterJoint:
   m_ObjectHideFlags: 0

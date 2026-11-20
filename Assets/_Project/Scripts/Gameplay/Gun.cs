@@ -8,6 +8,7 @@ public class Gun : MonoBehaviour, IWeapon
     public WeaponConfig Config;
     public Transform MuzzlePoint;
     [SerializeField] private Transform muzzleFlashHolder;
+    [SerializeField] private AudioClip weaponReloadSFX;
 
     public bool CanFire => currentAmmo > 0 && !IsReloading;
     public bool IsReloading => isReloading;
@@ -78,6 +79,10 @@ public class Gun : MonoBehaviour, IWeapon
     // CREATING REALOD DELAY 
     private IEnumerator ReloadCoroutine()
     {
+        if(weaponReloadSFX != null)
+        {
+            AudioManager.Instance.PlaySFX(weaponReloadSFX, 0.15f);
+        }
         isReloading = true;
         OnReloadStarted?.Invoke();
         yield return new WaitForSeconds(Config.ReloadTime);
@@ -110,7 +115,6 @@ public class Gun : MonoBehaviour, IWeapon
     public bool PlayFireSound()
     {
         if(AudioManager.Instance == null || Config.ShotClip == null) return false;
-        Debug.Log($"TRY FIRE SOUND");
         AudioManager.Instance.PlaySFX(Config.ShotClip);
         return true;
     }

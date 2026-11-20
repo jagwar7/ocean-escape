@@ -68,12 +68,12 @@ public class WaveManager : MonoBehaviour
     ///
     private void OnEnable()
     {
-        EventBus.Subscribe<OnEnemyDied>(OnEnemyDied);
+        EventBus.Subscribe<OnEnemyBoatDestroyed>(OnEnemyBoatDestroyed);
         EventBus.Subscribe<OnGameStateChanged>(OnGameStateChanged);
     }
     private void OnDisable()
     {
-        EventBus.Unsubscribe<OnEnemyDied>(OnEnemyDied);
+        EventBus.Unsubscribe<OnEnemyBoatDestroyed>(OnEnemyBoatDestroyed);
         EventBus.Unsubscribe<OnGameStateChanged>(OnGameStateChanged);
     }
     //——————————————————————————————————————————————————————————————————
@@ -269,8 +269,9 @@ public class WaveManager : MonoBehaviour
 
 
     //——————————————————————————————————————————————————————————————————
-    void OnEnemyDied(OnEnemyDied e)
+    void OnEnemyBoatDestroyed(OnEnemyBoatDestroyed e)
     {
+        Debug.Log($"<color=red> ENEMY BOAT DESTROYED... </color>");
         RemoveEnemyBoatFromTracker(e.Id);
     }
 
@@ -303,9 +304,9 @@ public class WaveManager : MonoBehaviour
         activateSpawn = false;
         for (int i = 0; i < spawnedEnemyBoatTracker.Count; i++)
         {
-            if (spawnedEnemyBoatTracker[i].gameObject != null)
+            if (spawnedEnemyBoatTracker[i].boatObject != null)
             {
-                Destroy(spawnedEnemyBoatTracker[i].gameObject);
+                Destroy(spawnedEnemyBoatTracker[i].boatObject);
             }
         }
         spawnedEnemyBoatTracker.Clear();
@@ -330,7 +331,7 @@ public class WaveManager : MonoBehaviour
     //——————————————————————————————————————————————————————————————————
     void OnAllBoatClear()
     {
-        GameManager.Instance.CompleteLevel();
+        // GameManager.Instance.CompleteLevel();
     }
 
 

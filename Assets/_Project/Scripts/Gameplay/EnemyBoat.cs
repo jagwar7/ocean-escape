@@ -34,13 +34,16 @@ public class EnemyBoat : MonoBehaviour
     // INTITIAL STATE OF BOAT
     public BoatState CurrentState  = BoatState.Chase;
 
+    [Header("CREWS CONFIGURATOINS")]
     // LIST OF ENEMIES
     private readonly List<EnemyPirate> crews = new List<EnemyPirate>();
+    private int aliveCrews;
 
     private void Awake()
     {
         BuildCrew();
         health = GetComponent<Health>();
+        aliveCrews = crews.Count;
     }
 
     private void Start()
@@ -124,15 +127,17 @@ public class EnemyBoat : MonoBehaviour
 
 
 
-    public void OnPirateDied(EnemyPirate pirate)
+    public void OnPirateDied()
     {
         if (CurrentState == BoatState.Dead) return;
 
-        int alive = 0;
-        for (int i = 0; i < crews.Count; i++)
-            if (crews[i].IsAlive) alive++;
+        aliveCrews--;
+        // int alive = 0;
+        // for (int i = 0; i < crews.Count; i++)
+        //     if (crews[i].IsAlive) alive++;
+        Debug.Log($"<color=yellow> ENEMY LEFT: {aliveCrews} </color>");
 
-        if (alive <= 0) EnterDead();
+        if (aliveCrews <= 0) EnterDead();
     }
 
 
@@ -168,7 +173,7 @@ public class EnemyBoat : MonoBehaviour
     {
         if (CurrentState == BoatState.Dead) return;
         SetState(BoatState.Dead);
-        EventBus.Broadcast(new OnEnemyDied(Id));
+        EventBus.Broadcast(new OnEnemyBoatDestroyed(Id));
     }
     // ------------------------------------------------------------------------------------------------
 
