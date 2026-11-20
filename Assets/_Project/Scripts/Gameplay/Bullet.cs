@@ -8,7 +8,6 @@ public class Bullet : MonoBehaviour
     private Rigidbody rb;
     private Transform target;
     private Collider targetCollider;
-    private Health cachedTargetHealth;
     private bool didHit;
 
     [SerializeField] private float maxTurnRate = 25f; 
@@ -16,7 +15,9 @@ public class Bullet : MonoBehaviour
 
     
     [SerializeField] private float trailLength = 12f;
+    [SerializeField] private GameObject bloodSplash;
     private TrailRenderer trail;
+    
 
     void Awake()
     {
@@ -29,33 +30,7 @@ public class Bullet : MonoBehaviour
         movementDirection = (targetPosition - transform.position).normalized;
         Quaternion createdRotaion = Quaternion.LookRotation(movementDirection);
         transform.rotation = createdRotaion;
-        
         damageValue = damage;
-
-
-        // moveSpeed = speed;
-        // damageValue = damage;
-        // if (trail != null && moveSpeed > 0.01f)
-        //     trail.time = trailLength / moveSpeed;
-        // target = currentTarget;
-        // didHit = false;
-
-        // if (target != null)
-        // {
-        //     targetCollider = target.GetComponent<Collider>();
-        //     cachedTargetHealth = target.GetComponentInParent<Health>();
-        //     targetPosition = GetTargetAimPoint();
-        // }
-        // else
-        // {
-        //     targetCollider = null;
-        //     cachedTargetHealth = null;
-        // }
-
-        // movementDirection = (targetPosition - transform.position).normalized;
-        // if (movementDirection != Vector3.zero)
-        //     transform.rotation = Quaternion.LookRotation(movementDirection);
-
         Destroy(gameObject, lifeTime);
     }
 
@@ -70,96 +45,39 @@ public class Bullet : MonoBehaviour
 
     void FixedUpdate()
     {
-        if (didHit) return;
-        rb.MovePosition(rb.position + movementDirection * moveSpeed * Time.fixedDeltaTime);
+        if (didHit || rb ==null) return;
+
+        // --------- BULLET RAY CAST HIT -----------
+        // BULLET WILL HIT RAY ON FORWARD DIRECTIN
+        // TO DETECT ENEMY, TO PRENVENT MOVEMENT
+        // TUNNELLING BY RB MOVEMENT
+
+        // RAY LENGTH  = (500 * 0.02) 10m + 1m BUFFER = 11m 
+        float distance = moveSpeed * Time.fixedDeltaTime + 1f;
+        if(Physics.Raycast(transform.position, movementDirection, out RaycastHit hitInfo, distance))
+        {
+            Health targetHealth = hitInfo.collider.GetComponent<Health>();
+            if(targetHealth == null)
+            {
+                targetHealth = hitInfo.collider.GetComponentInParent<Health>();
+            }
+            
+            if(targetHealth != null)
+                ApplyHit(targetHealth);
+            
+            didHit = true;
+            Destroy(gameObject);
+            return;
+        }
 
 
-        // if (target != null && target.gameObject.activeInHierarchy)
-        // {
-        //     Vector3 aimPoint = GetTargetAimPoint();
-        //     Vector3 toTarget = aimPoint - rb.position;
-        //     float distThisFrame = moveSpeed * Time.fixedDeltaTime;
-
-
-        //     if (toTarget.sqrMagnitude <= distThisFrame * distThisFrame)
-        //     {
-        //         rb.MovePosition(aimPoint);
-        //         ApplyHit(cachedTargetHealth);
-        //         return;
-        //     }
-
-        //     Vector3 desiredDir = toTarget.normalized;
-        //     movementDirection = Vector3.RotateTowards(
-        //         movementDirection,
-        //         desiredDir,
-        //         maxTurnRate * Time.fixedDeltaTime,
-        //         0f
-        //     ).normalized;
-
-        //     if (movementDirection != Vector3.zero)
-        //         rb.MoveRotation(Quaternion.LookRotation(movementDirection));
-        // }
-        // Debug.Log("BULLET MOVING");
-
-        // rb.MovePosition(rb.position + movementDirection * moveSpeed * Time.fixedDeltaTime);
+        rb.linearVelocity = movementDirection * moveSpeed ;
     }
 
-    // void Update()
-    // {
-    //     if (didHit) return;
-
-    //     if (target != null && target.gameObject.activeInHierarchy)
-    //     {
-    //         Vector3 aimPoint = GetTargetAimPoint();
-    //         Vector3 toTarget = aimPoint - transform.position;
-    //         float distThisFrame = moveSpeed * Time.deltaTime;
-
-    //         if (toTarget.sqrMagnitude <= distThisFrame * distThisFrame)
-    //         {
-    //             transform.position = aimPoint;
-    //             ApplyHit(cachedTargetHealth);
-    //             return;
-    //         }
-
-    //         Vector3 desiredDir = toTarget.normalized;
-    //         movementDirection = Vector3.RotateTowards(
-    //             movementDirection,
-    //             desiredDir,
-    //             maxTurnRate * Time.deltaTime,
-    //             0f
-    //         ).normalized;
-
-    //         if (movementDirection != Vector3.zero)
-    //             transform.rotation = Quaternion.LookRotation(movementDirection);
-    //     }
-
-    //     float step = moveSpeed * Time.deltaTime;
-    //     if (Physics.Raycast(transform.position, movementDirection, out RaycastHit hit, step))
-    //     {
-    //         Health targetHealth = hit.collider.GetComponentInParent<Health>();
-    //         if (targetHealth != null)
-    //         {
-    //             transform.position = hit.point;
-    //             ApplyHit(targetHealth);
-    //             return;
-    //         }
-    //     }
-
-    //     transform.position += movementDirection * step;
-    // }
 
 
-
-    void OnTriggerEnter(Collider other)
+    void OnCollisionEnter(Collision collision)
     {
-        if (didHit) return;
-
-        Health targetHealth = other.GetComponentInParent<Health>();
-        if (targetHealth != null)
-        {
-            ApplyHit(targetHealth);
-        }
-        didHit = true;
         Destroy(gameObject);
     }
 
@@ -170,7 +88,12 @@ public class Bullet : MonoBehaviour
         if (targetHealth != null)
         {
             targetHealth.TakeDamage(damageValue);
+            
+            if(bloodSplash == null) return;
+            GameObject _bloodSplash = Instantiate(bloodSplash);
+            _bloodSplash.transform.position = transform.position;
+            _bloodSplash.transform.SetParent(targetHealth.transform);
+            Debug.Log($"BLOOD SPASH COPY: {_bloodSplash.gameObject.name}");            
         }
-
     }
 }

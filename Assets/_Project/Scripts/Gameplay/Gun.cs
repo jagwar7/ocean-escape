@@ -7,6 +7,8 @@ public class Gun : MonoBehaviour, IWeapon
     [Header("Weapon Data")]
     public WeaponConfig Config;
     public Transform MuzzlePoint;
+    [SerializeField] private Transform muzzleFlashHolder;
+    [SerializeField] private AudioClip weaponReloadSFX;
 
     public bool CanFire => currentAmmo > 0 && !IsReloading;
     public bool IsReloading => isReloading;
@@ -77,6 +79,10 @@ public class Gun : MonoBehaviour, IWeapon
     // CREATING REALOD DELAY 
     private IEnumerator ReloadCoroutine()
     {
+        if(weaponReloadSFX != null)
+        {
+            AudioManager.Instance.PlaySFX(weaponReloadSFX, 0.15f);
+        }
         isReloading = true;
         OnReloadStarted?.Invoke();
         yield return new WaitForSeconds(Config.ReloadTime);
@@ -98,7 +104,7 @@ public class Gun : MonoBehaviour, IWeapon
     public bool SpawnParticle()
     {
         if (Config.MuzzleFlashParticle == null || MuzzlePoint == null) return false;
-        ParticleSystem muzzleFlash = Instantiate(Config.MuzzleFlashParticle, MuzzlePoint);
+        ParticleSystem muzzleFlash = Instantiate(Config.MuzzleFlashParticle, muzzleFlashHolder);
         muzzleFlash.transform.localPosition = Vector3.zero;
         muzzleFlash.transform.localRotation = Quaternion.identity;
         Destroy(muzzleFlash.gameObject, Config.ParticleDuration);
