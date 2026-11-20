@@ -149,11 +149,10 @@ public class PlayerController : MonoBehaviour, IResettable
     public void TryShoot()
     {
         if (weapon == null || !IsAlive) return;
-        if (weapon.TryFire(GetAimPosition(), null))
+        if (weapon.TryFire(GetAimPosition()))
         {
             OnShotFired?.Invoke();
         }
-        
     }
     // --------------------------------------------------------------------------------------------------------------------------------
 
