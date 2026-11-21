@@ -46,7 +46,7 @@ public class WindshieldController : MonoBehaviour
         }
 
         if(AudioManager.Instance == null || glassBreakAudioClip == null) return;
-        AudioManager.Instance.PlaySFX(glassBreakAudioClip);
+        AudioManager.Instance.PlaySFX(glassBreakAudioClip, 0.25f);
         foreach(Rigidbody rb in glassRB)
         {
             

@@ -65,6 +65,7 @@ public class GameManager : MonoBehaviour
     {
         if (CurrentState == GameState.Playing || CurrentState == GameState.LevelPreComplete)
         {
+            Debug.Log($"<color=green> LEVEL COMPLETED AND SET STATE</color>");
             SetState(GameState.LevelComplete);
         }
     }

@@ -51,8 +51,7 @@ public class LevelManager : MonoBehaviour
 
     private void OnGameStateChanged(OnGameStateChanged e)
     {
-        // Whenever we enter MainMenu (on boot, after Win->Next, after Fail->Retry, or Pause->Home),
-        // stage the current HighestUnlocked level in the background.
+        // ON MAIN MENU ---> SETUP LEVEL
         if (e.CurrentState == GameState.MainMenu)
         {
             StageLevel(HighestUnlocked);
@@ -136,6 +135,7 @@ public class LevelManager : MonoBehaviour
                 highestUnlocked = HighestUnlocked
             });
         }
+        Debug.Log($"<color=purple> CURRENT: {CurrentLevel}, FINSISHED : {finished},  UNLOCKED: {HighestUnlocked}");
 
         EventBus.Broadcast(new OnLevelCompleted(finished));
         GameManager.Instance.CompleteLevel();
@@ -153,7 +153,6 @@ public class LevelManager : MonoBehaviour
     /// </summary>
     public void QuitToMenu()
     {
-        ClearLevel();
         CurrentLevel = 0;
 
         if (GameManager.Instance != null)
@@ -163,7 +162,7 @@ public class LevelManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Clears old spawned entities and spawns the target level's config without starting gameplay yet.
+    /// SETUP LEVEL BASED ON LEVEL CONFIGURATIONS
     /// </summary>
     private bool StageLevel(int level)
     {
@@ -173,7 +172,10 @@ public class LevelManager : MonoBehaviour
             return false;
         }
 
+
+        // GET LAST LEVEL FROM LEVEL CONFIG LIST
         LevelConfig config = levelConfigs[(level - 1) % LevelCount];
+        Debug.Log($"STAGE LEVEL: LEVEL COUNT ----- {levelConfigs.Count}");
         if (config == null)
         {
             Debug.LogWarning($"[LevelManager] Config slot for level {level} is empty.");
@@ -186,23 +188,18 @@ public class LevelManager : MonoBehaviour
             return false;
         }
 
-        ClearLevel();
+        Debug.Log($"LEVEL STAGE FINISHED:");
+
         SpawnManager.Instance.Apply(config);
         LevelConfig = config;
         CurrentLevel = level;
+        Debug.Log($"<color=orange> CURRENT LOADED LEVEL: {CurrentLevel}</color>");
 
-        EventBus.Broadcast(new OnLevelLoaded(level));
+        EventBus.Broadcast(new OnLevelLoaded(CurrentLevel));
         return true;
     }
 
-    private void ClearLevel()
-    {
-        if (SpawnManager.Instance != null)
-        {
-            SpawnManager.Instance.ClearSpawnnedItems();
-        }
-        LevelConfig = null;
-    }
+
 
     [ContextMenu("Reset Saved Progress")]
     public void ResetProgress()

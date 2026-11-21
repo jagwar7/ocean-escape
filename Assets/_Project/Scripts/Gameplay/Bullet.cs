@@ -43,11 +43,14 @@ public class Bullet : MonoBehaviour
         if (Physics.Raycast(transform.position, movementDirection, out RaycastHit hitInfo, distance, layerMasks))
         {
             Health targetHealth = hitInfo.collider.GetComponent<Health>();
+
             if (targetHealth == null)
                 targetHealth = hitInfo.collider.GetComponentInParent<Health>();
+                
+            bool isHeadshot = hitInfo.collider.gameObject.layer == LayerMask.NameToLayer("Head");
 
             if (targetHealth != null)
-                ApplyHit(targetHealth);
+                ApplyHit(targetHealth, isHeadshot);
 
 
 
@@ -86,12 +89,18 @@ public class Bullet : MonoBehaviour
 
     // -----------------------------------------------------------
     // APPLY BULLET DAMAGE TO TARGET HEALTH
-    private bool ApplyHit(Health targetHealth)
+    private bool ApplyHit(Health targetHealth, bool isHeadshot = false)
     {
         if (didHit) return false;
         if (targetHealth == null) return false;
 
-        targetHealth.TakeDamage(damageValue);
+        if(isHeadshot)
+        {
+            Debug.Log($"<color=red>HEADSHOT</color>");
+            EventBus.Broadcast(new OnHeadshot(true));
+        }
+
+        targetHealth.TakeDamage(isHeadshot? 999f : damageValue);
         TrySpawnBloodSplash(targetHealth);
         return true;
     }

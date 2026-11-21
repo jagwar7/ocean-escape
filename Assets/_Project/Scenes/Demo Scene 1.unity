@@ -912,6 +912,30 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1056017796620527166, guid: c1e3c8bf209b34593a94bee3a1c1ce03, type: 3}
+      propertyPath: levelConfigs.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1056017796620527166, guid: c1e3c8bf209b34593a94bee3a1c1ce03, type: 3}
+      propertyPath: 'levelConfigs.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 0e17ac7e511dc48e1972fe849b2d7108, type: 2}
+    - target: {fileID: 2602576150430686883, guid: c1e3c8bf209b34593a94bee3a1c1ce03, type: 3}
+      propertyPath: m_Name
+      value: LevelBadge_Panel
+      objectReference: {fileID: 0}
+    - target: {fileID: 2602576150430686883, guid: c1e3c8bf209b34593a94bee3a1c1ce03, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3550403447170701916, guid: c1e3c8bf209b34593a94bee3a1c1ce03, type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3550403447170701916, guid: c1e3c8bf209b34593a94bee3a1c1ce03, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -8515688564651717118, guid: 288e1c1b2abf0445184ee3e97081b45d, type: 3}
     - target: {fileID: 4974482590614004280, guid: c1e3c8bf209b34593a94bee3a1c1ce03, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -956,10 +980,77 @@ PrefabInstance:
       propertyPath: m_Name
       value: ---ROOT-CONTAINER---
       objectReference: {fileID: 0}
+    - target: {fileID: 6668639626066903636, guid: c1e3c8bf209b34593a94bee3a1c1ce03, type: 3}
+      propertyPath: emptyColor.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6668639626066903636, guid: c1e3c8bf209b34593a94bee3a1c1ce03, type: 3}
+      propertyPath: bulletIconPrefab
+      value: 
+      objectReference: {fileID: 7562168133786229708, guid: 1563ee38a5d1d4c8ea05c259e46409c3, type: 3}
+    - target: {fileID: 6668639626066903636, guid: c1e3c8bf209b34593a94bee3a1c1ce03, type: 3}
+      propertyPath: bulletIconColor.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6668639626066903636, guid: c1e3c8bf209b34593a94bee3a1c1ce03, type: 3}
+      propertyPath: bulletIconColor.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6668639626066903636, guid: c1e3c8bf209b34593a94bee3a1c1ce03, type: 3}
+      propertyPath: bulletIconColor.g
+      value: 0.67976373
+      objectReference: {fileID: 0}
+    - target: {fileID: 6668639626066903636, guid: c1e3c8bf209b34593a94bee3a1c1ce03, type: 3}
+      propertyPath: bulletIconColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6668639626066903636, guid: c1e3c8bf209b34593a94bee3a1c1ce03, type: 3}
+      propertyPath: bulletLoadedColor.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6668639626066903636, guid: c1e3c8bf209b34593a94bee3a1c1ce03, type: 3}
+      propertyPath: bulletLoadedColor.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6668639626066903636, guid: c1e3c8bf209b34593a94bee3a1c1ce03, type: 3}
+      propertyPath: bulletLoadedColor.g
+      value: 0.7118232
+      objectReference: {fileID: 0}
+    - target: {fileID: 6668639626066903636, guid: c1e3c8bf209b34593a94bee3a1c1ce03, type: 3}
+      propertyPath: bulletLoadedColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6925086741941296575, guid: c1e3c8bf209b34593a94bee3a1c1ce03, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 6925086741941296575, guid: c1e3c8bf209b34593a94bee3a1c1ce03, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 360
+      objectReference: {fileID: 0}
+    - target: {fileID: 7098095354987595881, guid: c1e3c8bf209b34593a94bee3a1c1ce03, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7098095354987595881, guid: c1e3c8bf209b34593a94bee3a1c1ce03, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7098095354987595881, guid: c1e3c8bf209b34593a94bee3a1c1ce03, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -130
+      objectReference: {fileID: 0}
+    - target: {fileID: 8113533558640054930, guid: c1e3c8bf209b34593a94bee3a1c1ce03, type: 3}
+      propertyPath: enmeyLayer.m_Bits
+      value: 1152
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 9038338473849467172, guid: c1e3c8bf209b34593a94bee3a1c1ce03, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1768804676}
   m_SourcePrefab: {fileID: 100100000, guid: c1e3c8bf209b34593a94bee3a1c1ce03, type: 3}
 --- !u!1001 &579434092
 PrefabInstance:
@@ -2429,6 +2520,37 @@ Transform:
   - {fileID: 8705753504960535474}
   m_Father: {fileID: 2138014274}
   m_LocalEulerAnglesHint: {x: 0, y: -7.551, z: 0}
+--- !u!1 &1768804671 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 9038338473849467172, guid: c1e3c8bf209b34593a94bee3a1c1ce03, type: 3}
+  m_PrefabInstance: {fileID: 556775601}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1768804676
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1768804671}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59f8146938fff824cb5fd77236b75775, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.VerticalLayoutGroup
+  m_Padding:
+    m_Left: 2
+    m_Right: 0
+    m_Top: 10
+    m_Bottom: 10
+  m_ChildAlignment: 4
+  m_Spacing: 0
+  m_ChildForceExpandWidth: 1
+  m_ChildForceExpandHeight: 1
+  m_ChildControlWidth: 0
+  m_ChildControlHeight: 0
+  m_ChildScaleWidth: 0
+  m_ChildScaleHeight: 0
+  m_ReverseArrangement: 0
 --- !u!4 &1776710729 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7560649829234223139, guid: ad52743cd2856864d962a5b4ae2fba93, type: 3}
