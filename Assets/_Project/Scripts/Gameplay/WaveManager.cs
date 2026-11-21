@@ -253,6 +253,7 @@ public class WaveManager : MonoBehaviour
                 }
                 if(spawnedEnemyBoatTracker.Count == 0)
                 {
+                    Debug.Log($"<color=orange> TRY WIN   </color>");
                     OnAllBoatClear();
                 }
                 // return true;
@@ -331,7 +332,7 @@ public class WaveManager : MonoBehaviour
     //——————————————————————————————————————————————————————————————————
     void OnAllBoatClear()
     {
-        // GameManager.Instance.CompleteLevel();
+        if(LevelManager.Instance != null) LevelManager.Instance.CompleteCurrentLevel();
     }
 
 

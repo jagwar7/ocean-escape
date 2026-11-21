@@ -135,6 +135,7 @@ public class LevelManager : MonoBehaviour
                 highestUnlocked = HighestUnlocked
             });
         }
+        Debug.Log($"<color=purple> CURRENT: {CurrentLevel}, FINSISHED : {finished},  UNLOCKED: {HighestUnlocked}");
 
         EventBus.Broadcast(new OnLevelCompleted(finished));
         GameManager.Instance.CompleteLevel();
@@ -174,6 +175,7 @@ public class LevelManager : MonoBehaviour
 
         // GET LAST LEVEL FROM LEVEL CONFIG LIST
         LevelConfig config = levelConfigs[(level - 1) % LevelCount];
+        Debug.Log($"STAGE LEVEL: LEVEL COUNT ----- {levelConfigs.Count}");
         if (config == null)
         {
             Debug.LogWarning($"[LevelManager] Config slot for level {level} is empty.");
@@ -191,8 +193,9 @@ public class LevelManager : MonoBehaviour
         SpawnManager.Instance.Apply(config);
         LevelConfig = config;
         CurrentLevel = level;
+        Debug.Log($"<color=orange> CURRENT LOADED LEVEL: {CurrentLevel}</color>");
 
-        EventBus.Broadcast(new OnLevelLoaded(level));
+        EventBus.Broadcast(new OnLevelLoaded(CurrentLevel));
         return true;
     }
 

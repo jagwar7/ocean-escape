@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 4058555916071780878}
   - component: {fileID: 5046923558613210383}
   - component: {fileID: 3482900787600400230}
+  - component: {fileID: 77664374648296107}
   m_Layer: 0
   m_Name: LevelBadge_Panel
   m_TagString: Untagged
@@ -35,7 +36,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 642, y: 2607.498}
+  m_AnchoredPosition: {x: 0, y: -80}
   m_SizeDelta: {x: 125, y: 125}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!222 &5046923558613210383
@@ -76,6 +77,19 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &77664374648296107
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3358222523872552970}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa4cdab9b8bbb4d068438bbde45c5713, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelBadgePanel
+  levelNumberText: {fileID: 8782016329579460693}
 --- !u!1 &4392707175902328283
 GameObject:
   m_ObjectHideFlags: 0
