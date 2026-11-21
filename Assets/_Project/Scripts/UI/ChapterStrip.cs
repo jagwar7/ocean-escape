@@ -9,17 +9,28 @@ public class ChapterStrip : MonoBehaviour
 
     void OnEnable()
     {
-        ColorDots(); // COLOR ALL THE DOTS OF STRIP
+        EventBus.Subscribe<OnLevelLoaded>(HandleLevelChange);
+        if(LevelManager.Instance != null)
+            ColorizeDots(LevelManager.Instance.CurrentLevel);
     }
 
-    private void ColorDots()
+    void OnDisable()
     {
-        if (LevelManager.Instance == null) return;
+        EventBus.Unsubscribe<OnLevelLoaded>(HandleLevelChange);
+    }
 
-        int completedInChapter = LevelManager.Instance.CompletedLevelCount % 10;
+    void HandleLevelChange(OnLevelLoaded e)
+    {
+        ColorizeDots(e.CurrentLevelNumber);
+    }
 
-        for (int i = 0; i < 6; i++)
-            LevelDotsList[i].color = (i < completedInChapter) ? dotColor : Color.white;
+    private void ColorizeDots(int currentLevel)
+    {
+        int levelInChapter = currentLevel % 10;
+        for(int i = 0; i<10; i++)
+        {
+            LevelDotsList[i].color = i < levelInChapter ? dotColor : Color.white;
+        }
     }
 
     

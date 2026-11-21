@@ -212,7 +212,6 @@ public class SpawnManager : MonoBehaviour
     /// </summary>
     private void ClearSpawnnedItems()
     {
-        Debug.Log($"<color=red> ---CLEARING THE EXISTING SPAWNED ITEMS--- {_spawned.Count}</color>");
         for (int i = 0; i < _spawned.Count; i++)
         {
             if (_spawned[i] != null)
@@ -221,7 +220,6 @@ public class SpawnManager : MonoBehaviour
         _spawned.Clear();
         _props.Clear();
         _ruleStates.Clear();
-        Debug.Log($"<color=yellow> ---CLEARED SPAWNED ITEMS--- {_spawned.Count}</color>");
     }
     // ————————————————————————————————————————————————————————————————————————
 

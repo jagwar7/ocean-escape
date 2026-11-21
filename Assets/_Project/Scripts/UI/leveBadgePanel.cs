@@ -1,4 +1,5 @@
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 
 
@@ -16,19 +17,24 @@ public class LevelBadgePanel : MonoBehaviour
 
     void OnEnable()
     {
-        EventBus.Subscribe<OnLevelLoaded>(OnLevelChange);
+        EventBus.Subscribe<OnLevelLoaded>(HandleLevelChange);
+        if(LevelManager.Instance != null)
+        {
+            UpdateLevelBadge(LevelManager.Instance.CurrentLevel);
+        }
     }
     void OnDisable()
     {
-        EventBus.Unsubscribe<OnLevelLoaded>(OnLevelChange);
+        EventBus.Unsubscribe<OnLevelLoaded>(HandleLevelChange);
     }
 
-
-    void OnLevelChange(OnLevelLoaded e)
+    void HandleLevelChange(OnLevelLoaded e)
     {
-        Debug.Log($"<color=green> LEVEL IS UPDATED ON TEXT : {e.CurrentLevelNumber}</color>");
-        if(levelNumberText != null) levelNumberText.SetText(e.CurrentLevelNumber.ToString());
-        Debug.Log($"Text now reads: {levelNumberText.text} on {levelNumberText.gameObject.name}, active: {levelNumberText.gameObject.activeInHierarchy}");
+        UpdateLevelBadge(e.CurrentLevelNumber);
+    }
 
+    void UpdateLevelBadge(int currentLevel)
+    {
+        if(levelNumberText != null) levelNumberText.SetText(currentLevel.ToString());
     }
 }

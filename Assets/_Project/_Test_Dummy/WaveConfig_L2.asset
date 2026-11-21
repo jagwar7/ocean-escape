@@ -21,3 +21,7 @@ MonoBehaviour:
     prefabId: 0
     count: 1
     spawnDelay: 0
+  - EnemyPrefab: {fileID: 5005777962104158635, guid: c265b87964faf43bc9b2ba4255889012, type: 3}
+    prefabId: 0
+    count: 1
+    spawnDelay: 0

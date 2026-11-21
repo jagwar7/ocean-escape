@@ -174,6 +174,7 @@ public class EnemyPirate : MonoBehaviour
         enemyWeapon.transform.localPosition = Vector3.zero;
         enemyWeapon.transform.localRotation = Quaternion.identity;
         weapon = enemyWeapon.GetComponent<IWeapon>();
+        weapon.AssignOwner(WeaponOwner.Enemy);
     }
 
     public void TryShoot()
@@ -218,5 +219,7 @@ public class EnemyPirate : MonoBehaviour
         if (boat != null) boat.OnPirateDied();
         EvaluateState(BoatState.Dead);  // SET BOAT AS DEAD
         ChangeState(PirateState.Dead); // SET PIRATE DEAD
+
+        Destroy(gameObject, 4f);
     }
 }

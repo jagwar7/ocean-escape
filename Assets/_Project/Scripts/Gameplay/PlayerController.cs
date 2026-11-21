@@ -56,6 +56,9 @@ public class PlayerController : MonoBehaviour, IResettable
         DefaultPositionX = transform.position.x;
 
 
+        weapon.AssignOwner(WeaponOwner.Player);
+
+
         states = new Dictionary<PlayerState, IState>
         {
             { PlayerState.IdleCover, new PlayerIdleState(this) },

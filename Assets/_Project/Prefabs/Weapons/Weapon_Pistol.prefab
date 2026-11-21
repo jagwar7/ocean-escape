@@ -51,6 +51,12 @@ MonoBehaviour:
   muzzlePoint: {fileID: 1004479983028306037}
   muzzleFlashHolder: {fileID: 2365200623584430558}
   weaponReloadSFX: {fileID: 8300000, guid: 6f9997c0410ff44548d97efafe80f91b, type: 3}
+  playerBulletLayers:
+    serializedVersion: 2
+    m_Bits: 1664
+  enemyBulletLayers:
+    serializedVersion: 2
+    m_Bits: 2560
 --- !u!1 &5312535324593391104
 GameObject:
   m_ObjectHideFlags: 0

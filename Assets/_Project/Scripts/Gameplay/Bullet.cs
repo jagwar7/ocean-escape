@@ -9,7 +9,7 @@ public class Bullet : MonoBehaviour
     private bool didHit;
     private TrailRenderer bulletTrail;
 
-    [SerializeField] private LayerMask layerMasks;
+    [SerializeField] private LayerMask layerMask;
     [SerializeField] private GameObject bloodSplash;
 
     void Awake()
@@ -18,13 +18,14 @@ public class Bullet : MonoBehaviour
         bulletTrail = GetComponent<TrailRenderer>();
     }
 
-    public void Init(Vector3 targetPosition, float speed, float damage)
+    public void Init(Vector3 targetPosition, float speed, float damage, LayerMask layerMask)
     {
         moveSpeed = speed;
         movementDirection = (targetPosition - transform.position).normalized;
         transform.rotation = Quaternion.LookRotation(movementDirection);
         damageValue = damage;
         didHit = false;
+        this.layerMask = layerMask;
 
         if (rb != null)
             rb.linearVelocity = Vector3.zero;
@@ -33,6 +34,8 @@ public class Bullet : MonoBehaviour
             bulletTrail.Clear();
     }
 
+
+
     void FixedUpdate()
     {
         if (didHit || rb == null) return;
@@ -40,7 +43,7 @@ public class Bullet : MonoBehaviour
         // RAY LENGTH  =    (500 * 0.02) 10m + 1m BUFFER = 11m
         float distance = moveSpeed * Time.fixedDeltaTime + 1f;
 
-        if (Physics.Raycast(transform.position, movementDirection, out RaycastHit hitInfo, distance, layerMasks))
+        if (Physics.Raycast(transform.position, movementDirection, out RaycastHit hitInfo, distance, layerMask))
         {
             Health targetHealth = hitInfo.collider.GetComponent<Health>();
 

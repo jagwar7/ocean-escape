@@ -14,12 +14,16 @@ public class InputManager : MonoBehaviour
 
     public Vector2 CrosshairPosition {get; private set;}
 
-    public bool IsTouching;
+    public bool IsTouching {get;private set;} 
+    public bool IsTouchAndHold ;
     public bool IsFiring => IsTouching && GameManager.Instance != null && GameManager.Instance.CurrentState == GameState.Playing;
 
 
     private bool touchClaimed;
     private int claimedTouchId = -1;
+
+    [SerializeField] private float holdTimer = 0.2f;
+    private float currentTime;
 
     private void Awake()
     {
@@ -29,6 +33,7 @@ public class InputManager : MonoBehaviour
             return;
         }
         Instance = this;
+        currentTime = 0f;
 
         // DEFAULT CROSSHAIR POSITION
         CrosshairPosition = new Vector2(Screen.width * 0.5f , Screen.height * 0.5f);
@@ -41,6 +46,20 @@ public class InputManager : MonoBehaviour
         if(Touchscreen.current != null)
         {
             UpdateTouch();
+        }
+
+        if (IsTouching)
+        {
+            currentTime += Time.deltaTime;
+            if(currentTime >= holdTimer)
+            {
+                IsTouchAndHold = true;
+            }
+        }
+        else
+        {
+            IsTouchAndHold = false;
+            currentTime = 0f;
         }
         
     }
@@ -97,6 +116,12 @@ public class InputManager : MonoBehaviour
             {
                 touchClaimed = true;
                 IsTouching = true;
+                // currentTime += Time.deltaTime;
+                // Debug.Log($"<color=orange> CURRENT TIME: {currentTime}</color>");
+                // if(currentTime >= holdTimer)
+                // {
+                //     IsTouchAndHold = true;
+                // }
                 claimedTouchId = touch.touchId.ReadValue();
                 break;
             }

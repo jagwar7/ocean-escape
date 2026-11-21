@@ -193,7 +193,6 @@ public class LevelManager : MonoBehaviour
         SpawnManager.Instance.Apply(config);
         LevelConfig = config;
         CurrentLevel = level;
-        Debug.Log($"<color=orange> CURRENT LOADED LEVEL: {CurrentLevel}</color>");
 
         EventBus.Broadcast(new OnLevelLoaded(CurrentLevel));
         return true;

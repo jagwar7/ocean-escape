@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using Unity.InferenceEngine;
 using UnityEngine;
 
 public class Gun : MonoBehaviour, IWeapon
@@ -9,6 +10,9 @@ public class Gun : MonoBehaviour, IWeapon
     [SerializeField] private Transform muzzlePoint;
     [SerializeField] private Transform muzzleFlashHolder;
     [SerializeField] private AudioClip weaponReloadSFX;
+    [SerializeField] private LayerMask playerBulletLayers;
+    [SerializeField] private LayerMask enemyBulletLayers;
+    public WeaponOwner weaponOwner{get; private set;}
 
     public bool CanFire => currentAmmo > 0 && !IsReloading;
     public bool IsReloading => isReloading;
@@ -37,7 +41,10 @@ public class Gun : MonoBehaviour, IWeapon
 
 
 
-
+    public void AssignOwner(WeaponOwner weaponOwner)
+    {
+        this.weaponOwner = weaponOwner;
+    }
 
 
     // ----------------------------------------------------------------------------------------------------
@@ -84,7 +91,7 @@ public class Gun : MonoBehaviour, IWeapon
     {
         if(weaponReloadSFX != null)
         {
-            AudioManager.Instance.PlaySFX(weaponReloadSFX, 0.15f);
+            AudioManager.Instance.PlaySFX(weaponReloadSFX, 0.5f);
         }
         isReloading = true;
         OnReloadStarted?.Invoke();
@@ -148,11 +155,23 @@ public class Gun : MonoBehaviour, IWeapon
 
         bullet.transform.position = muzzlePoint.transform.position;
         bullet.transform.rotation = muzzlePoint.transform.rotation;
-        bullet.Init(targetPosition, Config.BulletSpeed, Config.Damage);
+
+        bullet.Init(targetPosition, Config.BulletSpeed, Config.Damage, 
+                    weaponOwner == WeaponOwner.Player ? playerBulletLayers : enemyBulletLayers );
 
         return true;
     }
     // ----------------------------------------------------------------------------------------------------
 
+
+
+
+
+
+    // ----------------------------------------------------------------------------------------------------
+    private void AddBulletLayers(Layer mask)
+    {
+        
+    }
 }
     
