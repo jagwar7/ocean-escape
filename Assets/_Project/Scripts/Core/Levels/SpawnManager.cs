@@ -65,65 +65,13 @@ public class SpawnManager : MonoBehaviour
 
 
     // —————————————————————————————————————————————————————————————————————————————————————————————————
-    // void OnEnable()
-    // {
-    //     EventBus.Subscribe<OnGameStateChanged>(OnGameStateChanged);
-    // }
-    // void OnDisable()
-    // {
-    //     EventBus.Unsubscribe<OnGameStateChanged>(OnGameStateChanged);
-    // }
-    // —————————————————————————————————————————————————————————————————————————————————————————————————
-
-
-
-
-
-
-    // —————————————————————————————————————————————————————————————————————————————————————————————————
-    // private void OnGameStateChanged(OnGameStateChanged e)
-    // {
-    //     if (e.CurrentState == GameState.MainMenu)
-    //     {
-    //         SpawnPlayer();
-    //     }
-    // }
-    // —————————————————————————————————————————————————————————————————————————————————————————————————
-
-
-
-
-
-    // —————————————————————————————————————————————————————————————————————————————————————————————————
-    /// <summary>
-    /// THIS FUNCTION WILL SPAWN THE PLAYER AND TELL THE BOAT TO ASSIGN IT ON BOAT
-    /// </summary>
-    // public void SpawnPlayer()
-    // {
-    //     if(playerControllerPrefab == null || PlayerBoatMotor.Current == null) return;
-
-    //     // 2: THE PLAYER — clear the old one, spawn a fresh one.
-    //     if (playerController != null)
-    //         Destroy(playerController.gameObject);
-
-    //     GameObject player = Instantiate(playerControllerPrefab);
-    //     playerController = player.GetComponent<PlayerController>();
-    //     PlayerBoatMotor.Current.Init(player);
-    // }
-    // —————————————————————————————————————————————————————————————————————————————————————————————————
-
-
-
-
-
-
-    // —————————————————————————————————————————————————————————————————————————————————————————————————
     /// <summary>
     /// APPLY LEVEL CONFIGURATION TO SPAWN MANAGER, SPAWNING CARGO SHIP AND PROPS BASED ON CONFIGURATION
     /// </summary>
     /// <param name="config"></param>
     public void Apply(LevelConfig config)
     {
+        // CLEARED EXISTING SPAWN ITEMS FIRST 
         ClearSpawnnedItems();
         if (config == null) return;
 
@@ -167,6 +115,7 @@ public class SpawnManager : MonoBehaviour
     /// </summary>
     private void FillProps()
     {
+        if(PlayerBoatMotor.Current == null) return;
         float boatZ = PlayerBoatMotor.Current.transform.position.z;
         float fillUntil = boatZ + fillAhead;
 
@@ -240,14 +189,17 @@ public class SpawnManager : MonoBehaviour
 
 
 
-
-    public GameObject Spawn(GameObject prefab, Vector3 position, Quaternion rotation)
+    // ————————————————————————————————————————————————————————————————————————
+    // SPAWN PROPS GAME OBJECTS AND ADD TO TRACKER LIST
+    private GameObject Spawn(GameObject prefab, Vector3 position, Quaternion rotation)
     {
         if (prefab == null) return null;
         GameObject obj = Instantiate(prefab, position, rotation, transform);
         _spawned.Add(obj);
         return obj;
     }
+    // ————————————————————————————————————————————————————————————————————————
+
 
 
 
@@ -258,8 +210,9 @@ public class SpawnManager : MonoBehaviour
     /// <summary>
     /// THIS FUNCTION WILL DESTROY ALL SPAWNED OBJECTS AND CLEAR THE TRACKER LISTS
     /// </summary>
-    public void ClearSpawnnedItems()
+    private void ClearSpawnnedItems()
     {
+        Debug.Log($"<color=red> ---CLEARING THE EXISTING SPAWNED ITEMS--- {_spawned.Count}</color>");
         for (int i = 0; i < _spawned.Count; i++)
         {
             if (_spawned[i] != null)
@@ -268,6 +221,7 @@ public class SpawnManager : MonoBehaviour
         _spawned.Clear();
         _props.Clear();
         _ruleStates.Clear();
+        Debug.Log($"<color=yellow> ---CLEARED SPAWNED ITEMS--- {_spawned.Count}</color>");
     }
     // ————————————————————————————————————————————————————————————————————————
 

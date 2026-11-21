@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: dd430f56a9c2d4e61b19d5385cc32db9
+guid: fc64c53bfe21f42249b80252edb4300c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6412732641058024817
-    second: Icon_Bullet_White_0
+      213: -733688565623721284
+    second: Icon_Bullet_White 2_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -128,13 +128,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Icon_Bullet_White_0
+      name: Icon_Bullet_White 2_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1063
-        height: 373
+        width: 1163
+        height: 473
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -143,8 +143,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 17de0d56c5a9ef850800000000000000
-      internalID: 6412732641058024817
+      spriteID: cb27b36032a61d5f0800000000000000
+      internalID: -733688565623721284
       vertices: []
       indices: 
       edges: []
@@ -163,7 +163,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Icon_Bullet_White_0: 6412732641058024817
+      Icon_Bullet_White 2_0: -733688565623721284
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -997,8 +997,12 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6925086741941296575, guid: c1e3c8bf209b34593a94bee3a1c1ce03, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 6925086741941296575, guid: c1e3c8bf209b34593a94bee3a1c1ce03, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 420
+      value: 360
       objectReference: {fileID: 0}
     - target: {fileID: 8113533558640054930, guid: c1e3c8bf209b34593a94bee3a1c1ce03, type: 3}
       propertyPath: enmeyLayer.m_Bits
