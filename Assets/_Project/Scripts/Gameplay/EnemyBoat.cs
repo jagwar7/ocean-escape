@@ -23,6 +23,8 @@ public class EnemyBoat : MonoBehaviour
     public BoatConfig boatConfig;
     private Health health;
     [SerializeField] private GameObject FireVFX;
+    [SerializeField] private GameObject ExplosionVFX;
+    [SerializeField] private AudioClip ExplosionSFX;
 
 
     // SEAT POSITIONS
@@ -182,7 +184,8 @@ public class EnemyBoat : MonoBehaviour
         SetBoatState(BoatState.Dead);
         EventBus.Broadcast(new OnEnemyBoatDestroyed(Id));
 
-        Destroy(gameObject, 7f);
+        HandleDeathEffect();
+        Destroy(gameObject, 6f);
     }
     private void HandleHealthChange(float currentHealth, float maxHealth)
     {
@@ -199,6 +202,23 @@ public class EnemyBoat : MonoBehaviour
         }else if(healthPercentage <= 80)
         {
             FireVFX.SetActive(true);
+        }
+    }
+    private void HandleDeathEffect()
+    {
+        if(ExplosionVFX != null)
+        {
+            GameObject blastEffect = Instantiate(ExplosionVFX, transform);
+            blastEffect.transform.position = new Vector3(transform.position.x, 
+                                                        transform.position.y + 1.5f, 
+                                                        transform.position.z);
+        }
+        if(ExplosionSFX != null)
+        {
+            if(AudioManager.Instance != null)
+            {
+                AudioManager.Instance.PlaySFX(ExplosionSFX);
+            }
         }
     }
     // ------------------------------------------------------------------------------------------------

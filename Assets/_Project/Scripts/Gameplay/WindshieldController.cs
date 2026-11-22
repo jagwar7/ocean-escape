@@ -63,7 +63,7 @@ public class WindshieldController : MonoBehaviour
             }
 
             rb.AddForce(direction * 5f + Vector3.up * 3f, ForceMode.Impulse);
-            rb.AddTorque(Random.insideUnitSphere * 5f, ForceMode.Impulse);
+            rb.AddTorque(Random.insideUnitSphere * 8f, ForceMode.Impulse);
         }
 
         Destroy(gameObject, 5f);
