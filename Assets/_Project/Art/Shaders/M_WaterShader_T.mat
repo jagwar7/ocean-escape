@@ -1,18 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!114 &-135192354122319452
-MonoBehaviour:
-  m_ObjectHideFlags: 11
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d0353a89b1f911e48b9e16bdc9f2e058, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Editor::UnityEditor.Rendering.Universal.AssetVersion
-  version: 10
 --- !u!21 &2100000
 Material:
   serializedVersion: 8
@@ -20,8 +7,8 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: M_WaterShader 1
-  m_Shader: {fileID: 4800000, guid: 47bd4841f09684a33b58c76c94ce05bc, type: 3}
+  m_Name: M_WaterShader_T
+  m_Shader: {fileID: 4800000, guid: c1cc5f7b62634e1284a83c37ab0491cd, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -41,10 +28,6 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
-    - _BlotchTex:
-        m_Texture: {fileID: 2800000, guid: 40250b9f3954a4a8eb5da0ccfed3cc9c, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
     - _BumpMap:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
@@ -62,14 +45,6 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _EmissionMap:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _FoamLaceTex:
-        m_Texture: {fileID: 2800000, guid: 05ba4fd58f80f44e59908f165ba525e5, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _FoamTex:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
@@ -93,10 +68,6 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
-    - _WebTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
     - unity_Lightmaps:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
@@ -116,8 +87,6 @@ Material:
     - _AlphaToMask: 0
     - _Blend: 0
     - _BlendModePreserveSpecular: 1
-    - _BlotchAmount: 0.8
-    - _BlotchScale: 60
     - _BumpScale: 1
     - _ClearCoatMask: 0
     - _ClearCoatSmoothness: 0
@@ -128,57 +97,52 @@ Material:
     - _DstBlend: 0
     - _DstBlendAlpha: 0
     - _EnvironmentReflections: 1
-    - _FoamAmount: 0.4
-    - _FoamHardness: 1
-    - _FoamLaceScale: 5
-    - _FoamTileSize: 30
+    - _Exponent: 1.5
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0
-    - _GradientEnd: 90
-    - _GradientStart: 8
-    - _GradientStrength: 1
+    - _HorizonOffset: 0.08
     - _Metallic: 0
+    - _MinLight: 0.7
     - _OcclusionStrength: 1
     - _Parallax: 0.005
     - _QueueOffset: 0
-    - _RampDepth: 14
     - _ReceiveShadows: 1
+    - _RingStrength: 0.35
     - _ScreenSpaceReflections: 1
     - _ScreenSpaceReflectionsContributeTransparent: 1
-    - _ScrollSpeed: 0.35
-    - _ShallowAlpha: 1
-    - _ShoreFoamStrength: 1
-    - _ShoreFoamWidth: 3
     - _Smoothness: 0.5
     - _SmoothnessTextureChannel: 0
+    - _Softness: 0.55
     - _SpecularHighlights: 1
-    - _SpecularStrength: 0.36
     - _SrcBlend: 1
     - _SrcBlendAlpha: 1
     - _Surface: 0
-    - _WaveHeight: 0
-    - _WaveLength: 18
-    - _WaveSpeed: 1.1
-    - _WebAmount: 0.5
-    - _WebScale: 24
     - _WorkflowMode: 1
     - _XRMotionVectorsPass: 1
     - _ZWrite: 1
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _BottomColor: {r: 0.33999997, g: 0.72, b: 0.8399999, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
-    - _CrestColor: {r: 0.8, g: 0.93, b: 1, a: 1}
-    - _DeepShallowColor: {r: 0.15399995, g: 0.34999996, b: 0.941, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
-    - _FarColor: {r: 0, g: 0.85490197, b: 0.94509804, a: 1}
-    - _FoamColor: {r: 1, g: 1, b: 1, a: 1}
-    - _MidColor: {r: 0.18499997, g: 0.40199998, b: 0.941, a: 1}
-    - _MidShallowColor: {r: 0.25399998, g: 0.622, b: 0.95699996, a: 1}
-    - _NearColor: {r: 0.007843138, g: 0.4745098, b: 0.8352941, a: 1}
-    - _RampDeepColor: {r: 0.15399995, g: 0.34999996, b: 0.941, a: 1}
-    - _ShallowColor: {r: 0.30699998, g: 0.704, b: 0.96699995, a: 1}
-    - _ShoreColor: {r: 0.36499998, g: 0.793, b: 0.96699995, a: 1}
+    - _GroundTint: {r: 0.88, g: 0.95, b: 1, a: 1}
+    - _HorizonColor: {r: 0.62, g: 0.96, b: 0.98999995, a: 1}
+    - _SkyTint: {r: 1, g: 1, b: 1, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
+    - _TopColor: {r: 0.24999997, g: 0.69, b: 0.96999997, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
+--- !u!114 &6712484055342848193
+MonoBehaviour:
+  m_ObjectHideFlags: 11
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0353a89b1f911e48b9e16bdc9f2e058, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Editor::UnityEditor.Rendering.Universal.AssetVersion
+  version: 10
