@@ -4621,7 +4621,7 @@ PrefabInstance:
     - target: {fileID: 647484344342936803, guid: 96142aac460407642a4871c18714db52, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 583eb4cbdf20a41489bb1742c020a2a6, type: 2}
+      objectReference: {fileID: 2100000, guid: 6a68f95590b294fefb9867d3d6117625, type: 2}
     - target: {fileID: 3506796270331834857, guid: 96142aac460407642a4871c18714db52, type: 3}
       propertyPath: m_Name
       value: SM_Plane
