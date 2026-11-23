@@ -6,94 +6,147 @@ public class Bullet : MonoBehaviour
     private float moveSpeed;
     private float damageValue;
     private Rigidbody rb;
-    private Transform target;
-    private Collider targetCollider;
     private bool didHit;
+    private TrailRenderer bulletTrail;
 
-    [SerializeField] private float maxTurnRate = 25f; 
-    [SerializeField] private float lifeTime = 2.5f;
-
-    
-    [SerializeField] private float trailLength = 12f;
+    [SerializeField] private LayerMask layerMask;
     [SerializeField] private GameObject bloodSplash;
-    private TrailRenderer trail;
-    
 
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
+        bulletTrail = GetComponent<TrailRenderer>();
     }
 
-    public void Init(Vector3 targetPosition, float speed, float damage, Transform currentTarget)
+    public void Init(Vector3 targetPosition, float speed, float damage, LayerMask layerMask)
     {
         moveSpeed = speed;
         movementDirection = (targetPosition - transform.position).normalized;
-        Quaternion createdRotaion = Quaternion.LookRotation(movementDirection);
-        transform.rotation = createdRotaion;
+        transform.rotation = Quaternion.LookRotation(movementDirection);
         damageValue = damage;
-        Destroy(gameObject, lifeTime);
+        didHit = false;
+        this.layerMask = layerMask;
+
+        if (rb != null)
+            rb.linearVelocity = Vector3.zero;
+
+        if (bulletTrail != null)
+            bulletTrail.Clear();
     }
 
 
-    private Vector3 GetTargetAimPoint()
-    {
-        if (targetCollider != null && targetCollider.enabled)
-            return targetCollider.bounds.center;
-
-        return target.position + Vector3.up * 1.0f;
-    }
 
     void FixedUpdate()
     {
-        if (didHit || rb ==null) return;
+        if (didHit || rb == null) return;
 
-        // --------- BULLET RAY CAST HIT -----------
-        // BULLET WILL HIT RAY ON FORWARD DIRECTIN
-        // TO DETECT ENEMY, TO PRENVENT MOVEMENT
-        // TUNNELLING BY RB MOVEMENT
-
-        // RAY LENGTH  = (500 * 0.02) 10m + 1m BUFFER = 11m 
+        // RAY LENGTH  =    (500 * 0.02) 10m + 1m BUFFER = 11m
         float distance = moveSpeed * Time.fixedDeltaTime + 1f;
-        if(Physics.Raycast(transform.position, movementDirection, out RaycastHit hitInfo, distance))
+
+        if (Physics.Raycast(transform.position, movementDirection, out RaycastHit hitInfo, distance, layerMask))
         {
             Health targetHealth = hitInfo.collider.GetComponent<Health>();
-            if(targetHealth == null)
-            {
+
+            if (targetHealth == null)
                 targetHealth = hitInfo.collider.GetComponentInParent<Health>();
-            }
-            
-            if(targetHealth != null)
-                ApplyHit(targetHealth);
-            
-            didHit = true;
-            Destroy(gameObject);
+                
+            bool isHeadshot = hitInfo.collider.gameObject.layer == LayerMask.NameToLayer("Head");
+
+            if (targetHealth != null)
+                ApplyHit(targetHealth, isHeadshot);
+
+
+
+            // -----------------------------------------------------
+            // ON HIT TARGET HEALTH HIT ---> BACK TO POOL
+            // IF DONT ---> ON COLLISION ENTER WILL PUSH THE BULLET
+            // TO POOL
+            BackToQueue();
+            // -----------------------------------------------------
+
             return;
         }
 
-
-        rb.linearVelocity = movementDirection * moveSpeed ;
+        rb.linearVelocity = movementDirection * moveSpeed;
     }
 
 
 
+    // -----------------------------------------------------------
+    // BACK BULLET TO QUEUE ON COLLISION
     void OnCollisionEnter(Collision collision)
     {
-        Destroy(gameObject);
-    }
+        // IF BULLET ALREADY HIT HEALTH TARGET 
+        // THEN IT MOVED TO THE QUEUE
+        // ---> NO NEED TO MOVE BACK AGAIN
+        if (didHit) return;
 
-    private void ApplyHit(Health targetHealth)
+        BackToQueue();
+    }
+    // -----------------------------------------------------------
+
+
+
+
+
+
+    // -----------------------------------------------------------
+    // APPLY BULLET DAMAGE TO TARGET HEALTH
+    private bool ApplyHit(Health targetHealth, bool isHeadshot = false)
+    {
+        if (didHit) return false;
+        if (targetHealth == null) return false;
+
+        if(isHeadshot)
+        {
+            Debug.Log($"<color=red>HEADSHOT</color>");
+            EventBus.Broadcast(new OnHeadshot(true));
+        }
+
+        targetHealth.TakeDamage(isHeadshot? 999f : damageValue);
+        TrySpawnBloodSplash(targetHealth);
+        return true;
+    }
+    // -----------------------------------------------------------
+
+
+
+
+
+
+
+    // -----------------------------------------------------------
+    // SPAWN BLOOD SPLASH PARTICLE EFFECT
+    private void TrySpawnBloodSplash(Health targetHealth)
+    {
+        if (bloodSplash == null) return;
+        GameObject splash = Instantiate(bloodSplash);
+        splash.transform.position = transform.position;
+        splash.transform.SetParent(targetHealth.transform);
+    }
+    // -----------------------------------------------------------
+
+
+
+
+
+
+
+    // -----------------------------------------------------------
+    // BACK BULLET TO OBJECT POOL
+    private void BackToQueue()
     {
         if (didHit) return;
 
-        if (targetHealth != null)
-        {
-            targetHealth.TakeDamage(damageValue);
-            
-            if(bloodSplash == null) return;
-            GameObject _bloodSplash = Instantiate(bloodSplash);
-            _bloodSplash.transform.position = transform.position;
-            _bloodSplash.transform.SetParent(targetHealth.transform);
-            Debug.Log($"BLOOD SPASH COPY: {_bloodSplash.gameObject.name}");            
-        }
+        didHit = true;
+        moveSpeed = 0f;
+
+        if (rb != null)
+            rb.linearVelocity = Vector3.zero;
+
+        if (PoolManager.Instance == null) return;
+        PoolManager.Instance.ReturnBullet(this);
     }
+    // -----------------------------------------------------------
+
 }

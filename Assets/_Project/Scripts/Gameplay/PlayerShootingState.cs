@@ -19,7 +19,8 @@ public class PlayerShootingState : IState
     }
     public void Update(float deltaTime)
     {
-        player.TryShoot();
+        if(InputManager.Instance.IsTouchAndHold)
+            player.TryShoot();
     }
     public void Exit()
     {

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Collections;
 using UnityEngine;
 
 
@@ -36,7 +37,7 @@ public class WaveManager : MonoBehaviour
     private int currentSpawnedEnemyIndex = 0;
     private bool activateSpawn = false;
     private bool hasInitialEnemySpawnned = false;
-
+    private bool initialSpawnDone = false;  
 
     private bool[] slotTaken;
     private readonly Dictionary<int, int> slotByEnemyId = new Dictionary<int, int>();
@@ -54,9 +55,10 @@ public class WaveManager : MonoBehaviour
 
         if (!hasInitialEnemySpawnned)
         {
-            hasInitialEnemySpawnned = SpawnInitialEnemies();
+            StartCoroutine(SpawnInitialEnemyBoat());
+            hasInitialEnemySpawnned = true;
         }
-        else
+        else if(initialSpawnDone)
         {
             SpawnRestEnemies();
         }
@@ -144,14 +146,13 @@ public class WaveManager : MonoBehaviour
 
     //——————————————————————————————————————————————————————————————————
     /// <summary>
-    /// Initial spawn: fill the formation slots (or the whole pool, if the
-    /// level has fewer enemies than slots). Returns true when the initial
-    /// fill is done - including when the pool simply ran out.
+    /// THIS FUNCTION WILL SPAWN 3 ENEMEIES INITAILLY ON GAMEPALY SATRTS
+    /// LATER REST ENEMY BOATS WILL BE SPAWNNED IF ONE REMOVED FROM SLOT
     /// </summary>
-    private bool SpawnInitialEnemies()
+    private IEnumerator SpawnInitialEnemyBoat()
     {
         WaveConfig waveConfig = GetWaveConfig();
-        if (waveConfig == null) return false;
+        if (waveConfig == null) yield break;
 
         while (spawnedEnemyBoatTracker.Count < slotPositions.Length
                && currentSpawnedEnemyIndex < waveConfig.waveEnemies.Count)
@@ -165,11 +166,13 @@ public class WaveManager : MonoBehaviour
 
             if (!SpawnBoat(currentEnemy))
             {
-                return false;   // transient failure (e.g. player not ready) - retry next frame
+                yield break; 
             }
             currentSpawnedEnemyIndex++;
+            yield return new WaitForSeconds(Random.Range(0.5f, 3.5f));
+
         }
-        return true;
+        hasInitialEnemySpawnned = true;
     }
     //——————————————————————————————————————————————————————————————————
 
@@ -226,7 +229,7 @@ public class WaveManager : MonoBehaviour
 
     //——————————————————————————————————————————————————————————————————
     /// <summary>
-    ///  ----- ADD AND REMOVE ENEMY TO TRACKER + SLOT TABLE -----
+    ///  ----- ADD AND REMOVE ENEMY BOAT TO TRACKER + SLOT ASSIGN -----
     /// </summary>
     private void AddEnemyBoatToTracker(GameObject spawnnedBoatRef, int id, int slotIndex)
     {
@@ -236,8 +239,8 @@ public class WaveManager : MonoBehaviour
         spawnnedBoatRef.GetComponent<EnemyBoat>().Init(id);
     }
 
-    // REMOVE ENEMY FROM TRACKER ON DEATH OF ENEMY - also frees its slot,
-    // so the next refill spawn takes exactly that formation position.
+    // REMOVE ENEMY BOAT FROM TRACKER AND CHECK IF , NO ENEMY BOAT IS IN 
+    // TRACKER LIST, IF NOTHING PRESENT MEANS, GAME WON
     private void RemoveEnemyBoatFromTracker(int id)
     {
         for (int i = 0; i < spawnedEnemyBoatTracker.Count; i++)
@@ -253,12 +256,11 @@ public class WaveManager : MonoBehaviour
                 }
                 if(spawnedEnemyBoatTracker.Count == 0)
                 {
+                    Debug.Log($"<color=orange> TRY WIN   </color>");
                     OnAllBoatClear();
                 }
-                // return true;
             }
         }
-        // return false;
     }
     //——————————————————————————————————————————————————————————————————
 
@@ -271,7 +273,6 @@ public class WaveManager : MonoBehaviour
     //——————————————————————————————————————————————————————————————————
     void OnEnemyBoatDestroyed(OnEnemyBoatDestroyed e)
     {
-        Debug.Log($"<color=red> ENEMY BOAT DESTROYED... </color>");
         RemoveEnemyBoatFromTracker(e.Id);
     }
 
@@ -331,7 +332,7 @@ public class WaveManager : MonoBehaviour
     //——————————————————————————————————————————————————————————————————
     void OnAllBoatClear()
     {
-        // GameManager.Instance.CompleteLevel();
+        if(LevelManager.Instance != null) LevelManager.Instance.CompleteCurrentLevel();
     }
 
 

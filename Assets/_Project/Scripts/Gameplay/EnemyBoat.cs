@@ -22,6 +22,9 @@ public class EnemyBoat : MonoBehaviour
     [Tooltip("Which pirates ride this boat, and their roles.")]
     public BoatConfig boatConfig;
     private Health health;
+    [SerializeField] private GameObject FireVFX;
+    [SerializeField] private GameObject ExplosionVFX;
+    [SerializeField] private AudioClip ExplosionSFX;
 
 
     // SEAT POSITIONS
@@ -63,12 +66,18 @@ public class EnemyBoat : MonoBehaviour
     // EVENT SUBSCRIPTION CONTROL
     private void OnEnable()
     {
-        if(health != null) health.OnDied += HandleDeath;
+        if(health != null) {
+            health.OnDied += HandleDeath;
+            health.OnHealthChanged += HandleHealthChange;
+        }
     }
 
     private void OnDisable()
     {
-        if(health != null) health.OnDied -= HandleDeath;
+        if(health != null) {
+            health.OnDied -= HandleDeath;
+            health.OnHealthChanged -= HandleHealthChange;
+        }
     }
     // ------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -146,7 +155,7 @@ public class EnemyBoat : MonoBehaviour
 
     // ------------------------------------------------------------------------------------------------
     // ----- SWITCH STATE ------
-    private void SetState(BoatState next)
+    private void SetBoatState(BoatState next)
     {
         if (CurrentState == BoatState.Dead) return; // CANT SWITCH FROM DEAD STATE
         if (CurrentState == next) return;           // IGNORE SAME STATE
@@ -172,8 +181,45 @@ public class EnemyBoat : MonoBehaviour
     private void EnterDead()
     {
         if (CurrentState == BoatState.Dead) return;
-        SetState(BoatState.Dead);
+        SetBoatState(BoatState.Dead);
         EventBus.Broadcast(new OnEnemyBoatDestroyed(Id));
+
+        HandleDeathEffect();
+        Destroy(gameObject, 6f);
+    }
+    private void HandleHealthChange(float currentHealth, float maxHealth)
+    {
+        if(FireVFX == null) return;
+
+        float healthPercentage = currentHealth / maxHealth * 100f;
+        Debug.Log($"HEALTH PERCENTAGE: {healthPercentage}");
+        if(healthPercentage <= 35)
+        {
+            FireVFX.transform.localScale = new Vector3(3, 3, 3);
+        }else if(healthPercentage <= 55)
+        {
+            FireVFX.transform.localScale = new Vector3(2, 2, 2);
+        }else if(healthPercentage <= 80)
+        {
+            FireVFX.SetActive(true);
+        }
+    }
+    private void HandleDeathEffect()
+    {
+        if(ExplosionVFX != null)
+        {
+            GameObject blastEffect = Instantiate(ExplosionVFX, transform);
+            blastEffect.transform.position = new Vector3(transform.position.x, 
+                                                        transform.position.y + 1.5f, 
+                                                        transform.position.z);
+        }
+        if(ExplosionSFX != null)
+        {
+            if(AudioManager.Instance != null)
+            {
+                AudioManager.Instance.PlaySFX(ExplosionSFX);
+            }
+        }
     }
     // ------------------------------------------------------------------------------------------------
 
@@ -209,7 +255,7 @@ public class EnemyBoat : MonoBehaviour
         ChasePlayer();
 
         if (IsSettledInSlot())
-            SetState(BoatState.Attack);
+            SetBoatState(BoatState.Attack);
     }
 
     private void UpdateAttack()

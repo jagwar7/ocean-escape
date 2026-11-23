@@ -56,6 +56,9 @@ public class PlayerController : MonoBehaviour, IResettable
         DefaultPositionX = transform.position.x;
 
 
+        weapon.AssignOwner(WeaponOwner.Player);
+
+
         states = new Dictionary<PlayerState, IState>
         {
             { PlayerState.IdleCover, new PlayerIdleState(this) },
@@ -75,11 +78,14 @@ public class PlayerController : MonoBehaviour, IResettable
     private void OnEnable()
     {
         if (health != null) health.OnDied += HandleDeath;
+        if (weapon != null) weapon.OnReloadStarted += OnWeaponReload;
     }
 
     private void OnDisable()
     {
         if (health != null) health.OnDied -= HandleDeath;
+        if (weapon != null) weapon.OnReloadStarted -= OnWeaponReload;
+
     }
 
     private void OnDestroy()
@@ -149,11 +155,16 @@ public class PlayerController : MonoBehaviour, IResettable
     public void TryShoot()
     {
         if (weapon == null || !IsAlive) return;
-        if (weapon.TryFire(GetAimPosition(), null))
+        if (weapon.TryFire(GetAimPosition()))
         {
             OnShotFired?.Invoke();
+            EventBus.Broadcast(new OnBulletFired());
         }
-        
+    }
+
+    public void OnWeaponReload()
+    {
+        EventBus.Broadcast(new OnWeaponReload());
     }
     // --------------------------------------------------------------------------------------------------------------------------------
 

@@ -48,8 +48,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gun
   Config: {fileID: 11400000, guid: 5f0689cad56564dddb5bb8cbf54cadf0, type: 2}
-  MuzzlePoint: {fileID: 1004479983028306037}
+  muzzlePoint: {fileID: 1004479983028306037}
   muzzleFlashHolder: {fileID: 2365200623584430558}
+  weaponReloadSFX: {fileID: 0}
+  playerBulletLayers:
+    serializedVersion: 2
+    m_Bits: 896
+  enemyBulletLayers:
+    serializedVersion: 2
+    m_Bits: 2560
 --- !u!1 &5312535324593391104
 GameObject:
   m_ObjectHideFlags: 0
