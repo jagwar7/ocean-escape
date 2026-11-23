@@ -78,8 +78,6 @@ public class SpawnManager : MonoBehaviour
         if (config.cargoShipAtStart && cargoShipPrefab != null)
             Spawn(cargoShipPrefab, cargoShipOffset, Quaternion.identity);
 
-        // Arm one cursor per valid rule, starting BEHIND the boat so the
-        // rear view (Home backdrop) already has props in it.
         float boatZ = 0f;
         if (PlayerBoatMotor.Current != null)
             boatZ = PlayerBoatMotor.Current.transform.position.z;
