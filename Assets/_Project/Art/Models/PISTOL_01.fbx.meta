@@ -3,7 +3,27 @@ guid: 4f5fdc86c795a4c7baee3490a89981e5
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PST_Dark
+    second: {fileID: 2100000, guid: c8b7e152397a840eca805cb83b0ecac2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PST_Light
+    second: {fileID: 2100000, guid: 28a2537b8f1dc49499ab19e67114e570, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PST_Orange
+    second: {fileID: 2100000, guid: fa215423e4e8a41f6ba06a72823c73d6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PST_Slate
+    second: {fileID: 2100000, guid: 8fa0f4e91d204453d9d0557c51672eb6, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -97,7 +117,7 @@ ModelImporter:
     armStretch: 0.05
     legStretch: 0.05
     feetSpacing: 0
-    globalScale: 0.14999999
+    globalScale: 15
     rootMotionBoneName: 
     hasTranslationDoF: 0
     hasExtraRoot: 0

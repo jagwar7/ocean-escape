@@ -189,8 +189,6 @@ public class UIManager : MonoBehaviour
 
     public void OnReviveAccepted()
     {
-        // Note: Make sure GameManager allows transitioning from LevelFail -> Playing if you use Revive,
-        // or add a dedicated GameManager.RevivePlayer() method that resets player health/mount without resetting the boat position.
         if (GameManager.Instance != null)
             GameManager.Instance.StartPlaying();
     }

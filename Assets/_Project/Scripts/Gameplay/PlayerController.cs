@@ -56,6 +56,9 @@ public class PlayerController : MonoBehaviour, IResettable
         DefaultPositionX = transform.position.x;
 
 
+        weapon.AssignOwner(WeaponOwner.Player);
+
+
         states = new Dictionary<PlayerState, IState>
         {
             { PlayerState.IdleCover, new PlayerIdleState(this) },
@@ -75,11 +78,14 @@ public class PlayerController : MonoBehaviour, IResettable
     private void OnEnable()
     {
         if (health != null) health.OnDied += HandleDeath;
+        if (weapon != null) weapon.OnReloadStarted += OnWeaponReload;
     }
 
     private void OnDisable()
     {
         if (health != null) health.OnDied -= HandleDeath;
+        if (weapon != null) weapon.OnReloadStarted -= OnWeaponReload;
+
     }
 
     private void OnDestroy()
@@ -123,7 +129,6 @@ public class PlayerController : MonoBehaviour, IResettable
         if (nextState == CurrentState) return;
         CurrentState = nextState;
         stateMachine.ChangeState(states[nextState]);
-        Debug.Log($"STATE CHANGED to : {CurrentState}");
         OnStateChanged?.Invoke(CurrentState);
     }
     // ----------------------------------------------------------------
@@ -145,45 +150,21 @@ public class PlayerController : MonoBehaviour, IResettable
             return AimCrosshair.Instance.GetHitPoint();
         }
         return Vector3.zero;
-
-        // if (AimCursor.Instance != null)
-        // {
-        //     Transform cursorTarget = AimCursor.Instance.CurrentTarget;
-        //     if (cursorTarget != null && cursorTarget.GetComponentInParent<Health>() != null)
-        //     {
-        //         CurrentTarget = cursorTarget;
-        //         return AimCursor.Instance.AimWorldPoint;
-        //     }
-
-        //     CurrentTarget = null;
-        //     return AimCursor.Instance.AimWorldPoint;
-        // }
-
-        // Vector3 currentAimPoint = Vector3.zero;
-        // Ray ray = Camera.main.ScreenPointToRay(InputManager.Instance.CrosshairPosition);
-        // if (Physics.Raycast(ray, out RaycastHit hit, 200f))
-        // {
-        //     currentAimPoint = hit.point;
-        //     CurrentTarget = hit.collider.GetComponentInParent<Health>() != null ? hit.collider.transform : null;
-        // }
-        // else if (new Plane(Vector3.up, Vector3.zero).Raycast(ray, out float distance))
-        // {
-        //     currentAimPoint = ray.GetPoint(distance);
-        //     CurrentTarget = null;
-        // }
-
-        // return currentAimPoint;
     }
 
     public void TryShoot()
     {
         if (weapon == null || !IsAlive) return;
-        // Debug.Log(GetAimPosition());
-        if (weapon.TryFire(GetAimPosition(), null))
+        if (weapon.TryFire(GetAimPosition()))
         {
             OnShotFired?.Invoke();
+            EventBus.Broadcast(new OnBulletFired());
         }
-        
+    }
+
+    public void OnWeaponReload()
+    {
+        EventBus.Broadcast(new OnWeaponReload());
     }
     // --------------------------------------------------------------------------------------------------------------------------------
 

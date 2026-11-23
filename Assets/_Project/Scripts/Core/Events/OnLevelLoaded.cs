@@ -2,10 +2,10 @@
 
 public struct OnLevelLoaded
 {
-    public int Level;
+    public int CurrentLevelNumber;
 
-    public OnLevelLoaded(int level)
+    public OnLevelLoaded(int currentLevelNumber)
     {
-        Level = level;
+        CurrentLevelNumber = currentLevelNumber;
     }   
 }

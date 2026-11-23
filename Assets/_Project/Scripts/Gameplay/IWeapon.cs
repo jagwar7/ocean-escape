@@ -1,5 +1,6 @@
 
 
+using System;
 using UnityEngine;
 
 
@@ -7,5 +8,8 @@ public interface IWeapon
 {
     bool CanFire{get;}
     bool IsReloading{get;}
-    bool TryFire(Vector3 targetPosition, Transform currentTarget);
+    public event Action OnReloadStarted;
+    bool TryFire(Vector3 targetPosition);
+    void AssignOwner(WeaponOwner weaponOwner);
+    WeaponOwner weaponOwner {get;}
 }
