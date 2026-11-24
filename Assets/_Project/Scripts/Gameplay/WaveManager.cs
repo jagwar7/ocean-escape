@@ -169,7 +169,7 @@ public class WaveManager : MonoBehaviour
                 yield break; 
             }
             currentSpawnedEnemyIndex++;
-            yield return new WaitForSeconds(Random.Range(0.5f, 3.5f));
+            yield return new WaitForSeconds(Random.Range(3f, 6f));
 
         }
         hasInitialEnemySpawnned = true;
