@@ -48,7 +48,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 62fba322ed9f847d6adf8a0a9b48a7a6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyPirate
-  pirateConfig: {fileID: 11400000, guid: b9bcb02ab707d4d348e07e624e38e0ee, type: 2}
+  pirateConfig: {fileID: 11400000, guid: 8450b02caaac948828747d09195a28a3, type: 2}
   bodyTexture1: {fileID: 2800000, guid: ff40d6b6c253047ba9c7d0093120840e, type: 3}
   bodyTexture2: {fileID: 2800000, guid: 0e1328ed0adc64138af700a88f5e865f, type: 3}
   currentPirateState: 0

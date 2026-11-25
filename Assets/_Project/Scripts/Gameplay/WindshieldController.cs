@@ -1,8 +1,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-
-public class WindshieldController : MonoBehaviour
+[RequireComponent(typeof(Health))]
+[RequireComponent(typeof(MeshRenderer))]
+[RequireComponent(typeof(Collider))]
+public sealed class WindshieldController : MonoBehaviour
 {
     
     private Health health;

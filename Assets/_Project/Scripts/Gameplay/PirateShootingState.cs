@@ -37,7 +37,7 @@ public class PirateShootingState : IState
         
 
         shootingTimer += deltaTime;
-        if(shootingTimer >= config.ShootingDuration + randomOffset)
+        if(shootingTimer >= config.ShootingDuration)
         {
             stateOwner.ChangeState(PirateState.Idle);
         }
