@@ -1,7 +1,10 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EnemyBoat : MonoBehaviour
+[RequireComponent(typeof(Health))]
+[RequireComponent(typeof(Rigidbody))]
+public sealed class EnemyBoat : MonoBehaviour
 {
     [Header("Chase (set per boat by WaveManager at spawn)")]
     [Tooltip("How far behind the player this boat settles, metres.")]
@@ -20,8 +23,11 @@ public class EnemyBoat : MonoBehaviour
 
     [Header("Crew (built from BoatConfig at spawn)")]
     [Tooltip("Which pirates ride this boat, and their roles.")]
+    public BoatType boatType = BoatType.Boat;
     public BoatConfig boatConfig;
     private Health health;
+    private Rigidbody rb;
+
     [SerializeField] private GameObject FireVFX;
     [SerializeField] private GameObject ExplosionVFX;
     [SerializeField] private AudioClip ExplosionSFX;
@@ -46,6 +52,8 @@ public class EnemyBoat : MonoBehaviour
     {
         BuildCrew();
         health = GetComponent<Health>();
+        rb = GetComponent<Rigidbody>();
+        rb.isKinematic = true;
         aliveCrews = crews.Count;
     }
 
@@ -124,7 +132,7 @@ public class EnemyBoat : MonoBehaviour
                 continue;
             }
 
-            pirate.Init(this, crew.role, IsRightSide? HandState.Right : HandState.Left);
+            pirate.Init(this, crew.role, IsRightSide? HandState.Right : HandState.Left, boatType);
             crews.Add(pirate);
         }
     }
@@ -173,7 +181,7 @@ public class EnemyBoat : MonoBehaviour
 
 
     // ------------------------------------------------------------------------------------------------
-    // ----- HANDLE DEATH -----
+    // ======== HANDLE DEATH ========
     public void HandleDeath()
     {
         EnterDead();
@@ -181,18 +189,23 @@ public class EnemyBoat : MonoBehaviour
     private void EnterDead()
     {
         if (CurrentState == BoatState.Dead) return;
+
+        // rb.isKinematic = false;
+        // rb.AddForce(Vector3.up * 100f, ForceMode.Impulse);
+
         SetBoatState(BoatState.Dead);
         EventBus.Broadcast(new OnEnemyBoatDestroyed(Id));
 
         HandleDeathEffect();
         Destroy(gameObject, 4f);
     }
+
+    // ===== HANDLE FIRE EFFECT ON HEALTH CHANGE ======
     private void HandleHealthChange(float currentHealth, float maxHealth)
     {
         if(FireVFX == null) return;
 
         float healthPercentage = currentHealth / maxHealth * 100f;
-        Debug.Log($"HEALTH PERCENTAGE: {healthPercentage}");
         if(healthPercentage <= 35)
         {
             FireVFX.transform.localScale = new Vector3(3, 3, 3);
@@ -206,7 +219,7 @@ public class EnemyBoat : MonoBehaviour
     }
 
     
-    // HANDLE DEATH VISALS & AUDIO
+    // ===== HANDLE DEATH VISALS & AUDIO =====
     private void HandleDeathEffect()
     {
         if(ExplosionVFX != null)
@@ -224,7 +237,16 @@ public class EnemyBoat : MonoBehaviour
             }
         }
     }
+
+    private IEnumerator DelayExplosion()
+    {
+        yield return new WaitForSeconds(.6f);
+
+    }
     // ------------------------------------------------------------------------------------------------
+
+
+
 
 
 

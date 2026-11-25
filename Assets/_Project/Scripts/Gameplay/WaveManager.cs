@@ -24,7 +24,7 @@ public class WaveManager : MonoBehaviour
     [Tooltip("This list will keep track of current enemy boats")]
     public readonly List<ObjectTracker> spawnedEnemyBoatTracker = new List<ObjectTracker>();
 
-    public float spawnBehindOffset = 75f;
+    public float spawnBehindOffset = 5f;
 
     [Tooltip("The formation: one slot per active enemy. Slot 0 = left/back, slot 1 = centre/close, slot 2 = right/back.")]
     public SlotPosition[] slotPositions = new SlotPosition[]
@@ -204,6 +204,7 @@ public class WaveManager : MonoBehaviour
             0f,                                         // Y
             player.position.z - spawnBehindOffset);     // Z
         spawnnedBoat.transform.rotation = Quaternion.identity;
+        Debug.Log($"<color=red> BOAT SPAWNNED IN BEHIND: {player.transform.position.z - spawnnedBoat.transform.position.z} <-- DIFFERENCE");
 
         EnemyBoat enemyBoat = spawnnedBoat.GetComponent<EnemyBoat>();
         if (enemyBoat == null)

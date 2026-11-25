@@ -23,6 +23,7 @@ public class EnemyPirate : MonoBehaviour
 
     // ————————————————————————————————————————————————————————————————————————
     // COMPONENTS RELATED TO PIRATE
+    public BoatType boatType;
     private EnemyBoat boat;
     private Health health;
     public PirateConfig pirateConfig;
@@ -100,10 +101,11 @@ public class EnemyPirate : MonoBehaviour
 
     // ————————————————————————————————————————————————————————————————————————
     // WILL BE CALLED BY BOAT BASED ON BOAT CONFIG -----
-    public void Init(EnemyBoat owner, PirateRole role, HandState handState)
+    public void Init(EnemyBoat owner, PirateRole role, HandState handState, BoatType boatType)
     {
         boat = owner;
         Role = role;
+        this.boatType = boatType;
         this.handState = handState;
         SpawnWeapon();
     }

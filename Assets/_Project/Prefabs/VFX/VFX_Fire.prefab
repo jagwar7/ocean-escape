@@ -2364,7 +2364,7 @@ GameObject:
   - component: {fileID: 8422160780352259166}
   - component: {fileID: 8875129460506213220}
   m_Layer: 0
-  m_Name: VFX_TorchLight
+  m_Name: VFX_Fire
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
