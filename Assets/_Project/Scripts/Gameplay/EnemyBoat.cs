@@ -185,7 +185,7 @@ public class EnemyBoat : MonoBehaviour
         EventBus.Broadcast(new OnEnemyBoatDestroyed(Id));
 
         HandleDeathEffect();
-        Destroy(gameObject, 6f);
+        Destroy(gameObject, 4f);
     }
     private void HandleHealthChange(float currentHealth, float maxHealth)
     {
@@ -204,6 +204,9 @@ public class EnemyBoat : MonoBehaviour
             FireVFX.SetActive(true);
         }
     }
+
+    
+    // HANDLE DEATH VISALS & AUDIO
     private void HandleDeathEffect()
     {
         if(ExplosionVFX != null)
