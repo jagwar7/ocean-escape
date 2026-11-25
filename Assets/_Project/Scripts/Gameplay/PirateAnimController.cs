@@ -31,6 +31,8 @@ public class PirateAnimController : MonoBehaviour
     private void HandleStateChanged(PirateState state)
     {
         if(animator == null) return;
+        
+        animator.SetInteger("BoatType", pirate.boatType == 0? 0 : 1);
         if(state == PirateState.Shooting)
         {
             animator.SetInteger("HandValue", pirate.HandValue);

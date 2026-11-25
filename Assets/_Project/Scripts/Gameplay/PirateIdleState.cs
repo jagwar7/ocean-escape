@@ -19,7 +19,7 @@ public class PirateIdleState : IState
     public void Enter()
     {
         timer = 0;
-        randomOffset = Random.Range(1, 5);
+        randomOffset = Random.Range(1, 9);
     }
 
     public void Update(float deltaTime)

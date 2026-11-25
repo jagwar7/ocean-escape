@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: WaveConfig_L1
   m_EditorClassIdentifier: Assembly-CSharp::WaveConfig
   waveEnemies:
-  - EnemyPrefab: {fileID: 5005777962104158635, guid: c265b87964faf43bc9b2ba4255889012, type: 3}
+  - EnemyPrefab: {fileID: 5005777962104158635, guid: 2d031bb8bb28c4220b09b3c914bec527, type: 3}
+    prefabId: 0
+    count: 1
+    spawnDelay: 0
+  - EnemyPrefab: {fileID: 5005777962104158635, guid: ba340fed533004209b32ace2c18f276a, type: 3}
     prefabId: 0
     count: 1
     spawnDelay: 0
@@ -21,7 +25,11 @@ MonoBehaviour:
     prefabId: 0
     count: 1
     spawnDelay: 0
-  - EnemyPrefab: {fileID: 5005777962104158635, guid: c265b87964faf43bc9b2ba4255889012, type: 3}
+  - EnemyPrefab: {fileID: 5005777962104158635, guid: 59add02f27fb344c4b085b89e0a9711f, type: 3}
+    prefabId: 0
+    count: 1
+    spawnDelay: 0
+  - EnemyPrefab: {fileID: 5005777962104158635, guid: fc5ccd93c51bd43168a6ffe3e586cc4e, type: 3}
     prefabId: 0
     count: 1
     spawnDelay: 0
