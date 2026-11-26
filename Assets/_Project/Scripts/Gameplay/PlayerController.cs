@@ -159,6 +159,7 @@ public class PlayerController : MonoBehaviour, IResettable
         {
             OnShotFired?.Invoke();
             EventBus.Broadcast(new OnBulletFired());
+            VibrationHelper.Vibrate();
         }
     }
 

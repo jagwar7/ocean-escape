@@ -182,7 +182,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0ce41cda269724edd94194a6a4caf0ae, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerBoatMotor
-  cruiseSpeed: 12
+  cruiseSpeed: 30
   acceleration: 5
   playerPositionSocket: {fileID: 7543831231722909295}
 --- !u!114 &6860937928095992874
