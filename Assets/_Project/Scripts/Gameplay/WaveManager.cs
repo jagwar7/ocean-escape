@@ -204,7 +204,6 @@ public class WaveManager : MonoBehaviour
             0f,                                         // Y
             player.position.z - spawnBehindOffset);     // Z
         spawnnedBoat.transform.rotation = Quaternion.identity;
-        Debug.Log($"<color=red> BOAT SPAWNNED IN BEHIND: {player.transform.position.z - spawnnedBoat.transform.position.z} <-- DIFFERENCE");
 
         EnemyBoat enemyBoat = spawnnedBoat.GetComponent<EnemyBoat>();
         if (enemyBoat == null)

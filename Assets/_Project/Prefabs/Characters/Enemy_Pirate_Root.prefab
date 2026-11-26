@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 5884970511375798469}
   - component: {fileID: 5838103850397590857}
   - component: {fileID: 7547535143310945770}
+  - component: {fileID: 5432105778066759010}
   m_Layer: 7
   m_Name: Enemy_Pirate_Root
   m_TagString: Untagged
@@ -48,6 +49,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 62fba322ed9f847d6adf8a0a9b48a7a6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyPirate
+  boatType: 0
   pirateConfig: {fileID: 11400000, guid: 8450b02caaac948828747d09195a28a3, type: 2}
   bodyTexture1: {fileID: 2800000, guid: ff40d6b6c253047ba9c7d0093120840e, type: 3}
   bodyTexture2: {fileID: 2800000, guid: 0e1328ed0adc64138af700a88f5e865f, type: 3}
@@ -115,6 +117,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41d04ca09f79543558c8cdaca0697c28, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PirateAnimController
+--- !u!114 &5432105778066759010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1603518872977389122}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edd103f9a658e4a129a2603152887c16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TargetPriority
+  priority: 8
 --- !u!1 &3036352465160203793
 GameObject:
   m_ObjectHideFlags: 0

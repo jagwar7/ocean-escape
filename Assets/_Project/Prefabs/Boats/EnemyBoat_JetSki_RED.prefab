@@ -44,6 +44,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8403884395452430991}
   - component: {fileID: 9212685261327000159}
+  - component: {fileID: 6292828990839110433}
   m_Layer: 9
   m_Name: Sphere
   m_TagString: Untagged
@@ -87,6 +88,19 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 1.1976064
   m_Center: {x: 0, y: 0.64717627, z: -0.8236791}
+--- !u!114 &6292828990839110433
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1281225591264865596}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edd103f9a658e4a129a2603152887c16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TargetPriority
+  priority: 9
 --- !u!1 &1831146746230711117
 GameObject:
   m_ObjectHideFlags: 0
@@ -97,6 +111,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6157295129140270328}
   - component: {fileID: 1117184176817749776}
+  - component: {fileID: 8569613692978218642}
   m_Layer: 9
   m_Name: box_col_l
   m_TagString: Untagged
@@ -140,6 +155,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.1931305, y: 1.2017174, z: 2.4120219}
   m_Center: {x: -1.0422065, y: 0.8404894, z: -0.70601094}
+--- !u!114 &8569613692978218642
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1831146746230711117}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edd103f9a658e4a129a2603152887c16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TargetPriority
+  priority: 9
 --- !u!1 &4087466473270013065
 GameObject:
   m_ObjectHideFlags: 0
@@ -213,6 +241,7 @@ GameObject:
   - component: {fileID: 1017382056218214026}
   - component: {fileID: 6968369505390681498}
   - component: {fileID: 2522251529304975127}
+  - component: {fileID: 3592541764998644202}
   m_Layer: 0
   m_Name: EnemyBoat_JetSki_RED
   m_TagString: Untagged
@@ -252,7 +281,7 @@ MonoBehaviour:
   slotDistance: 16
   laneOffset: 0
   settleDistance: 0.75
-  catchUpBonus: 7
+  catchUpBonus: 22
   swayAmount: 0.6
   swaySpeed: 0.7
   boatType: 1
@@ -366,6 +395,19 @@ MonoBehaviour:
   - {fileID: 4581810658329718095}
   - {fileID: 2056501266039349561}
   - {fileID: 5658218696854332834}
+--- !u!114 &3592541764998644202
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5005777962104158635}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edd103f9a658e4a129a2603152887c16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TargetPriority
+  priority: 9
 --- !u!1 &6312647009352189271
 GameObject:
   m_ObjectHideFlags: 0
@@ -376,6 +418,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3712790523390629051}
   - component: {fileID: 6885487794019821617}
+  - component: {fileID: 8293512464744395604}
   m_Layer: 9
   m_Name: box_col_r
   m_TagString: Untagged
@@ -419,6 +462,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.20994043, y: 1.2857666, z: 2.4120219}
   m_Center: {x: 1.0842314, y: 0.8152747, z: -0.70601094}
+--- !u!114 &8293512464744395604
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6312647009352189271}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edd103f9a658e4a129a2603152887c16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TargetPriority
+  priority: 9
 --- !u!1 &7542722386699193756
 GameObject:
   m_ObjectHideFlags: 0

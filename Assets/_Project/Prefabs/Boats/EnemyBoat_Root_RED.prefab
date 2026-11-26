@@ -190,6 +190,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2023605450174499085}
   - component: {fileID: 9164117560985649537}
+  - component: {fileID: 5468310240260804940}
   m_Layer: 9
   m_Name: Deck_R_collilder_1
   m_TagString: Untagged
@@ -233,6 +234,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &5468310240260804940
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 374261497928779356}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edd103f9a658e4a129a2603152887c16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TargetPriority
+  priority: 9
 --- !u!1 &982919955605793627
 GameObject:
   m_ObjectHideFlags: 0
@@ -349,6 +363,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7074090102529202838}
   - component: {fileID: 3151358707455671839}
+  - component: {fileID: 839624799415056455}
   m_Layer: 9
   m_Name: Deck_R_collilder_2
   m_TagString: Untagged
@@ -392,6 +407,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &839624799415056455
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2633235975315266744}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edd103f9a658e4a129a2603152887c16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TargetPriority
+  priority: 9
 --- !u!1 &3394965626460068016
 GameObject:
   m_ObjectHideFlags: 0
@@ -622,6 +650,7 @@ GameObject:
   - component: {fileID: 4710567774334050741}
   - component: {fileID: 8903238188612657053}
   - component: {fileID: 1243242080153870355}
+  - component: {fileID: 1603803334178794623}
   m_Layer: 6
   m_Name: EnemyBoat_Root_RED
   m_TagString: Untagged
@@ -683,9 +712,10 @@ MonoBehaviour:
   slotDistance: 16
   laneOffset: 0
   settleDistance: 0.75
-  catchUpBonus: 7
+  catchUpBonus: 20
   swayAmount: 0.6
   swaySpeed: 0.7
+  boatType: 0
   boatConfig: {fileID: 11400000, guid: 10db4c9a7d61645debbf4fc554be0944, type: 2}
   FireVFX: {fileID: 6305028238334235217}
   ExplosionVFX: {fileID: 3784945155588612436, guid: 8a3f7d1ac8d8c4bac8a0f725ecace9cb, type: 3}
@@ -796,6 +826,19 @@ MonoBehaviour:
   - {fileID: 2970303616277796136}
   - {fileID: 8351675993886528582}
   - {fileID: 6946245179468252989}
+--- !u!114 &1603803334178794623
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5005777962104158635}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edd103f9a658e4a129a2603152887c16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TargetPriority
+  priority: 9
 --- !u!1 &5331381763483714419
 GameObject:
   m_ObjectHideFlags: 0
@@ -1309,6 +1352,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1635536050882685492}
   - component: {fileID: 4004703384272302796}
+  - component: {fileID: 5900809771444453508}
   m_Layer: 9
   m_Name: Deck_L_collilder_1
   m_TagString: Untagged
@@ -1352,6 +1396,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &5900809771444453508
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7297871955460763948}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edd103f9a658e4a129a2603152887c16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TargetPriority
+  priority: 9
 --- !u!1 &7542722386699193756
 GameObject:
   m_ObjectHideFlags: 0
@@ -1538,6 +1595,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2936591975978932314}
   - component: {fileID: 2108593489094348033}
+  - component: {fileID: 4491388807088530684}
   m_Layer: 9
   m_Name: Deck_L_collilder_2
   m_TagString: Untagged
@@ -1581,6 +1639,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &4491388807088530684
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7976789155295339558}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edd103f9a658e4a129a2603152887c16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TargetPriority
+  priority: 9
 --- !u!1 &8658240384627807788
 GameObject:
   m_ObjectHideFlags: 0
@@ -1648,6 +1719,7 @@ GameObject:
   - component: {fileID: 9084988401334019184}
   - component: {fileID: 5609744569043081410}
   - component: {fileID: 7085122121983798358}
+  - component: {fileID: 2104810541443928043}
   m_Layer: 9
   m_Name: WindshieldMain (1)
   m_TagString: Untagged
@@ -1832,6 +1904,19 @@ MonoBehaviour:
   meshRenderer: {fileID: 0}
   mainCollider: {fileID: 0}
   glassBreakAudioClip: {fileID: 8300000, guid: fc3a6b794854b406eb2e8a83d90b765a, type: 3}
+--- !u!114 &2104810541443928043
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8692361754615506799}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edd103f9a658e4a129a2603152887c16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TargetPriority
+  priority: 10
 --- !u!1001 &2417129164995932338
 PrefabInstance:
   m_ObjectHideFlags: 0

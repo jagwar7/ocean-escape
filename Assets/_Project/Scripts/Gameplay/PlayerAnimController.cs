@@ -45,6 +45,10 @@ public class PlayerAnimController : MonoBehaviour
     }
     // ————————————————————————————————————————————————————————————————————————
 
+
+
+
+
     void Update()
     {
         if (player == null) return;
@@ -58,6 +62,11 @@ public class PlayerAnimController : MonoBehaviour
             LookDefaultRotation();
         }
     }
+
+
+
+
+
 
     // ————————————————————————————————————————————————————————————————————————
     /// <summary>
