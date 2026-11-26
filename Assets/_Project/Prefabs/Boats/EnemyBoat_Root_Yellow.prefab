@@ -190,6 +190,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2023605450174499085}
   - component: {fileID: 9164117560985649537}
+  - component: {fileID: 268223011951485145}
   m_Layer: 9
   m_Name: Deck_R_collilder_1
   m_TagString: Untagged
@@ -233,6 +234,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &268223011951485145
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 374261497928779356}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edd103f9a658e4a129a2603152887c16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TargetPriority
+  priority: 9
 --- !u!1 &982919955605793627
 GameObject:
   m_ObjectHideFlags: 0
@@ -349,6 +363,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7074090102529202838}
   - component: {fileID: 3151358707455671839}
+  - component: {fileID: 6305928628711667820}
   m_Layer: 9
   m_Name: Deck_R_collilder_2
   m_TagString: Untagged
@@ -392,6 +407,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &6305928628711667820
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2633235975315266744}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edd103f9a658e4a129a2603152887c16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TargetPriority
+  priority: 9
 --- !u!1 &3394965626460068016
 GameObject:
   m_ObjectHideFlags: 0
@@ -621,8 +649,10 @@ GameObject:
   - component: {fileID: 2478960905153870931}
   - component: {fileID: 8903238188612657053}
   - component: {fileID: 1243242080153870355}
+  - component: {fileID: 1017382056218214026}
+  - component: {fileID: 6216090957309600581}
   m_Layer: 6
-  m_Name: EnemyBoat_Root_YELLOW
+  m_Name: EnemyBoat_Root_Yellow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -661,9 +691,10 @@ MonoBehaviour:
   slotDistance: 16
   laneOffset: 0
   settleDistance: 0.75
-  catchUpBonus: 7
+  catchUpBonus: 20
   swayAmount: 0.6
   swaySpeed: 0.7
+  boatType: 0
   boatConfig: {fileID: 11400000, guid: 10db4c9a7d61645debbf4fc554be0944, type: 2}
   FireVFX: {fileID: 6305028238334235217}
   ExplosionVFX: {fileID: 3784945155588612436, guid: 8a3f7d1ac8d8c4bac8a0f725ecace9cb, type: 3}
@@ -768,6 +799,46 @@ MonoBehaviour:
   - {fileID: 2970303616277796136}
   - {fileID: 8351675993886528582}
   - {fileID: 7611857711840022179}
+--- !u!54 &1017382056218214026
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5005777962104158635}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!114 &6216090957309600581
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5005777962104158635}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edd103f9a658e4a129a2603152887c16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TargetPriority
+  priority: 9
 --- !u!1 &5331381763483714419
 GameObject:
   m_ObjectHideFlags: 0
@@ -1281,6 +1352,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1635536050882685492}
   - component: {fileID: 4004703384272302796}
+  - component: {fileID: 4240543251011885947}
   m_Layer: 9
   m_Name: Deck_L_collilder_1
   m_TagString: Untagged
@@ -1324,6 +1396,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &4240543251011885947
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7297871955460763948}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edd103f9a658e4a129a2603152887c16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TargetPriority
+  priority: 9
 --- !u!1 &7542722386699193756
 GameObject:
   m_ObjectHideFlags: 0
@@ -1510,6 +1595,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2936591975978932314}
   - component: {fileID: 2108593489094348033}
+  - component: {fileID: 8223584630136402458}
   m_Layer: 9
   m_Name: Deck_L_collilder_2
   m_TagString: Untagged
@@ -1553,6 +1639,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &8223584630136402458
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7976789155295339558}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edd103f9a658e4a129a2603152887c16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TargetPriority
+  priority: 9
 --- !u!1 &8658240384627807788
 GameObject:
   m_ObjectHideFlags: 0
