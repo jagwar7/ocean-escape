@@ -45,19 +45,28 @@ public class PlayerAnimController : MonoBehaviour
     }
     // ————————————————————————————————————————————————————————————————————————
 
+
+
+
+
     void Update()
     {
         if (player == null) return;
 
         if (player.CurrentState == PlayerState.Shooting)
         {
-            HandleLookRotation(shootingRotation);
+            LookAtEnemies();
         }
         else if (player.CurrentState == PlayerState.IdleCover)
         {
-            HandleLookRotation(defaultRotation);
+            LookDefaultRotation();
         }
     }
+
+
+
+
+
 
     // ————————————————————————————————————————————————————————————————————————
     /// <summary>
@@ -85,6 +94,9 @@ public class PlayerAnimController : MonoBehaviour
         }
     }
 
+
+    // ————————————————————————————————————————————————————————————————————————
+    // PLAY ANIMATION BASED ON PLAYER SHOOTING STATE
     void PlayIdleAnimation()
     {
         animator.SetBool("IsShooting", false);
@@ -94,14 +106,41 @@ public class PlayerAnimController : MonoBehaviour
     {
         animator.SetBool("IsShooting", true);
     }
+    // ————————————————————————————————————————————————————————————————————————
 
-    void HandleLookRotation(Vector3 eulerAngles)
+
+
+
+
+    // ————————————————————————————————————————————————————————————————————————
+    // ======== ROTAION CONTROL ==========
+    // WHILE SHOOTING PLAYER BODY WILL LOOK AT AIM POINT
+    void LookAtEnemies()
     {
         if (playerBodyTransform == null) return;
-        Quaternion targetRotation = Quaternion.Euler(eulerAngles);
-        playerBodyTransform.rotation = Quaternion.Slerp(playerBodyTransform.rotation, targetRotation, 30f * Time.deltaTime);
+        if(AimCrosshair.Instance == null || InputManager.Instance == null) return;
+        if (InputManager.Instance.IsTouching)
+        {
+            Vector3 aimDirection = (AimCrosshair.Instance.GetHitPoint() - transform.position).normalized;
+            
+            Quaternion targetRotation = Quaternion.LookRotation(aimDirection);
+            playerBodyTransform.rotation = Quaternion.Slerp(playerBodyTransform.rotation, targetRotation, 30f * Time.deltaTime);          
+        }
+    }
+
+
+    // ON IDLE STATE PLAYER BODY WILL FOLLOW SIDE WAY LOOKING ROTAION
+    void LookDefaultRotation()
+    {
+        if(playerBodyTransform == null) return;
+        Quaternion _defaultRotation = Quaternion.Euler(defaultRotation);
+        playerBodyTransform.rotation = Quaternion.Slerp(playerBodyTransform.rotation, _defaultRotation, 30f * Time.deltaTime);
     }
     // ————————————————————————————————————————————————————————————————————————
+
+
+
+
 
     void ResetAnimController(Transform newBody)
     {

@@ -1,7 +1,11 @@
+using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EnemyBoat : MonoBehaviour
+[RequireComponent(typeof(Health))]
+[RequireComponent(typeof(Rigidbody))]
+public sealed class EnemyBoat : MonoBehaviour
 {
     [Header("Chase (set per boat by WaveManager at spawn)")]
     [Tooltip("How far behind the player this boat settles, metres.")]
@@ -20,8 +24,11 @@ public class EnemyBoat : MonoBehaviour
 
     [Header("Crew (built from BoatConfig at spawn)")]
     [Tooltip("Which pirates ride this boat, and their roles.")]
+    public BoatType boatType = BoatType.Boat;
     public BoatConfig boatConfig;
     private Health health;
+    private Rigidbody rb;
+
     [SerializeField] private GameObject FireVFX;
     [SerializeField] private GameObject ExplosionVFX;
     [SerializeField] private AudioClip ExplosionSFX;
@@ -42,10 +49,16 @@ public class EnemyBoat : MonoBehaviour
     private readonly List<EnemyPirate> crews = new List<EnemyPirate>();
     private int aliveCrews;
 
+    public event Action OnExplosionTime;
+    private bool _boatJumpModeActive;
+
     private void Awake()
     {
         BuildCrew();
         health = GetComponent<Health>();
+        rb = GetComponent<Rigidbody>();
+        rb.isKinematic = true;
+        _boatJumpModeActive = false;
         aliveCrews = crews.Count;
     }
 
@@ -53,7 +66,7 @@ public class EnemyBoat : MonoBehaviour
     {
         if (PlayerBoatMotor.Current != null)
             _player = PlayerBoatMotor.Current.transform;
-        _swaySeed = Random.Range(0f, 100f);
+        _swaySeed = UnityEngine.Random.Range(0f, 100f);
     }
 
     public void Init(int id)
@@ -124,7 +137,7 @@ public class EnemyBoat : MonoBehaviour
                 continue;
             }
 
-            pirate.Init(this, crew.role, IsRightSide? HandState.Right : HandState.Left);
+            pirate.Init(this, crew.role, IsRightSide? HandState.Right : HandState.Left, boatType);
             crews.Add(pirate);
         }
     }
@@ -173,26 +186,30 @@ public class EnemyBoat : MonoBehaviour
 
 
     // ------------------------------------------------------------------------------------------------
-    // ----- HANDLE DEATH -----
+    // ======== HANDLE DEATH ========
     public void HandleDeath()
     {
+        _boatJumpModeActive = true;
+
         EnterDead();
     }
     private void EnterDead()
     {
         if (CurrentState == BoatState.Dead) return;
+        AddExplosionForce();
+        StartCoroutine(DelayExplosionAndDestroy());
         SetBoatState(BoatState.Dead);
         EventBus.Broadcast(new OnEnemyBoatDestroyed(Id));
 
-        HandleDeathEffect();
-        Destroy(gameObject, 6f);
+        // DelayExplosionAndDestroy();
     }
+
+    // ===== HANDLE FIRE EFFECT ON HEALTH CHANGE ======
     private void HandleHealthChange(float currentHealth, float maxHealth)
     {
         if(FireVFX == null) return;
 
         float healthPercentage = currentHealth / maxHealth * 100f;
-        Debug.Log($"HEALTH PERCENTAGE: {healthPercentage}");
         if(healthPercentage <= 35)
         {
             FireVFX.transform.localScale = new Vector3(3, 3, 3);
@@ -203,6 +220,15 @@ public class EnemyBoat : MonoBehaviour
         {
             FireVFX.SetActive(true);
         }
+    }
+
+    
+    // ===== HANDLE DEATH VISALS & AUDIO =====
+    private void AddExplosionForce()
+    {
+        rb.isKinematic = false;
+        // rb.AddForce(Vector3.up * 6f, ForceMode.Impulse);
+        // rb.AddTorque(transform.right * 5f, ForceMode.Impulse);  
     }
     private void HandleDeathEffect()
     {
@@ -221,7 +247,18 @@ public class EnemyBoat : MonoBehaviour
             }
         }
     }
+
+    private IEnumerator DelayExplosionAndDestroy()
+    {
+        yield return new WaitForSeconds(.35f);
+        OnExplosionTime?.Invoke();
+        HandleDeathEffect();
+        Destroy(gameObject, 5f);
+    }
     // ------------------------------------------------------------------------------------------------
+
+
+
 
 
 
@@ -242,6 +279,11 @@ public class EnemyBoat : MonoBehaviour
 
             case BoatState.Dead:
                 break;
+        }
+
+        if (_boatJumpModeActive)
+        {
+            transform.position += transform.up * 10f * Time.deltaTime;
         }
     }
     // ------------------------------------------------------------------------------------------------
