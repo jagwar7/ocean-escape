@@ -15,4 +15,8 @@ public class LevelConfig : ScriptableObject
     [Header("Start")]
     [Tooltip("Place the hijacked cargo ship beside the boat at level start.")]
     public bool cargoShipAtStart = true;
+
+    [Header("Level Rewards")]
+    public int cashAmount;
+    public int diamondAmount;
 }

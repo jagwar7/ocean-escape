@@ -341,14 +341,15 @@ public class WaveManager : MonoBehaviour
     //——————————————————————————————————————————————————————————————————
     void OnAllBoatClear()
     {
+        // ACTIVATE WIN STATE
         if(LevelManager.Instance != null) LevelManager.Instance.CompleteCurrentLevel();
     }
 
 
     private WaveConfig GetWaveConfig()
     {
-        if (LevelManager.Instance == null || LevelManager.Instance.LevelConfig == null) return null;
-        return LevelManager.Instance.LevelConfig.waveConfig;
+        if (LevelManager.Instance == null || LevelManager.Instance.CurrentLevelConfig == null) return null;
+        return LevelManager.Instance.CurrentLevelConfig.waveConfig;
     }
 
 }

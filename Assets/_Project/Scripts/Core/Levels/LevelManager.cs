@@ -16,7 +16,7 @@ public class LevelManager : MonoBehaviour
     public int CompletedLevelCount => HighestUnlocked - 1;
     public int LevelCount => levelConfigs.Count;
     public bool HasNextLevel => CurrentLevel >= 1 && LevelCount > 0;
-    public LevelConfig LevelConfig { get; private set; }
+    public LevelConfig CurrentLevelConfig { get; private set; }
 
     [Serializable]
     private class LevelProgress
@@ -91,7 +91,7 @@ public class LevelManager : MonoBehaviour
             return;
         }
 
-        if (CurrentLevel != level || LevelConfig == null)
+        if (CurrentLevel != level || CurrentLevelConfig == null)
         {
             if (!StageLevel(level)) return;
         }
@@ -137,7 +137,7 @@ public class LevelManager : MonoBehaviour
         }
         Debug.Log($"<color=purple> CURRENT: {CurrentLevel}, FINSISHED : {finished},  UNLOCKED: {HighestUnlocked}");
 
-        EventBus.Broadcast(new OnLevelCompleted(finished));
+        EventBus.Broadcast(new OnLevelCompleted(finished, CurrentLevelConfig.cashAmount, CurrentLevelConfig.diamondAmount));
         GameManager.Instance.CompleteLevel();
     }
     // --------------------------------------------------------------------------------
@@ -191,7 +191,7 @@ public class LevelManager : MonoBehaviour
         Debug.Log($"LEVEL STAGE FINISHED:");
 
         SpawnManager.Instance.Apply(config);
-        LevelConfig = config;
+        CurrentLevelConfig = config;
         CurrentLevel = level;
 
         EventBus.Broadcast(new OnLevelLoaded(CurrentLevel));
