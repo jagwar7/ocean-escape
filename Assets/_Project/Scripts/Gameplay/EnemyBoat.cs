@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -48,12 +49,16 @@ public sealed class EnemyBoat : MonoBehaviour
     private readonly List<EnemyPirate> crews = new List<EnemyPirate>();
     private int aliveCrews;
 
+    public event Action OnExplosionTime;
+    private bool _boatJumpModeActive;
+
     private void Awake()
     {
         BuildCrew();
         health = GetComponent<Health>();
         rb = GetComponent<Rigidbody>();
         rb.isKinematic = true;
+        _boatJumpModeActive = false;
         aliveCrews = crews.Count;
     }
 
@@ -61,7 +66,7 @@ public sealed class EnemyBoat : MonoBehaviour
     {
         if (PlayerBoatMotor.Current != null)
             _player = PlayerBoatMotor.Current.transform;
-        _swaySeed = Random.Range(0f, 100f);
+        _swaySeed = UnityEngine.Random.Range(0f, 100f);
     }
 
     public void Init(int id)
@@ -184,20 +189,19 @@ public sealed class EnemyBoat : MonoBehaviour
     // ======== HANDLE DEATH ========
     public void HandleDeath()
     {
+        _boatJumpModeActive = true;
+
         EnterDead();
     }
     private void EnterDead()
     {
         if (CurrentState == BoatState.Dead) return;
-
-        // rb.isKinematic = false;
-        // rb.AddForce(Vector3.up * 100f, ForceMode.Impulse);
-
+        AddExplosionForce();
+        StartCoroutine(DelayExplosionAndDestroy());
         SetBoatState(BoatState.Dead);
         EventBus.Broadcast(new OnEnemyBoatDestroyed(Id));
 
-        HandleDeathEffect();
-        Destroy(gameObject, 4f);
+        // DelayExplosionAndDestroy();
     }
 
     // ===== HANDLE FIRE EFFECT ON HEALTH CHANGE ======
@@ -220,6 +224,12 @@ public sealed class EnemyBoat : MonoBehaviour
 
     
     // ===== HANDLE DEATH VISALS & AUDIO =====
+    private void AddExplosionForce()
+    {
+        rb.isKinematic = false;
+        // rb.AddForce(Vector3.up * 6f, ForceMode.Impulse);
+        // rb.AddTorque(transform.right * 5f, ForceMode.Impulse);  
+    }
     private void HandleDeathEffect()
     {
         if(ExplosionVFX != null)
@@ -238,10 +248,12 @@ public sealed class EnemyBoat : MonoBehaviour
         }
     }
 
-    private IEnumerator DelayExplosion()
+    private IEnumerator DelayExplosionAndDestroy()
     {
-        yield return new WaitForSeconds(.6f);
-
+        yield return new WaitForSeconds(.35f);
+        OnExplosionTime?.Invoke();
+        HandleDeathEffect();
+        Destroy(gameObject, 5f);
     }
     // ------------------------------------------------------------------------------------------------
 
@@ -267,6 +279,11 @@ public sealed class EnemyBoat : MonoBehaviour
 
             case BoatState.Dead:
                 break;
+        }
+
+        if (_boatJumpModeActive)
+        {
+            transform.position += transform.up * 10f * Time.deltaTime;
         }
     }
     // ------------------------------------------------------------------------------------------------

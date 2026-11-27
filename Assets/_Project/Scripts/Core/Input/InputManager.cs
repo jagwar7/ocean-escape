@@ -113,12 +113,6 @@ public class InputManager : MonoBehaviour
             {
                 touchClaimed = true;
                 IsTouching = true;
-                // currentTime += Time.deltaTime;
-                // Debug.Log($"<color=orange> CURRENT TIME: {currentTime}</color>");
-                // if(currentTime >= holdTimer)
-                // {
-                //     IsTouchAndHold = true;
-                // }
                 claimedTouchId = touch.touchId.ReadValue();
                 break;
             }
@@ -135,7 +129,7 @@ public class InputManager : MonoBehaviour
         }
 
         float bannerPx = bannerHeight * Screen.height / 1920f;
-        float halfScreen = Screen.height * 0.5f;
+        float halfScreen = Screen.height * 0.35f;
 
         // START WILL BE SCREEN Y / 2;
         float yBottom = Mathf.Max(safeArea.yMin + bannerPx, halfScreen);

@@ -2,27 +2,27 @@ using System.Collections.Generic;
 using UnityEngine;
 
 
-
+[RequireComponent(typeof(EnemyBoat))]
 public class BreakableChunks : MonoBehaviour
 {
     [SerializeField] private List<Rigidbody> chunkRigids = new List<Rigidbody>();
 
-    private Health health;
-
+    // private Health health;
+    private EnemyBoat boatRef;
     void Awake()
     {
-        health = GetComponentInParent<Health>();
+        boatRef = GetComponent<EnemyBoat>();
     }
 
 
 
     void OnEnable()
     {
-        if(health != null) health.OnDied += HandleExplosion;
+        if(boatRef != null) boatRef.OnExplosionTime += HandleExplosion;
     }
     void OnDisable()
     {
-        if(health != null) health.OnDied -= HandleExplosion;
+        if(boatRef != null) boatRef.OnExplosionTime -= HandleExplosion;
     }
 
 
@@ -31,6 +31,7 @@ public class BreakableChunks : MonoBehaviour
     {
         foreach(Rigidbody rb in chunkRigids)
         {
+            rb.transform.SetParent(null);
             rb.isKinematic = false;
             rb.WakeUp();
 
@@ -45,7 +46,7 @@ public class BreakableChunks : MonoBehaviour
             }
             rb.AddForce(direction * 5f + Vector3.up * 3f, ForceMode.Impulse);
             rb.AddTorque(Random.insideUnitSphere * 5f, ForceMode.Impulse);
+            Destroy(rb, 6f);
         }
-        Destroy(gameObject, 3f);
     }
 }

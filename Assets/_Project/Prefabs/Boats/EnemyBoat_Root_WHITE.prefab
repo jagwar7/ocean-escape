@@ -646,11 +646,9 @@ GameObject:
   - component: {fileID: 7556162019775494197}
   - component: {fileID: 6599354955783388147}
   - component: {fileID: 4710567774334050741}
-  - component: {fileID: 2478960905153870931}
   - component: {fileID: 6261731458506213614}
   - component: {fileID: 8903238188612657053}
   - component: {fileID: 1243242080153870355}
-  - component: {fileID: 1414768095418229067}
   m_Layer: 6
   m_Name: EnemyBoat_Root_WHITE
   m_TagString: Untagged
@@ -719,27 +717,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth: 500
   CurrentHealth: 0
---- !u!65 &2478960905153870931
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5005777962104158635}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 3.7777865, y: 1.7914069, z: 5.84841}
-  m_Center: {x: 0.038921714, y: 0.53959537, z: -0.79518247}
 --- !u!54 &6261731458506213614
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -763,7 +740,7 @@ Rigidbody:
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 1
-  m_IsKinematic: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
@@ -826,19 +803,6 @@ MonoBehaviour:
   - {fileID: 2970303616277796136}
   - {fileID: 509083541925916066}
   - {fileID: 6736194361950708610}
---- !u!114 &1414768095418229067
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5005777962104158635}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: edd103f9a658e4a129a2603152887c16, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TargetPriority
-  priority: 9
 --- !u!1 &5331381763483714419
 GameObject:
   m_ObjectHideFlags: 0
@@ -1845,7 +1809,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8692361754615506799}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d9c168cdb0c5d49829eef7ca6d8f3957, type: 3}
   m_Name: 

@@ -178,6 +178,7 @@ public class WaveManager : MonoBehaviour
 
         }
         hasInitialEnemySpawnned = true;
+        initialSpawnDone = true;
     }
     //——————————————————————————————————————————————————————————————————
 
@@ -320,6 +321,7 @@ public class WaveManager : MonoBehaviour
         spawnedEnemyBoatTracker.Clear();
         currentSpawnedEnemyIndex = 0;
         hasInitialEnemySpawnned = false;
+        initialSpawnDone = false;
 
         slotByEnemyId.Clear();
         if (slotTaken != null)
