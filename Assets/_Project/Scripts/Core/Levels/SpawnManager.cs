@@ -135,9 +135,7 @@ public class SpawnManager : MonoBehaviour
                 if (goLeft) x = Mathf.Abs(Random.Range(rule.minLeft, rule.maxLeft));
                 // ELSE SPAWN RIGHT WITHIN RANGE
                 else {
-                    Debug.Log($"<color=green> Left : {rule.maxRight} , Right: {rule.minRight}</color>");
                     x = -Mathf.Abs(Random.Range(rule.minRight, rule.maxRight));
-                    Debug.Log($"<color=red> RIGHT X: {x}</color>");    
                 }
 
                 // SPAWN POSITION
@@ -149,7 +147,6 @@ public class SpawnManager : MonoBehaviour
                 GameObject prop = Spawn(rule.propPrefab, pos, rot);
                 if (prop != null) _props.Add(prop);
 
-                Debug.Log($"<color=red>PROP OBJECT: {prop.name} --- {pos}</color>");
 
 
                 float gap = Mathf.Max(25f, Random.Range(minGap, maxGap));

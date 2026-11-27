@@ -43,10 +43,12 @@ public class WaveManager : MonoBehaviour
     private readonly Dictionary<int, int> slotByEnemyId = new Dictionary<int, int>();
 
     private int nextEnemyId = 1;
+    private int totalBoats;
 
     private void Awake()
     {
         slotTaken = new bool[slotPositions.Length];
+        totalBoats = 0;
     }
 
     private void Update()
@@ -123,14 +125,14 @@ public class WaveManager : MonoBehaviour
         if (spawnedEnemyBoatTracker.Count >= slotPositions.Length) return;                      // formation full
         if (currentSpawnedEnemyIndex >= currentLevelWaveConfig.waveEnemies.Count) return;   // LIMIT EXCEEDED
 
-        WaveEnemy currentEnemy = currentLevelWaveConfig.waveEnemies[currentSpawnedEnemyIndex];
-        if (!IsSpawnable(currentEnemy))
+        WaveEnemyBoat currentEnemyBoat = currentLevelWaveConfig.waveEnemies[currentSpawnedEnemyIndex];
+        if (!IsSpawnable(currentEnemyBoat))
         {
             currentSpawnedEnemyIndex++;
             return;
         }
 
-        if (SpawnBoat(currentEnemy))
+        if (SpawnBoat(currentEnemyBoat))
         {
             currentSpawnedEnemyIndex++;   
         }
@@ -153,11 +155,14 @@ public class WaveManager : MonoBehaviour
     {
         WaveConfig waveConfig = GetWaveConfig();
         if (waveConfig == null) yield break;
+        totalBoats = waveConfig.waveEnemies.Count; // ASSIGN TOTAL BOATS AT FIRST
+
+        Debug.Log($"<color=red> TOTAL BOATS ON THIS LEVE: {totalBoats}</color>");
 
         while (spawnedEnemyBoatTracker.Count < slotPositions.Length
                && currentSpawnedEnemyIndex < waveConfig.waveEnemies.Count)
         {
-            WaveEnemy currentEnemy = waveConfig.waveEnemies[currentSpawnedEnemyIndex];
+            WaveEnemyBoat currentEnemy = waveConfig.waveEnemies[currentSpawnedEnemyIndex];
             if (!IsSpawnable(currentEnemy))
             {
                 currentSpawnedEnemyIndex++;
@@ -186,7 +191,7 @@ public class WaveManager : MonoBehaviour
     /// <summary>
     ///  THIS FUNCITON WILL SPAWN ENEMY BAOT AND ASSIGN
     /// </summary>
-    private bool SpawnBoat(WaveEnemy waveEnemy)
+    private bool SpawnBoat(WaveEnemyBoat waveEnemy)
     {
         if (PlayerBoatMotor.Current == null) return false;
 
@@ -251,10 +256,12 @@ public class WaveManager : MonoBehaviour
 
                 if (slotByEnemyId.TryGetValue(id, out int slotIndex))
                 {
-                    slotTaken[slotIndex] = false;
-                    slotByEnemyId.Remove(id);
+                    slotTaken[slotIndex] = false;   // RESET SLOT
+                    slotByEnemyId.Remove(id);       
+                    totalBoats--;                   // REDUCE BOAT COUNT
+                    Debug.Log($"<color=red> REMOVED BOAT , LEFT = {totalBoats}</color>");
                 }
-                if(spawnedEnemyBoatTracker.Count == 0)
+                if(spawnedEnemyBoatTracker.Count == 0 && totalBoats == 0)
                 {
                     Debug.Log($"<color=orange> TRY WIN   </color>");
                     OnAllBoatClear();
@@ -286,7 +293,7 @@ public class WaveManager : MonoBehaviour
         return -1;
     }
 
-    private bool IsSpawnable(WaveEnemy waveEnemy)
+    private bool IsSpawnable(WaveEnemyBoat waveEnemy)
     {
         return waveEnemy != null
                && waveEnemy.EnemyPrefab != null

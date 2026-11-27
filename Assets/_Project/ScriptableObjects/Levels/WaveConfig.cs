@@ -4,7 +4,7 @@ using UnityEngine;
 
 
 [System.Serializable]
-public class WaveEnemy
+public class WaveEnemyBoat
 {
     public GameObject EnemyPrefab;
     public int prefabId;
@@ -17,5 +17,5 @@ public class WaveEnemy
 [CreateAssetMenu(fileName="WaveConfig", menuName ="Ocean Escape/Wave Config")]
 public class WaveConfig : ScriptableObject
 {
-    public List<WaveEnemy> waveEnemies = new List<WaveEnemy>();
+    public List<WaveEnemyBoat> waveEnemies = new List<WaveEnemyBoat>();
 }

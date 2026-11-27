@@ -11,6 +11,7 @@ public class AudioManager : MonoBehaviour
 
     private AudioSource _music;
     private AudioSource _sfx;
+    private AudioSource _loop;
 
 
     /// <summary>
@@ -44,6 +45,10 @@ public class AudioManager : MonoBehaviour
         _sfx = gameObject.AddComponent<AudioSource>();
         _sfx.loop = false;
         _sfx.playOnAwake = false;
+
+        _loop = gameObject.AddComponent<AudioSource>();
+        _loop.loop = true;
+        _loop.playOnAwake = false;
         //------------------------------------------------------------------------------------
 
 
@@ -88,6 +93,34 @@ public class AudioManager : MonoBehaviour
         _music.Stop();
         _music.clip = null;
     }
+
+    public void PlayLoop(AudioClip clip)
+    {
+        if(clip == null) return; 
+        if(_loop.isPlaying && _loop.clip == clip) return;
+
+        _loop.clip = clip;
+        _loop.volume = SFX_Volume;
+        _loop.Play();
+    }
+    public void PlayLoop(AudioClip clip, float volumeScale)
+    {
+        if(clip == null) return; 
+        if(_loop.isPlaying && _loop.clip == clip) return;
+
+        _loop.clip = clip;
+        _loop.volume = Mathf.Clamp01(SFX_Volume * volumeScale);
+        _loop.Play();
+    }
+
+    public void StopLoop()
+    {
+        if (_loop.isPlaying)
+        {
+            _loop.Stop();
+        }
+    }
+
 
     public void PlaySFX(AudioClip clip, float volumeScale = 1f)
     {

@@ -288,7 +288,7 @@ MonoBehaviour:
   boatConfig: {fileID: 11400000, guid: 10db4c9a7d61645debbf4fc554be0944, type: 2}
   FireVFX: {fileID: 1925850193909174144}
   ExplosionVFX: {fileID: 3784945155588612436, guid: 8a3f7d1ac8d8c4bac8a0f725ecace9cb, type: 3}
-  ExplosionSFX: {fileID: 0}
+  ExplosionSFX: {fileID: 8300000, guid: 08cbea3f0a8fc4d80876a2d8962ef99b, type: 3}
   seats:
   - {fileID: 2098876582248138624}
   CurrentState: 0
