@@ -56,7 +56,7 @@ public class PoolManager : MonoBehaviour
     private void FillQueueWithBullets()
     {
         if(bulletPrefab == null) return;
-        for(int i = 0; i<30; i++)
+        for(int i = 0; i<60; i++)
         {
             Bullet bullet = Instantiate(bulletPrefab);
             bullet.gameObject.SetActive(false);
