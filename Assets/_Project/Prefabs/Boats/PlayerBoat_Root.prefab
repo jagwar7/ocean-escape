@@ -182,9 +182,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0ce41cda269724edd94194a6a4caf0ae, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerBoatMotor
-  cruiseSpeed: 12
-  acceleration: 5
+  cruiseSpeed: 20
+  acceleration: 8
   playerPositionSocket: {fileID: 7543831231722909295}
+  engineSound: {fileID: 8300000, guid: 3a6f39cd2f7e4464bb0e286df44ac3aa, type: 3}
 --- !u!114 &6860937928095992874
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -328,7 +329,7 @@ PrefabInstance:
       objectReference: {fileID: 7543831231722909295}
     - target: {fileID: 3087297260295405015, guid: e01caa0ef6c1c465d884522086fdc4ed, type: 3}
       propertyPath: ShootPositionX
-      value: -1.75
+      value: -0.4
       objectReference: {fileID: 0}
     - target: {fileID: 3338145152896644915, guid: e01caa0ef6c1c465d884522086fdc4ed, type: 3}
       propertyPath: m_LocalPosition.x

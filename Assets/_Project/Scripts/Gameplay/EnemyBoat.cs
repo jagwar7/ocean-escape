@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EnemyBoat : MonoBehaviour
+public sealed class EnemyBoat : EnemyVehicle
 {
     [Header("Chase (set per boat by WaveManager at spawn)")]
     [Tooltip("How far behind the player this boat settles, metres.")]
@@ -20,32 +20,29 @@ public class EnemyBoat : MonoBehaviour
 
     [Header("Crew (built from BoatConfig at spawn)")]
     [Tooltip("Which pirates ride this boat, and their roles.")]
+    public BoatType boatType = BoatType.Boat;
     public BoatConfig boatConfig;
-    private Health health;
-    [SerializeField] private GameObject FireVFX;
-    [SerializeField] private GameObject ExplosionVFX;
-    [SerializeField] private AudioClip ExplosionSFX;
 
+    [SerializeField] private GameObject FireVFX;
 
     // SEAT POSITIONS
     [Tooltip("Seat anchors under Boat_Visuals, in the same order as the config's crew list.")]
     public Transform[] seats;
     private Transform _player;
     private float _swaySeed;
-    public int Id { get; set; } = -1;
-    
-    // INTITIAL STATE OF BOAT
-    public BoatState CurrentState  = BoatState.Chase;
 
-    [Header("CREWS CONFIGURATOINS")]
+    [Header("CREWS CONFIGURATIONS")]
     // LIST OF ENEMIES
     private readonly List<EnemyPirate> crews = new List<EnemyPirate>();
     private int aliveCrews;
 
-    private void Awake()
+    private bool _boatJumpModeActive;
+
+    protected override void Awake()
     {
+        base.Awake();
         BuildCrew();
-        health = GetComponent<Health>();
+        _boatJumpModeActive = false;
         aliveCrews = crews.Count;
     }
 
@@ -53,39 +50,40 @@ public class EnemyBoat : MonoBehaviour
     {
         if (PlayerBoatMotor.Current != null)
             _player = PlayerBoatMotor.Current.transform;
-        _swaySeed = Random.Range(0f, 100f);
+        _swaySeed = UnityEngine.Random.Range(0f, 100f);
     }
 
-    public void Init(int id)
+    public override void AssignSlot(float laneOffset, float slotDistance)
     {
-        Id = id;
+        this.laneOffset = laneOffset;
+        this.slotDistance = slotDistance;
     }
 
 
-    // ------------------------------------------------------------------------------------------------------------------------------------------------
+
+    // ————————————————————————————————————————————————————————————————————————
     // EVENT SUBSCRIPTION CONTROL
-    private void OnEnable()
+    protected override void OnEnable()
     {
-        if(health != null) {
-            health.OnDied += HandleDeath;
+        base.OnEnable();
+        if (health != null)
             health.OnHealthChanged += HandleHealthChange;
-        }
     }
 
-    private void OnDisable()
+    protected override void OnDisable()
     {
-        if(health != null) {
-            health.OnDied -= HandleDeath;
+        base.OnDisable();
+        if (health != null)
             health.OnHealthChanged -= HandleHealthChange;
-        }
     }
-    // ------------------------------------------------------------------------------------------------------------------------------------------------
+    // ————————————————————————————————————————————————————————————————————————
 
 
 
 
 
-    // ------------------------------------------------------------------------------------------------------------------------------------------------
+
+    // ————————————————————————————————————————————————————————————————————————
     /// <summary>
     /// This function will spawn pirate enemies based on boat configuration.
     /// </summary>
@@ -109,14 +107,13 @@ public class EnemyBoat : MonoBehaviour
             BoatConfig.Crew crew = boatConfig.crews[i];
             if (crew.piratePrefab == null) continue;
 
-
-            // INSTANTIATE ENEMY AND ATTACH TO SEAT-----------------------
+            // INSTANTIATE ENEMY AND ATTACH TO SEAT———————————
             GameObject pirateObj = Instantiate(crew.piratePrefab);
             bool IsRightSide = seats[i].localPosition.x > 0f;
             pirateObj.transform.SetParent(seats[i], false);
             pirateObj.transform.localPosition = Vector3.zero;
             pirateObj.transform.localRotation = Quaternion.identity;
-            //------------------------------------------------------------
+            //——————————————————————————————
 
             EnemyPirate pirate = pirateObj.GetComponent<EnemyPirate>();
             if (pirate == null)
@@ -124,11 +121,11 @@ public class EnemyBoat : MonoBehaviour
                 continue;
             }
 
-            pirate.Init(this, crew.role, IsRightSide? HandState.Right : HandState.Left);
+            pirate.Init(this, crew.role, IsRightSide ? HandState.Right : HandState.Left, boatType);
             crews.Add(pirate);
         }
     }
-    // ------------------------------------------------------------------------------------------------------------------------------------------------
+    // ————————————————————————————————————————————————————————————————————————
 
 
 
@@ -138,12 +135,9 @@ public class EnemyBoat : MonoBehaviour
 
     public void OnPirateDied()
     {
-        if (CurrentState == BoatState.Dead) return;
+        if (CurrentState == EnemyVehicleState.Dead) return;
 
         aliveCrews--;
-        // int alive = 0;
-        // for (int i = 0; i < crews.Count; i++)
-        //     if (crews[i].IsAlive) alive++;
         Debug.Log($"<color=yellow> ENEMY LEFT: {aliveCrews} </color>");
 
         if (aliveCrews <= 0) EnterDead();
@@ -153,115 +147,97 @@ public class EnemyBoat : MonoBehaviour
 
 
 
-    // ------------------------------------------------------------------------------------------------
-    // ----- SWITCH STATE ------
-    private void SetBoatState(BoatState next)
-    {
-        if (CurrentState == BoatState.Dead) return; // CANT SWITCH FROM DEAD STATE
-        if (CurrentState == next) return;           // IGNORE SAME STATE
 
-        CurrentState = next;
+    // ————————————————————————————————————————————————
+    // ----- SWITCH STATE ———
+    protected override void SetState(EnemyVehicleState next)
+    {
+        EnemyVehicleState previous = CurrentState;
+        base.SetState(next);
+        if (CurrentState == previous) return;
 
         for (int i = 0; i < crews.Count; i++)
             crews[i].OnBoatStateChanged(next);
     }
-    // ------------------------------------------------------------------------------------------------
+    // ————————————————————————————————————————————————
 
 
 
 
 
 
-    // ------------------------------------------------------------------------------------------------
-    // ----- HANDLE DEATH -----
-    public void HandleDeath()
+    // ————————————————————————————————————————————————
+    // ======== HANDLE DEATH ========
+    protected override void EnterDead()
     {
-        EnterDead();
+        _boatJumpModeActive = true;
+        base.EnterDead();
     }
-    private void EnterDead()
-    {
-        if (CurrentState == BoatState.Dead) return;
-        SetBoatState(BoatState.Dead);
-        EventBus.Broadcast(new OnEnemyBoatDestroyed(Id));
 
-        HandleDeathEffect();
-        Destroy(gameObject, 6f);
+    protected override void ApplyDeathPhysics()
+    {
+        rb.isKinematic = false;
+        // rb.AddForce(Vector3.up * 6f, ForceMode.Impulse);
+        // rb.AddTorque(transform.right * 5f, ForceMode.Impulse);
     }
+
+
+    // ===== HANDLE FIRE EFFECT ON HEALTH CHANGE ======
     private void HandleHealthChange(float currentHealth, float maxHealth)
     {
-        if(FireVFX == null) return;
+        if (FireVFX == null) return;
 
         float healthPercentage = currentHealth / maxHealth * 100f;
-        Debug.Log($"HEALTH PERCENTAGE: {healthPercentage}");
-        if(healthPercentage <= 35)
+        if (healthPercentage <= 35)
         {
             FireVFX.transform.localScale = new Vector3(3, 3, 3);
-        }else if(healthPercentage <= 55)
+        }
+        else if (healthPercentage <= 55)
         {
             FireVFX.transform.localScale = new Vector3(2, 2, 2);
-        }else if(healthPercentage <= 80)
+        }
+        else if (healthPercentage <= 80)
         {
             FireVFX.SetActive(true);
         }
     }
-    private void HandleDeathEffect()
+    // ————————————————————————————————————————————————
+
+
+
+
+
+
+    // ————————————————————————————————————————————————
+    // ----- CONTROL STATE UPDATE ——
+    protected override void Update()
     {
-        if(ExplosionVFX != null)
+        if (_boatJumpModeActive)
         {
-            GameObject blastEffect = Instantiate(ExplosionVFX, transform);
-            blastEffect.transform.position = new Vector3(transform.position.x, 
-                                                        transform.position.y + 1.5f, 
-                                                        transform.position.z);
+            transform.position += transform.up * 8f * Time.deltaTime;
         }
-        if(ExplosionSFX != null)
-        {
-            if(AudioManager.Instance != null)
-            {
-                AudioManager.Instance.PlaySFX(ExplosionSFX);
-            }
-        }
+        base.Update();
     }
-    // ------------------------------------------------------------------------------------------------
+    // ————————————————————————————————————————————————
 
 
 
 
-    // ------------------------------------------------------------------------------------------------
-    // ----- CONTROL STATE UPDATE -----
-    private void Update()
-    {
-        switch (CurrentState)
-        {
-            case BoatState.Chase:
-                UpdateChase();
-                break;
-
-            case BoatState.Attack:
-                UpdateAttack();
-                break;
-
-            case BoatState.Dead:
-                break;
-        }
-    }
-    // ------------------------------------------------------------------------------------------------
-
-
-
-
-
-    private void UpdateChase()
+    protected override void UpdateChase()
     {
         ChasePlayer();
 
         if (IsSettledInSlot())
-            SetBoatState(BoatState.Attack);
+            SetState(EnemyVehicleState.Attack);
     }
 
-    private void UpdateAttack()
+    protected override void UpdateAttack()
     {
-        ChasePlayer(); 
+        ChasePlayer();
     }
+
+
+
 
     private bool IsSettledInSlot()
     {
@@ -275,10 +251,7 @@ public class EnemyBoat : MonoBehaviour
 
 
 
-
-
-
-    //------------------------------------------------------------------------------------------------
+    //————————————————————————————————————————————————
     // DURING CHASE STATE
     private void ChasePlayer()
     {
@@ -291,20 +264,18 @@ public class EnemyBoat : MonoBehaviour
         float playerSpeed = PlayerBoatMotor.Current.CurrentSpeed;
         Vector3 myPos = transform.position;
 
-
         float sway = Mathf.Sin(Time.time * swaySpeed + _swaySeed) * swayAmount; // LEFT RIGHT SWING
         float targetX = _player.position.x + laneOffset + sway;
         float targetZ = _player.position.z - slotDistance;
 
         float dz = targetZ - myPos.z;                                           // DISTANCE - Z
-        float speed = playerSpeed + Mathf.Clamp(dz * 1.2f, -3f, catchUpBonus);  
+        float speed = playerSpeed + Mathf.Clamp(dz * 1.2f, -3f, catchUpBonus);
         speed = Mathf.Max(0f, speed);
-
 
         float newX = Mathf.Lerp(myPos.x, targetX, 1.5f * Time.deltaTime);
 
         transform.position = new Vector3(newX, 0f, myPos.z + speed * Time.deltaTime);
         transform.rotation = Quaternion.identity;
     }
-    // ------------------------------------------------------------------------------------------------
+    // ————————————————————————————————————————————————
 }

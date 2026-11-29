@@ -1,6 +1,3 @@
-
-
-
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -14,7 +11,7 @@ public class InputManager : MonoBehaviour
 
     public Vector2 CrosshairPosition {get; private set;}
 
-    public bool IsTouching {get;private set;} 
+    public bool IsTouching {get;private set;}
     public bool IsTouchAndHold ;
     public bool IsFiring => IsTouching && GameManager.Instance != null && GameManager.Instance.CurrentState == GameState.Playing;
 
@@ -61,7 +58,7 @@ public class InputManager : MonoBehaviour
             IsTouchAndHold = false;
             currentTime = 0f;
         }
-        
+
     }
 
     private void UpdateTouch()
@@ -116,12 +113,6 @@ public class InputManager : MonoBehaviour
             {
                 touchClaimed = true;
                 IsTouching = true;
-                // currentTime += Time.deltaTime;
-                // Debug.Log($"<color=orange> CURRENT TIME: {currentTime}</color>");
-                // if(currentTime >= holdTimer)
-                // {
-                //     IsTouchAndHold = true;
-                // }
                 claimedTouchId = touch.touchId.ReadValue();
                 break;
             }
@@ -138,7 +129,7 @@ public class InputManager : MonoBehaviour
         }
 
         float bannerPx = bannerHeight * Screen.height / 1920f;
-        float halfScreen = Screen.height * 0.5f;
+        float halfScreen = Screen.height * 0.35f;
 
         // START WILL BE SCREEN Y / 2;
         float yBottom = Mathf.Max(safeArea.yMin + bannerPx, halfScreen);
@@ -152,5 +143,9 @@ public class InputManager : MonoBehaviour
         );
     }
 
+    public void SetCrosshairPosition(Vector2 screenPosition)
+    {
+        CrosshairPosition = screenPosition;
+    }
 
 }

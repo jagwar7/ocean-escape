@@ -20,6 +20,8 @@ public class PlayerBoatMotor : MonoBehaviour, IResettable
 
     private Vector3 _initialPosition;
     private Quaternion _initialRotation;
+    [SerializeField] private AudioClip engineSound;
+    private bool _isEngineSoundPlaying = false;
 
     private void Awake()
     {
@@ -51,6 +53,18 @@ public class PlayerBoatMotor : MonoBehaviour, IResettable
         if (CurrentSpeed > 0f)
         {
             transform.position += transform.forward * CurrentSpeed * Time.deltaTime;
+        }
+
+        if(AudioManager.Instance != null)
+        {
+            if(CurrentSpeed > 0.1f)
+            {
+                AudioManager.Instance.PlayLoop(engineSound, 0.25f);
+            }
+            else
+            {
+                AudioManager.Instance.StopLoop();
+            }
         }
     }
 

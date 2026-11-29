@@ -3,12 +3,12 @@ using UnityEngine;
 
 public struct ObjectTracker
 {
-    public GameObject boatObject;
+    public GameObject vehicleObject;
     public int objectId;
 
-    public ObjectTracker(GameObject boatObject, int objectId)
+    public ObjectTracker(GameObject vehicleObject, int objectId)
     {
-        this.boatObject = boatObject;
+        this.vehicleObject = vehicleObject;
         this.objectId = objectId;  
     }
 }

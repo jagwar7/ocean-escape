@@ -15,7 +15,7 @@ public class SpawnManager : MonoBehaviour
     [Tooltip("Keep the route filled this far AHEAD of the boat (metres). Props spawn beyond the camera and slide into view at the screen edges as the boat passes them.")]
     [SerializeField] private float fillAhead = 130f;
     [Tooltip("Also fill this far BEHIND the boat (metres), so the Home backdrop and the rear view are never empty. Props are destroyed once they fall this far behind.")]
-    [SerializeField] private float fillBehind = 70f;
+    [SerializeField] private float fillBehind = 150f;
     [Tooltip("Gap along the route between prop spawns, metres (random in range). One range shared by every rule — the per-side placement ranges live in the PropConfig.")]
     [SerializeField] private float minGap = 45f;
     [SerializeField] private float maxGap = 90f;
@@ -91,7 +91,7 @@ public class SpawnManager : MonoBehaviour
                 _ruleStates.Add(new RuleState
                 {
                     rule = rule,
-                    nextZ = boatZ - fillBehind + Random.Range(0f, 20f)
+                    nextZ = boatZ - fillBehind + Random.Range(40f, 60f)
                 });
             }
         }
@@ -124,24 +124,32 @@ public class SpawnManager : MonoBehaviour
 
             while (state.nextZ < fillUntil)
             {
+                // DECIDE  WHETHER GO LEFT OR RIGHT BASED ON PROPS ITEM
                 bool goLeft;
                 if (rule.propSide == PropPositionSide.Left) goLeft = true;
                 else if (rule.propSide == PropPositionSide.Right) goLeft = false;
                 else goLeft = Random.value < 0.5f;
 
+                // IF LEFT ---> SPANW LEFT WITHIN RANGE
                 float x;
-                if (goLeft) x = -Mathf.Abs(Random.Range(rule.minLeft, rule.maxLeft));
-                else x = Mathf.Abs(Random.Range(rule.minRight, rule.maxRight));
+                if (goLeft) x = Mathf.Abs(Random.Range(rule.minLeft, rule.maxLeft));
+                // ELSE SPAWN RIGHT WITHIN RANGE
+                else {
+                    x = -Mathf.Abs(Random.Range(rule.minRight, rule.maxRight));
+                }
 
+                // SPAWN POSITION
                 Vector3 pos = new Vector3(x, 0f, state.nextZ);
-                Quaternion rot = Quaternion.Euler(0f, Random.Range(0f, 360f), 0f);
+
+                // RANDOM ROTAION OF EACH PROP ITEMS
+                Quaternion rot = Quaternion.Euler(0f, Random.Range(0f, 45f), 0f);
 
                 GameObject prop = Spawn(rule.propPrefab, pos, rot);
                 if (prop != null) _props.Add(prop);
 
 
 
-                float gap = Mathf.Max(5f, Random.Range(minGap, maxGap));
+                float gap = Mathf.Max(25f, Random.Range(minGap, maxGap));
                 state.nextZ += gap;
             }
         }
