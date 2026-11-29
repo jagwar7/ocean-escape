@@ -112,7 +112,7 @@ public class EnemyPirate : MonoBehaviour
     // ————————————————————————————————————————————————————————————————————————
 
 
-    public void OnBoatStateChanged(BoatState next)
+    public void OnBoatStateChanged(EnemyVehicleState next)
     {
         EvaluateState(next);
     }
@@ -121,7 +121,7 @@ public class EnemyPirate : MonoBehaviour
 
     public bool IsBoatAttacking()
     {
-        return boat != null && boat.CurrentState == BoatState.Attack;
+        return boat != null && boat.CurrentState == EnemyVehicleState.Attack;
     }
 
 
@@ -136,11 +136,11 @@ public class EnemyPirate : MonoBehaviour
     /// SUCH AS : ATTACK, DEAD, OR IDLE
     /// </summary>
     /// <param name="boatState"></param>
-    private void EvaluateState(BoatState boatState)
+    private void EvaluateState(EnemyVehicleState boatState)
     {
         PirateState next;
         if(!IsAlive) next = PirateState.Dead;
-        else if(boatState == BoatState.Attack) next = PirateState.Shooting;
+        else if(boatState == EnemyVehicleState.Attack) next = PirateState.Shooting;
         else next = PirateState.Idle;
 
         ChangeState(next);
@@ -219,7 +219,7 @@ public class EnemyPirate : MonoBehaviour
         if (!IsAlive) return;
         IsAlive = false;
         if (boat != null) boat.OnPirateDied();
-        EvaluateState(BoatState.Dead);  // SET BOAT AS DEAD
+        EvaluateState(EnemyVehicleState.Dead);  // SET BOAT AS DEAD
         ChangeState(PirateState.Dead); // SET PIRATE DEAD
 
         Destroy(gameObject, 4f);

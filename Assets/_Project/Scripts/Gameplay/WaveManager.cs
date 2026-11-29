@@ -2,8 +2,6 @@ using System.Collections.Generic;
 using System.Collections;
 using UnityEngine;
 
-
-
 [System.Serializable]
 public struct SlotPosition
 {
@@ -17,12 +15,10 @@ public struct SlotPosition
     }
 }
 
-
-
 public class WaveManager : MonoBehaviour
 {
-    [Tooltip("This list will keep track of current enemy boats")]
-    public readonly List<ObjectTracker> spawnedEnemyBoatTracker = new List<ObjectTracker>();
+    [Tooltip("This list will keep track of current enemy vehicles")]
+    public readonly List<ObjectTracker> spawnedEnemyVehicleTracker = new List<ObjectTracker>();
 
     public float spawnBehindOffset = 5f;
 
@@ -37,18 +33,18 @@ public class WaveManager : MonoBehaviour
     private int currentSpawnedEnemyIndex = 0;
     private bool activateSpawn = false;
     private bool hasInitialEnemySpawnned = false;
-    private bool initialSpawnDone = false;  
+    private bool initialSpawnDone = false;
 
     private bool[] slotTaken;
     private readonly Dictionary<int, int> slotByEnemyId = new Dictionary<int, int>();
 
     private int nextEnemyId = 1;
-    private int totalBoats;
+    private int totalEnemies;
 
     private void Awake()
     {
         slotTaken = new bool[slotPositions.Length];
-        totalBoats = 0;
+        totalEnemies = 0;
     }
 
     private void Update()
@@ -57,14 +53,18 @@ public class WaveManager : MonoBehaviour
 
         if (!hasInitialEnemySpawnned)
         {
-            StartCoroutine(SpawnInitialEnemyBoat());
+            StartCoroutine(SpawnInitialEnemies());
             hasInitialEnemySpawnned = true;
         }
-        else if(initialSpawnDone)
+        else if (initialSpawnDone)
         {
             SpawnRestEnemies();
         }
     }
+
+
+
+
 
 
     //——————————————————————————————————————————————————————————————————
@@ -72,12 +72,12 @@ public class WaveManager : MonoBehaviour
     ///
     private void OnEnable()
     {
-        EventBus.Subscribe<OnEnemyBoatDestroyed>(OnEnemyBoatDestroyed);
+        EventBus.Subscribe<OnEnemyVehicleDestroyed>(OnEnemyVehicleDestroyed);
         EventBus.Subscribe<OnGameStateChanged>(OnGameStateChanged);
     }
     private void OnDisable()
     {
-        EventBus.Unsubscribe<OnEnemyBoatDestroyed>(OnEnemyBoatDestroyed);
+        EventBus.Unsubscribe<OnEnemyVehicleDestroyed>(OnEnemyVehicleDestroyed);
         EventBus.Unsubscribe<OnGameStateChanged>(OnGameStateChanged);
     }
     //——————————————————————————————————————————————————————————————————
@@ -114,27 +114,27 @@ public class WaveManager : MonoBehaviour
 
     //————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
     /// <summary>
-    /// 
-    /// 
+    ///
+    ///
     /// </summary>
     public void SpawnRestEnemies()
     {
         WaveConfig currentLevelWaveConfig = GetWaveConfig();
         if (currentLevelWaveConfig == null) return;
 
-        if (spawnedEnemyBoatTracker.Count >= slotPositions.Length) return;                      // formation full
+        if (spawnedEnemyVehicleTracker.Count >= slotPositions.Length) return;                      // formation full
         if (currentSpawnedEnemyIndex >= currentLevelWaveConfig.waveEnemies.Count) return;   // LIMIT EXCEEDED
 
-        WaveEnemyBoat currentEnemyBoat = currentLevelWaveConfig.waveEnemies[currentSpawnedEnemyIndex];
-        if (!IsSpawnable(currentEnemyBoat))
+        WaveEnemyVehicle currentEnemy = currentLevelWaveConfig.waveEnemies[currentSpawnedEnemyIndex];
+        if (!IsSpawnable(currentEnemy))
         {
             currentSpawnedEnemyIndex++;
             return;
         }
 
-        if (SpawnBoat(currentEnemyBoat))
+        if (SpawnEnemy(currentEnemy))
         {
-            currentSpawnedEnemyIndex++;   
+            currentSpawnedEnemyIndex++;
         }
     }
     //————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
@@ -145,37 +145,35 @@ public class WaveManager : MonoBehaviour
 
 
 
-
     //——————————————————————————————————————————————————————————————————
     /// <summary>
-    /// THIS FUNCTION WILL SPAWN 3 ENEMEIES INITAILLY ON GAMEPALY SATRTS
-    /// LATER REST ENEMY BOATS WILL BE SPAWNNED IF ONE REMOVED FROM SLOT
+    /// THIS FUNCTION WILL SPAWN 3 ENEMIES INITIALLY ON GAMEPLAY STARTS
+    /// LATER REST ENEMY VEHICLES WILL BE SPAWNED IF ONE REMOVED FROM SLOT
     /// </summary>
-    private IEnumerator SpawnInitialEnemyBoat()
+    private IEnumerator SpawnInitialEnemies()
     {
         WaveConfig waveConfig = GetWaveConfig();
         if (waveConfig == null) yield break;
-        totalBoats = waveConfig.waveEnemies.Count; // ASSIGN TOTAL BOATS AT FIRST
+        totalEnemies = waveConfig.waveEnemies.Count; // ASSIGN TOTAL ENEMIES AT FIRST
 
-        Debug.Log($"<color=red> TOTAL BOATS ON THIS LEVE: {totalBoats}</color>");
+        Debug.Log($"<color=red> TOTAL ENEMIES ON THIS LEVEL: {totalEnemies}</color>");
 
-        while (spawnedEnemyBoatTracker.Count < slotPositions.Length
+        while (spawnedEnemyVehicleTracker.Count < slotPositions.Length
                && currentSpawnedEnemyIndex < waveConfig.waveEnemies.Count)
         {
-            WaveEnemyBoat currentEnemy = waveConfig.waveEnemies[currentSpawnedEnemyIndex];
+            WaveEnemyVehicle currentEnemy = waveConfig.waveEnemies[currentSpawnedEnemyIndex];
             if (!IsSpawnable(currentEnemy))
             {
                 currentSpawnedEnemyIndex++;
                 continue;
             }
 
-            if (!SpawnBoat(currentEnemy))
+            if (!SpawnEnemy(currentEnemy))
             {
-                yield break; 
+                yield break;
             }
             currentSpawnedEnemyIndex++;
             yield return new WaitForSeconds(Random.Range(3f, 6f));
-
         }
         hasInitialEnemySpawnned = true;
         initialSpawnDone = true;
@@ -190,9 +188,9 @@ public class WaveManager : MonoBehaviour
 
     //——————————————————————————————————————————————————————————————————
     /// <summary>
-    ///  THIS FUNCITON WILL SPAWN ENEMY BAOT AND ASSIGN
+    ///  THIS FUNCTION WILL SPAWN ENEMY VEHICLE AND ASSIGN
     /// </summary>
-    private bool SpawnBoat(WaveEnemyBoat waveEnemy)
+    private bool SpawnEnemy(WaveEnemyVehicle waveEnemy)
     {
         if (PlayerBoatMotor.Current == null) return false;
 
@@ -202,27 +200,26 @@ public class WaveManager : MonoBehaviour
         SlotPosition slot = slotPositions[slotIndex];
         Transform player = PlayerBoatMotor.Current.transform;
 
-        GameObject spawnnedBoat = Instantiate(waveEnemy.EnemyPrefab);
+        GameObject spawnedEnemy = Instantiate(waveEnemy.EnemyPrefab);
 
         // ASSIGN SLOT POSITION
-        spawnnedBoat.transform.position = new Vector3(
+        spawnedEnemy.transform.position = new Vector3(
             player.position.x + slot.laneOffset * 3f,   // X
             0f,                                         // Y
             player.position.z - spawnBehindOffset);     // Z
-        spawnnedBoat.transform.rotation = Quaternion.identity;
+        spawnedEnemy.transform.rotation = Quaternion.identity;
 
-        EnemyBoat enemyBoat = spawnnedBoat.GetComponent<EnemyBoat>();
-        if (enemyBoat == null)
+        EnemyVehicle enemyVehicle = spawnedEnemy.GetComponent<EnemyVehicle>();
+        if (enemyVehicle == null)
         {
-            Debug.LogWarning(name + ": enemy prefab '" + waveEnemy.EnemyPrefab.name + "' has no EnemyBoat script.", this);
-            Destroy(spawnnedBoat);
+            Debug.LogWarning(name + ": enemy prefab '" + waveEnemy.EnemyPrefab.name + "' has no EnemyVehicle script.", this);
+            Destroy(spawnedEnemy);
             return false;
         }
 
-        enemyBoat.laneOffset = slot.laneOffset;
-        enemyBoat.slotDistance = slot.distanceOffset;
+        enemyVehicle.AssignSlot(slot.laneOffset, slot.distanceOffset);
 
-        AddEnemyBoatToTracker(spawnnedBoat, nextEnemyId++, slotIndex);
+        AddEnemyVehicleToTracker(spawnedEnemy, nextEnemyId++, slotIndex);
         return true;
     }
     //——————————————————————————————————————————————————————————————————
@@ -235,37 +232,37 @@ public class WaveManager : MonoBehaviour
 
     //——————————————————————————————————————————————————————————————————
     /// <summary>
-    ///  ----- ADD AND REMOVE ENEMY BOAT TO TRACKER + SLOT ASSIGN -----
+    ///  ----- ADD AND REMOVE ENEMY VEHICLE TO TRACKER + SLOT ASSIGN ——
     /// </summary>
-    private void AddEnemyBoatToTracker(GameObject spawnnedBoatRef, int id, int slotIndex)
+    private void AddEnemyVehicleToTracker(GameObject spawnedEnemyRef, int id, int slotIndex)
     {
-        spawnedEnemyBoatTracker.Add(new ObjectTracker(spawnnedBoatRef, id));
+        spawnedEnemyVehicleTracker.Add(new ObjectTracker(spawnedEnemyRef, id));
         slotTaken[slotIndex] = true;
         slotByEnemyId[id] = slotIndex;
-        spawnnedBoatRef.GetComponent<EnemyBoat>().Init(id);
+        spawnedEnemyRef.GetComponent<EnemyVehicle>().Init(id);
     }
 
-    // REMOVE ENEMY BOAT FROM TRACKER AND CHECK IF , NO ENEMY BOAT IS IN 
+    // REMOVE ENEMY VEHICLE FROM TRACKER AND CHECK IF, NO ENEMY VEHICLE IS IN
     // TRACKER LIST, IF NOTHING PRESENT MEANS, GAME WON
-    private void RemoveEnemyBoatFromTracker(int id)
+    private void RemoveEnemyVehicleFromTracker(int id)
     {
-        for (int i = 0; i < spawnedEnemyBoatTracker.Count; i++)
+        for (int i = 0; i < spawnedEnemyVehicleTracker.Count; i++)
         {
-            if (spawnedEnemyBoatTracker[i].objectId == id)
+            if (spawnedEnemyVehicleTracker[i].objectId == id)
             {
-                spawnedEnemyBoatTracker.RemoveAt(i);
+                spawnedEnemyVehicleTracker.RemoveAt(i);
 
                 if (slotByEnemyId.TryGetValue(id, out int slotIndex))
                 {
                     slotTaken[slotIndex] = false;   // RESET SLOT
-                    slotByEnemyId.Remove(id);       
-                    totalBoats--;                   // REDUCE BOAT COUNT
-                    Debug.Log($"<color=red> REMOVED BOAT , LEFT = {totalBoats}</color>");
+                    slotByEnemyId.Remove(id);
+                    totalEnemies--;                   // REDUCE ENEMY COUNT
+                    Debug.Log($"<color=red> REMOVED ENEMY, LEFT = {totalEnemies}</color>");
                 }
-                if(spawnedEnemyBoatTracker.Count == 0 && totalBoats == 0)
+                if (spawnedEnemyVehicleTracker.Count == 0 && totalEnemies == 0)
                 {
                     Debug.Log($"<color=orange> TRY WIN   </color>");
-                    OnAllBoatClear();
+                    OnAllEnemiesClear();
                 }
             }
         }
@@ -279,9 +276,9 @@ public class WaveManager : MonoBehaviour
 
 
     //——————————————————————————————————————————————————————————————————
-    void OnEnemyBoatDestroyed(OnEnemyBoatDestroyed e)
+    void OnEnemyVehicleDestroyed(OnEnemyVehicleDestroyed e)
     {
-        RemoveEnemyBoatFromTracker(e.Id);
+        RemoveEnemyVehicleFromTracker(e.Id);
     }
 
     private int GetFreeSlotIndex()
@@ -294,13 +291,14 @@ public class WaveManager : MonoBehaviour
         return -1;
     }
 
-    private bool IsSpawnable(WaveEnemyBoat waveEnemy)
+    private bool IsSpawnable(WaveEnemyVehicle waveEnemy)
     {
         return waveEnemy != null
                && waveEnemy.EnemyPrefab != null
-               && waveEnemy.EnemyPrefab.GetComponent<EnemyBoat>() != null;
+               && waveEnemy.EnemyPrefab.GetComponent<EnemyVehicle>() != null;
     }
     //——————————————————————————————————————————————————————————————————
+
 
 
 
@@ -311,14 +309,14 @@ public class WaveManager : MonoBehaviour
     private void CleanupEnemies()
     {
         activateSpawn = false;
-        for (int i = 0; i < spawnedEnemyBoatTracker.Count; i++)
+        for (int i = 0; i < spawnedEnemyVehicleTracker.Count; i++)
         {
-            if (spawnedEnemyBoatTracker[i].boatObject != null)
+            if (spawnedEnemyVehicleTracker[i].vehicleObject != null)
             {
-                Destroy(spawnedEnemyBoatTracker[i].boatObject);
+                Destroy(spawnedEnemyVehicleTracker[i].vehicleObject);
             }
         }
-        spawnedEnemyBoatTracker.Clear();
+        spawnedEnemyVehicleTracker.Clear();
         currentSpawnedEnemyIndex = 0;
         hasInitialEnemySpawnned = false;
         initialSpawnDone = false;
@@ -338,17 +336,17 @@ public class WaveManager : MonoBehaviour
 
 
 
-    //——————————————————————————————————————————————————————————————————
-    void OnAllBoatClear()
-    {
-        if(LevelManager.Instance != null) LevelManager.Instance.CompleteCurrentLevel();
-    }
 
+    //——————————————————————————————————————————————————————————————————
+    void OnAllEnemiesClear()
+    {
+        // ACTIVATE WIN STATE
+        if (LevelManager.Instance != null) LevelManager.Instance.CompleteCurrentLevel();
+    }
 
     private WaveConfig GetWaveConfig()
     {
-        if (LevelManager.Instance == null || LevelManager.Instance.LevelConfig == null) return null;
-        return LevelManager.Instance.LevelConfig.waveConfig;
+        if (LevelManager.Instance == null || LevelManager.Instance.CurrentLevelConfig == null) return null;
+        return LevelManager.Instance.CurrentLevelConfig.waveConfig;
     }
-
 }

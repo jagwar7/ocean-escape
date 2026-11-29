@@ -15,3 +15,5 @@ MonoBehaviour:
   propConfig: {fileID: 11400000, guid: 9bdbc4fd34c41417ebbd4ff29049f11f, type: 2}
   waveConfig: {fileID: 11400000, guid: e738a12e9ba424d4fa98763ec4c61c65, type: 2}
   cargoShipAtStart: 1
+  cashAmount: 30
+  diamondAmount: 1
