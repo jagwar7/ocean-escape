@@ -49,6 +49,7 @@ public class LevelCompletePanel : MonoBehaviour
 
     private void UpdateRewardUI(LevelConfig currentLevelConfig)
     {
+        if(currentLevelConfig == null) return;
         if(currentLevelConfig.cashAmount > 0)
             ShowCashReward(currentLevelConfig.cashAmount);
         if(currentLevelConfig.diamondAmount > 0)

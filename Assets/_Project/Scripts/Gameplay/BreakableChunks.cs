@@ -2,27 +2,26 @@ using System.Collections.Generic;
 using UnityEngine;
 
 
-[RequireComponent(typeof(EnemyBoat))]
+[RequireComponent(typeof(EnemyVehicle))]
 public class BreakableChunks : MonoBehaviour
 {
     [SerializeField] private List<Rigidbody> chunkRigids = new List<Rigidbody>();
 
-    // private Health health;
-    private EnemyBoat boatRef;
+    private EnemyVehicle vehicleRef;
     void Awake()
     {
-        boatRef = GetComponent<EnemyBoat>();
+        vehicleRef = GetComponent<EnemyVehicle>();
     }
 
 
 
     void OnEnable()
     {
-        if(boatRef != null) boatRef.OnExplosionTime += HandleExplosion;
+        if(vehicleRef != null) vehicleRef.OnExplosionTime += HandleExplosion;
     }
     void OnDisable()
     {
-        if(boatRef != null) boatRef.OnExplosionTime -= HandleExplosion;
+        if(vehicleRef != null) vehicleRef.OnExplosionTime -= HandleExplosion;
     }
 
 

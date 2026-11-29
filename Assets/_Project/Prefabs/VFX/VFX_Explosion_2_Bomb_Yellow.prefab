@@ -14559,7 +14559,7 @@ GameObject:
   - component: {fileID: 3784945155588612439}
   - component: {fileID: 3784945155588612438}
   m_Layer: 0
-  m_Name: Explosion_2_Bomb_Yellow 1
+  m_Name: VFX_Explosion_2_Bomb_Yellow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

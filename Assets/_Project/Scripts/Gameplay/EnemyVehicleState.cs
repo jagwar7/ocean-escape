@@ -1,4 +1,4 @@
-public enum BoatState
+public enum EnemyVehicleState
 {
     Chase,
     Attack,

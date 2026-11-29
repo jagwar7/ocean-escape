@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: WeaponConfig_L1
   m_EditorClassIdentifier: Assembly-CSharp::WeaponConfig
   Damage: 100
-  FireRate: 0.5
+  FireRate: 0.275
   MaxAmmo: 10
   ReloadTime: 2
   BulletSpeed: 200

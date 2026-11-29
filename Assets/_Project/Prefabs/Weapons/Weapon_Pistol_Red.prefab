@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 6083758889592448525}
   - component: {fileID: 5639274208143341450}
   m_Layer: 0
-  m_Name: Weapon_Pistol
+  m_Name: Weapon_Pistol_Red
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

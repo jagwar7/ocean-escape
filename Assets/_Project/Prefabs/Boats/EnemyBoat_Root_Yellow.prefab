@@ -547,6 +547,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2737205090425591337}
+  - component: {fileID: 4917303379406733156}
   m_Layer: 0
   m_Name: ---Colliders--
   m_TagString: Untagged
@@ -576,6 +577,27 @@ Transform:
   - {fileID: 482347850429172065}
   m_Father: {fileID: 7556162019775494197}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &4917303379406733156
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3935909540659881636}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 3.8081646, y: 1.4212247, z: 5.071838}
+  m_Center: {x: -0.00000023841858, y: -0.9126534, z: -1.0998642}
 --- !u!1 &4087466473270013065
 GameObject:
   m_ObjectHideFlags: 0
@@ -686,6 +708,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cf962f09ffdec401ba8d2e96e36dcf58, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyBoat
+  explosionVFX: {fileID: 3784945155588612436, guid: 8a3f7d1ac8d8c4bac8a0f725ecace9cb, type: 3}
+  explosionSFX: {fileID: 8300000, guid: 08cbea3f0a8fc4d80876a2d8962ef99b, type: 3}
   slotDistance: 16
   laneOffset: 0
   settleDistance: 0.75
@@ -695,14 +719,11 @@ MonoBehaviour:
   boatType: 0
   boatConfig: {fileID: 11400000, guid: 10db4c9a7d61645debbf4fc554be0944, type: 2}
   FireVFX: {fileID: 6305028238334235217}
-  ExplosionVFX: {fileID: 3784945155588612436, guid: 8a3f7d1ac8d8c4bac8a0f725ecace9cb, type: 3}
-  ExplosionSFX: {fileID: 8300000, guid: 08cbea3f0a8fc4d80876a2d8962ef99b, type: 3}
   seats:
   - {fileID: 2098876582248138624}
   - {fileID: 5866469550817325147}
   - {fileID: 6188782966342798169}
   - {fileID: 2530205768074441078}
-  CurrentState: 0
 --- !u!114 &4710567774334050741
 MonoBehaviour:
   m_ObjectHideFlags: 0
