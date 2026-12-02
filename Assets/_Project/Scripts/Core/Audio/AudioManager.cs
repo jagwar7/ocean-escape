@@ -13,6 +13,9 @@ public class AudioManager : MonoBehaviour
     private AudioSource _sfx;
     private AudioSource _loop;
 
+    [Header("Background Music")]
+    [SerializeField] private AudioClip _backgroundMusic;
+
 
     /// <summary>
     /// This class is a Type for saving audio setting in local storage...
@@ -67,8 +70,20 @@ public class AudioManager : MonoBehaviour
         // ASSIGN SAVED SETTING TO MUSIC SETTING
         _music.volume = MusicVolume;
     }
+    //------------------------------------------------------------------------------------
 
 
+
+
+
+    //------------------------------------------------------------------------------------
+    void Start()
+    {
+        if(_backgroundMusic != null)
+        {
+            PlayMusic(_backgroundMusic);
+        }
+    }
 
 
 

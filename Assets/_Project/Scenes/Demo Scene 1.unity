@@ -515,9 +515,9 @@ PrefabInstance:
       propertyPath: m_Name
       value: ---ROOT-CONTAINER---
       objectReference: {fileID: 0}
-    - target: {fileID: 8113533558640054930, guid: c1e3c8bf209b34593a94bee3a1c1ce03, type: 3}
-      propertyPath: enmeyLayer.m_Bits
-      value: 1664
+    - target: {fileID: 9053480738871140368, guid: c1e3c8bf209b34593a94bee3a1c1ce03, type: 3}
+      propertyPath: m_fontSize
+      value: 25.05
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1230,6 +1230,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 820628040567006070, guid: a4b251bba34dc42d2a7bb79e1fa777de, type: 3}
+      propertyPath: far clip plane
+      value: 300
+      objectReference: {fileID: 0}
     - target: {fileID: 2027309029488220924, guid: a4b251bba34dc42d2a7bb79e1fa777de, type: 3}
       propertyPath: height
       value: 5

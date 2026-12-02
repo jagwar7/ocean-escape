@@ -1,79 +1,6 @@
 using UnityEngine;
 
-// BoatSplash — white water spray around a boat while it moves.
-//
-// WHAT IT IS: one component, on the boat ROOT. It builds its own four
-// particle emitters in code (bow spray, left side, right side, stern foam)
-// — no prefab, no Inspector setup needed beyond the offsets below.
-//
-// HOW IT DECIDES WHEN TO SPRAY (execution, in order):
-//   1. Awake() remembers the boat's position and builds the 4 emitters.
-//   2. Every frame, Update() measures how far the ROOT moved since last
-//      frame and divides by deltaTime -> the boat's real speed in m/s.
-//      (It reads the root, not Boat_Visuals, so the bobbing motion does
-//      NOT count as speed. At Home the root stands still -> speed 0.)
-//   3. Speed is smoothed, then divided by maxSpeed -> throttle 0..1.
-//      Throttle 0 = no spray. Throttle 1 (cruise 12 m/s) = full spray.
-//   4. Each emitter's rateOverTime is set to its rate * throttle.
-//   5. Particles are World-space, so spray stays where it was born and
-//      the boat sails away from it — that is what makes the stern foam
-//      read as a trail behind the boat.
-//   6. A teleport (level reset moves the boat in one frame) is detected
-//      by an impossible speed and ignored — no one-frame burst.
-//   7. When the boat stops (dead, paused, Home) speed falls to 0 and
-//      the spray fades out by itself. Nothing else has to tell it.
-//
-// WHY PARTICLES AND NOT THE OLD WAKE: WakeFoam's pooled discs stacked
-// into a milky blob at a parked stern (rejected 2026-11-03), and
-// WakeTrail's scrolling V texture read as a static sliding print
-// (parked 2026-11-03). Particles are born at the hull, drift in world
-// space and fade — they cannot stack in one spot while the boat moves,
-// and they emit nothing at all while it is parked.
-//
-// WHY A MATERIAL IS REQUIRED: a ParticleSystem built in code has NO
-// material by default, and in URP that renders NOTHING — the particles
-// are born and alive (the Inspector shows the count climbing) but the
-// camera sees no pixels. So every emitter gets SplashParticle.mat
-// (URP Particles/Unlit, transparent, hard round blob texture). If the
-// field is empty, the script builds the same material at runtime.
-//
-// WHY Stop() RIGHT AFTER AddComponent: a new ParticleSystem starts
-// playing on its own (Play On Awake), and changing its duration while
-// it is playing logs an error. Stop() first, configure, then Play().
-//
-// TUNING 2026-11-16 (first pass): the first build DID render — 40
-// particles alive, material correct — but the spray read as faint
-// smudges: the puffs were too small (0.2–0.55 m) and the blob texture
-// faded too softly, so at play-camera distance nothing registered.
-// Fix: puffs roughly doubled (0.5–1.1 m), rates raised, gravity lowered
-// so spray stays above the water longer, and SoftBlob.png given a solid
-// core (full alpha to 45% of the radius, then a falloff) so each puff
-// reads as a white blob with a soft rim instead of a faint haze.
-//
-// TUNING 2026-11-16 (second pass — jagwar: "reads like smoke, not
-// water"): the bigger puffs became a lingering grey cloud around the
-// boat — too big, too soft, too long-lived, hanging in the air. Water
-// spray is the opposite: SMALL hard droplets, fast, gone in a blink.
-// Fix: droplets shrunk to 0.15–0.45 m, life cut to 0.25–0.5 s, gravity
-// raised so they arc and fall back to the water instead of hovering,
-// texture hardened to a crisp disc (solid to 80% of the radius).
-// Side spray now fans UP and OUT at 45° so it shows at the hull edges
-// in the chase view, and the stern foam lies FLAT on the water
-// (Horizontal Billboard) with low gravity, so it reads as a foam trail
-// on the surface instead of a cloud behind the boat.
-//
-// TUNING 2026-11-16 (third pass — jagwar: the bow spray sat ON the
-// boat around the windshield; it must trail BEHIND the bow and slightly
-// DOWN into the water, with more particles and a wider spawn area).
-// Fix: the bow cone now aims BACKWARD and ~20° DOWN (rotation 110°
-// about X) so the spray flies back along the hull and lands in the
-// water beside it, instead of forward over the deck. Bow rate raised
-// to 200 and the cone widened (angle 40°, radius 0.6) so the fan is
-// denser and broader. Bow emitter lowered to y 0.15, right at the
-// waterline where the bow meets the water.
-//
-// TEST SWITCH: tick alwaysEmit to see full spray on a parked boat.
-// Untick it after the test — otherwise the boat sprays at Home too.
+
 public class BoatSplash : MonoBehaviour
 {
     [Header("Spray material — SplashParticle.mat (URP Particles/Unlit)")]
@@ -112,12 +39,36 @@ public class BoatSplash : MonoBehaviour
     // One shared material + texture for every emitter on every boat.
     private static Material _fallbackMaterial;
     private static Texture2D _fallbackTexture;
+    private Health boatHeath;
 
     private void Awake()
     {
         _lastPosition = transform.position;
         BuildEmitters();
+        boatHeath = GetComponent<Health>();
     }
+
+    void OnEnable()
+    {
+        if(boatHeath != null)
+        {
+            boatHeath.OnDied += HandleHealthChanged;
+        }
+    }
+    void OnDisable()
+    {
+        if(boatHeath != null)
+        {
+            boatHeath.OnDied -= HandleHealthChanged;
+        }
+    }
+
+
+    void HandleHealthChanged()
+    {
+        GetComponent<BoatSplash>().enabled = false;
+    }
+
 
     private void BuildEmitters()
     {

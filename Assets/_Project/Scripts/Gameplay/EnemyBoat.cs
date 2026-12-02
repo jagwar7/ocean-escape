@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public sealed class EnemyBoat : EnemyVehicle
@@ -171,6 +172,8 @@ public sealed class EnemyBoat : EnemyVehicle
     protected override void EnterDead()
     {
         _boatJumpModeActive = true;
+        Destroy(FireVFX, 1f);
+        GetComponent<BoatSplash>().enabled = false;
         base.EnterDead();
     }
 

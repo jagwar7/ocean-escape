@@ -15,4 +15,5 @@ MonoBehaviour:
   _idleDuration: 4
   _shootingDuration: 2
   _fireRate: 0.4
+  _deathSFX: {fileID: 8300000, guid: 4244bba05742547c0ab925ba65939bf5, type: 3}
   WeaponPrefab: {fileID: 1299476119354030321, guid: efb3e6aecd7d041799f889d89f469435, type: 3}

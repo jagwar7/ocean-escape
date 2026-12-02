@@ -221,6 +221,10 @@ public class EnemyPirate : MonoBehaviour
         if (boat != null) boat.OnPirateDied();
         EvaluateState(EnemyVehicleState.Dead);  // SET BOAT AS DEAD
         ChangeState(PirateState.Dead); // SET PIRATE DEAD
+        if(AudioManager.Instance != null && pirateConfig._deathSFX != null)
+        {
+            // AudioManager.Instance.PlaySFX(pirateConfig._deathSFX, 0.3f);
+        }
 
         Destroy(gameObject, 4f);
     }

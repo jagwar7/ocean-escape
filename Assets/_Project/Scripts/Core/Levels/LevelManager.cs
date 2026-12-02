@@ -135,9 +135,9 @@ public class LevelManager : MonoBehaviour
                 highestUnlocked = HighestUnlocked
             });
         }
-        Debug.Log($"<color=purple> CURRENT: {CurrentLevel}, FINSISHED : {finished},  UNLOCKED: {HighestUnlocked}");
-
         EventBus.Broadcast(new OnLevelCompleted(finished, CurrentLevelConfig.cashAmount, CurrentLevelConfig.diamondAmount));
+        CurrencyWallet.Instance.AddCash(CurrentLevelConfig.cashAmount);
+        CurrencyWallet.Instance.AddDiamond(CurrentLevelConfig.diamondAmount);
         GameManager.Instance.CompleteLevel();
     }
     // --------------------------------------------------------------------------------
