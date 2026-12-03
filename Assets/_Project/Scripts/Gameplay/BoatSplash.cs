@@ -41,35 +41,53 @@ public class BoatSplash : MonoBehaviour
     private static Texture2D _fallbackTexture;
     private Health boatHeath;
 
+
+
+    
     private void Awake()
     {
         _lastPosition = transform.position;
         BuildEmitters();
-        boatHeath = GetComponent<Health>();
+        
+        // Searches self, children, and parents in case Health isn't on the root
+        boatHeath = GetComponent<Health>() 
+                ?? GetComponentInChildren<Health>() 
+                ?? GetComponentInParent<Health>();
+
+        if (boatHeath == null)
+        {
+            Debug.LogError($"[BoatSplash] Health component missing on {gameObject.name}", this);
+        }
     }
 
-    void OnEnable()
+    private void OnEnable()
     {
-        if(boatHeath != null)
-        {
+        if (boatHeath != null)
             boatHeath.OnDied += HandleHealthChanged;
-        }
     }
-    void OnDisable()
+
+    private void OnDisable()
     {
-        if(boatHeath != null)
-        {
+        if (boatHeath != null)
             boatHeath.OnDied -= HandleHealthChanged;
-        }
     }
 
-
-    void HandleHealthChanged()
+    private void HandleHealthChanged()
     {
-        GetComponent<BoatSplash>().enabled = false;
+        Debug.Log($"[BoatSplash] {gameObject.name} died — stopping splash emitters.");
+        
+        // 1. Force emission rates to 0 immediately (otherwise Unity keeps emitting at the last rate)
+        SetThrottle(0f);
+
+        // 2. Stop the child ParticleSystems cleanly
+        foreach (var ps in GetComponentsInChildren<ParticleSystem>())
+        {
+            ps.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+        }
+
+        // 3. Stop Update() from calculating speed again
+        enabled = false;
     }
-
-
     private void BuildEmitters()
     {
         _emissions = new ParticleSystem.EmissionModule[4];

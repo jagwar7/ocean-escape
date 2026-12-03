@@ -14,6 +14,7 @@ public class GameManager : MonoBehaviour
         }
         Instance = this;
         Application.targetFrameRate = 60;
+        // SaveSystem.DeleteAll();
     }
 
     private void Start()
@@ -42,6 +43,7 @@ public class GameManager : MonoBehaviour
     {
         if (CurrentState == GameState.Playing)
         {
+            Time.timeScale = 0f;
             SetState(GameState.Paused);
         }
     }
@@ -50,6 +52,7 @@ public class GameManager : MonoBehaviour
     {
         if (CurrentState == GameState.Paused)
         {
+            Time.timeScale = 1f;
             SetState(GameState.Playing);
         }
     }

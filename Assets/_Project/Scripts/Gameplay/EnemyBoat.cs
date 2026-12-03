@@ -122,7 +122,7 @@ public sealed class EnemyBoat : EnemyVehicle
                 continue;
             }
 
-            pirate.Init(this, crew.role, IsRightSide ? HandState.Right : HandState.Left, boatType);
+            pirate.Init(this, crew.role, IsRightSide ? HandState.Right : HandState.Left, boatType, crew.pirateConfig);
             crews.Add(pirate);
         }
     }

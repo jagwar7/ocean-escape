@@ -30,6 +30,7 @@ public class PlayerController : MonoBehaviour, IResettable
     public bool IsTouching;
 
     public event Action OnShotFired;
+    public event Action OnReloadStarted;
     public event Action<Transform> OnPlayerReset;
     public Vector3 CurrentAimPosition { get; private set; }
     public Transform CurrentTarget { get; private set; }
@@ -165,7 +166,9 @@ public class PlayerController : MonoBehaviour, IResettable
 
     public void OnWeaponReload()
     {
+        OnReloadStarted?.Invoke();
         EventBus.Broadcast(new OnWeaponReload());
+        
     }
     // --------------------------------------------------------------------------------------------------------------------------------
 

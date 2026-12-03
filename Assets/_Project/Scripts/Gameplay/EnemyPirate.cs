@@ -101,12 +101,13 @@ public class EnemyPirate : MonoBehaviour
 
     // ————————————————————————————————————————————————————————————————————————
     // WILL BE CALLED BY BOAT BASED ON BOAT CONFIG -----
-    public void Init(EnemyBoat owner, PirateRole role, HandState handState, BoatType boatType)
+    public void Init(EnemyBoat owner, PirateRole role, HandState handState, BoatType boatType, PirateConfig pirateConfig)
     {
         boat = owner;
         Role = role;
         this.boatType = boatType;
         this.handState = handState;
+        this.pirateConfig = pirateConfig;
         SpawnWeapon();
     }
     // ————————————————————————————————————————————————————————————————————————
