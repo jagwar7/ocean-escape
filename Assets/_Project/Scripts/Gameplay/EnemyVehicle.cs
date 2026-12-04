@@ -68,7 +68,7 @@ public abstract class EnemyVehicle : MonoBehaviour
     {
         Id = id;
     }
-    public virtual void AssignSlot(float laneOffset, float slotDistance) { }
+    public abstract void AssignSlot(float laneOffset, float slotDistance);
 
 
 
