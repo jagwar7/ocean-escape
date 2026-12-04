@@ -13,6 +13,7 @@ public class BoatConfig : ScriptableObject
         [Tooltip("The pirate prefab that rides in this seat")]
         public GameObject piratePrefab;
         public PirateRole role = PirateRole.Gunner;
+        public PirateConfig pirateConfig;
     }
 
     [Tooltip("Drag all the enemy crew prefab objects")]

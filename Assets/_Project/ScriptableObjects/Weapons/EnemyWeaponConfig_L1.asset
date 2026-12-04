@@ -18,6 +18,7 @@ MonoBehaviour:
   ReloadTime: 2
   BulletSpeed: 200
   ParticleDuration: 1
+  SFX_Volume: 0.15
   MuzzleFlashParticle: {fileID: 3626154111238056502, guid: d1dc2ca90b5234e31acc6a3c9140a9b3, type: 3}
   BulletPrefab: {fileID: 7210392346409140921, guid: a17c6f53024364717b541b21ff6b2e58, type: 3}
-  ShotClip: {fileID: 21300000, guid: 1e749c03320ab4641958cb0b11300300, type: 3}
+  ShotClip: {fileID: 8300000, guid: e0658c6991cff451d9aa59126860e65f, type: 3}

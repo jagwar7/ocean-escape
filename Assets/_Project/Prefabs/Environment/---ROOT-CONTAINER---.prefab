@@ -140,7 +140,7 @@ MonoBehaviour:
   mainCamera: {fileID: 0}
   enmeyLayer:
     serializedVersion: 2
-    m_Bits: 1152
+    m_Bits: 1664
   environmentLayer:
     serializedVersion: 2
     m_Bits: 256
@@ -2724,6 +2724,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7697423862785667064}
   - component: {fileID: 6786751807248605925}
+  - component: {fileID: 7868751196827214728}
   m_Layer: 0
   m_Name: CurrencyBar_Holder
   m_TagString: Untagged
@@ -2760,6 +2761,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3752374379420799111}
   m_CullTransparentMesh: 1
+--- !u!114 &7868751196827214728
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3752374379420799111}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47705f6de9c2c49449cf8cebad69f766, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CurrencyBanner
+  cashAmountTXT: {fileID: 1859312355511885287}
+  diamonAmountTXT: {fileID: 4587670287424621264}
 --- !u!1 &3912048936065791163
 GameObject:
   m_ObjectHideFlags: 0
@@ -5873,6 +5888,7 @@ GameObject:
   - component: {fileID: 2592266148845851427}
   - component: {fileID: 7818974442525583284}
   - component: {fileID: 901802735556141460}
+  - component: {fileID: 7612918327345128909}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -5907,6 +5923,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc65b1a1e8b7743fd95f8c8f0ddd81bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+  _backgroundMusic: {fileID: 8300000, guid: 2d08fd13bde034bb49961026c7ed4ad2, type: 3}
 --- !u!114 &7826188774632365044
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6041,6 +6058,18 @@ MonoBehaviour:
   sensitivity: 1
   IsTouchAndHold: 0
   holdTimer: 0.5
+--- !u!114 &7612918327345128909
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8282437744781055121}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f7eebf16343a4a8699ac82c8c93e478, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CurrencyWallet
 --- !u!1 &8325696069948622019
 GameObject:
   m_ObjectHideFlags: 0
