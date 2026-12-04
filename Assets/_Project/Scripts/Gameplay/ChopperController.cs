@@ -1,6 +1,7 @@
+using System;
 using UnityEngine;
 
-public sealed class ChopperController : EnemyVehicle
+public sealed class EnemyHelicopter : EnemyVehicle
 {
     [Header("Chopper Properties")]
     [SerializeField] private Transform bladeMotor;
@@ -40,6 +41,11 @@ public sealed class ChopperController : EnemyVehicle
         }
     }
 
+    public override void AssignSlot(float laneOffset, float slotDistance)
+    {
+        distanceOffset = slotDistance;
+    }
+
     protected override void Update()
     {
         if (CurrentState != EnemyVehicleState.Dead)
@@ -63,16 +69,6 @@ public sealed class ChopperController : EnemyVehicle
         SpinBarrel();
         MoveCloserToPlayer();
     }
-
-
-    public override void AssignSlot(float laneOffset, float slotDistance)
-    {
-        // this.laneOffset = laneOffset;
-        // this.slotDistance = slotDistance;
-    }
-
-
-
 
     // =======================================================================================
     // HANDLE MOVEMENT
@@ -117,12 +113,6 @@ public sealed class ChopperController : EnemyVehicle
     }
     // =======================================================================================
 
-
-
-
-
-
-
     // =======================================================================================
     // MOTOR AND BARREL SPIN
     void SpinMotor()
@@ -144,12 +134,6 @@ public sealed class ChopperController : EnemyVehicle
         TryShoot();
     }
     // =======================================================================================
-
-
-
-
-
-
 
     // =======================================================================================
     // HANDLE SHOOTING
@@ -192,12 +176,6 @@ public sealed class ChopperController : EnemyVehicle
         return aimPosition;
     }
     // =======================================================================================
-
-
-
-
-
-
 
     // =======================================================================================
     // DEATH PHYSICS — the chopper falls out of the sky

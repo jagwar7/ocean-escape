@@ -101,6 +101,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   bloodSplash: {fileID: 0}
+  objectHitClip1: {fileID: 8300000, guid: 0bc63a5930a4845c58fd3fd1f9bda862, type: 3}
+  objectHitClip2: {fileID: 8300000, guid: b4af894d1b060469194e332930948064, type: 3}
 --- !u!1001 &6928059593162161807
 PrefabInstance:
   m_ObjectHideFlags: 0

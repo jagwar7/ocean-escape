@@ -49,4 +49,27 @@ public static class SaveSystem{
     public static string GetPath(string key){
         return Path.Combine(Application.persistentDataPath, key+".json");
     }
+
+    public static void DeleteAll()
+    {
+        try
+        {
+            string[] saveFiles = Directory.GetFiles(Application.persistentDataPath, "*.json");
+            foreach (string file in saveFiles)
+            {
+                try
+                {
+                    File.Delete(file);
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning($"SaveSystem: could not delete '{file}'. Error : {e.Message}");
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            Debug.LogWarning($"SaveSystem: could not delete all saves. Error : {e.Message}");
+        }
+    }
 }

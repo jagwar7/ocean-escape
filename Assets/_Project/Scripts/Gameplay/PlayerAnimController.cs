@@ -31,6 +31,7 @@ public class PlayerAnimController : MonoBehaviour
         {
             player.OnStateChanged += OnPlayerStateChanged;
             player.OnPlayerReset += ResetAnimController;
+            player.OnReloadStarted += OnWeaponReload;
             ResetAnimController(player.PlayerBody);
         }
     }
@@ -41,11 +42,20 @@ public class PlayerAnimController : MonoBehaviour
         {
             player.OnStateChanged -= OnPlayerStateChanged;
             player.OnPlayerReset -= ResetAnimController;
+            player.OnReloadStarted -= OnWeaponReload;
         }
     }
     // ————————————————————————————————————————————————————————————————————————
 
 
+
+
+
+
+    void OnWeaponReload ()
+    {
+        ResetAnimController(player.PlayerBody);
+    }
 
 
 

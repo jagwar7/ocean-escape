@@ -68,7 +68,7 @@ public abstract class EnemyVehicle : MonoBehaviour
     {
         Id = id;
     }
-    public virtual void AssignSlot(float laneOffset, float slotDistance) { }
+    public abstract void AssignSlot(float laneOffset, float slotDistance);
 
 
 
@@ -122,7 +122,8 @@ public abstract class EnemyVehicle : MonoBehaviour
             blastEffect.transform.position = new Vector3(transform.position.x, 
                                                         transform.position.y + 1.5f, 
                                                         transform.position.z);
-            Destroy(blastEffect, 4.9f);
+            
+            Destroy(blastEffect, 1f);
         }
         if(explosionSFX != null)
         {

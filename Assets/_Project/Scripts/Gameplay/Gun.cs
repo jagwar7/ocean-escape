@@ -133,7 +133,7 @@ public class Gun : MonoBehaviour, IWeapon
     public bool PlayFireSound()
     {
         if(AudioManager.Instance == null || Config.ShotClip == null) return false;
-        AudioManager.Instance.PlaySFX(Config.ShotClip);
+        AudioManager.Instance.PlaySFX(Config.ShotClip, Config.SFX_Volume);
         return true;
     }
     // ----------------------------------------------------------------------------------------------------

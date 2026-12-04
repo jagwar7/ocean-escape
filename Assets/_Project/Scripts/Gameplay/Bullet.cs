@@ -8,9 +8,12 @@ public class Bullet : MonoBehaviour
     private Rigidbody rb;
     private bool didHit;
     private TrailRenderer bulletTrail;
-
+    
+    [Header("Bullet Hit Configurations")]
     [SerializeField] private LayerMask layerMask;
     [SerializeField] private GameObject bloodSplash;
+    [SerializeField] private AudioClip objectHitClip1;
+    [SerializeField] private AudioClip objectHitClip2;
 
     void Awake()
     {
@@ -51,7 +54,7 @@ public class Bullet : MonoBehaviour
                 targetHealth = hitInfo.collider.GetComponentInParent<Health>();
                 
             bool isHeadshot = hitInfo.collider.gameObject.layer == LayerMask.NameToLayer("Head");
-
+            // bool isObjectHit = hitInfo.collider.gameObject.layer == LayerMask.NameToLayer("HitObject");
             if (targetHealth != null)
                 ApplyHit(targetHealth, isHeadshot);
 
@@ -80,7 +83,7 @@ public class Bullet : MonoBehaviour
         // THEN IT MOVED TO THE QUEUE
         // ---> NO NEED TO MOVE BACK AGAIN
         if (didHit) return;
-
+        // PlayBulletHitAudio();
         BackToQueue();
     }
     // -----------------------------------------------------------
@@ -92,7 +95,7 @@ public class Bullet : MonoBehaviour
 
     // -----------------------------------------------------------
     // APPLY BULLET DAMAGE TO TARGET HEALTH
-    private bool ApplyHit(Health targetHealth, bool isHeadshot = false)
+    private bool ApplyHit(Health targetHealth, bool isHeadshot = false, bool isHitObject=false)
     {
         if (didHit) return false;
         if (targetHealth == null) return false;
@@ -105,6 +108,7 @@ public class Bullet : MonoBehaviour
 
         targetHealth.TakeDamage(isHeadshot? 999f : damageValue);
         TrySpawnBloodSplash(targetHealth);
+        // if(isHitObject) PlayBulletHitAudio();
         return true;
     }
     // -----------------------------------------------------------
@@ -149,4 +153,19 @@ public class Bullet : MonoBehaviour
     }
     // -----------------------------------------------------------
 
+
+
+
+    // -----------------------------------------------------------
+    // PLAY BULLET HIT AUDIO CLIP
+    private bool PlayBulletHitAudio()
+    {
+        if(objectHitClip1 == null || objectHitClip2 == null) return false;
+        if(AudioManager.Instance == null) return false;
+
+        int randomAudioVal = Random.Range(0,2);
+
+        AudioManager.Instance.PlaySFX(randomAudioVal == 0 ? objectHitClip1 : objectHitClip2);
+        return true;
+    }
 }

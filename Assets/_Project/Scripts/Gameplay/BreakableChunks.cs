@@ -28,14 +28,14 @@ public class BreakableChunks : MonoBehaviour
 
     void HandleExplosion()
     {
-        foreach(Rigidbody rb in chunkRigids)
+        foreach (Rigidbody rb in chunkRigids)
         {
             rb.transform.SetParent(null);
             rb.isKinematic = false;
             rb.WakeUp();
 
             Vector3 direction = rb.position - transform.position;
-            if(direction != Vector3.zero)
+            if (direction == Vector3.zero)
             {
                 direction = Random.onUnitSphere;
             }
@@ -45,7 +45,7 @@ public class BreakableChunks : MonoBehaviour
             }
             rb.AddForce(direction * 5f + Vector3.up * 3f, ForceMode.Impulse);
             rb.AddTorque(Random.insideUnitSphere * 5f, ForceMode.Impulse);
-            Destroy(rb, 6f);
+            Destroy(rb.gameObject, 6f);
         }
     }
 }

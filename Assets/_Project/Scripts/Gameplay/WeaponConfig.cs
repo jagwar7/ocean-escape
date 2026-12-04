@@ -11,6 +11,7 @@ public class WeaponConfig : ScriptableObject
     public float ReloadTime = 2f;
     public float BulletSpeed = 50f;
     public float ParticleDuration = 1f;
+    public float SFX_Volume = 0.5f;
 
     public ParticleSystem MuzzleFlashParticle;
     public GameObject BulletPrefab;

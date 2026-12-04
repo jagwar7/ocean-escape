@@ -6,6 +6,7 @@ public class PirateConfig : ScriptableObject
     [SerializeField] private float _idleDuration;
     [SerializeField] private float _shootingDuration;
     [SerializeField] private float _fireRate;
+    public AudioClip _deathSFX;
     public GameObject WeaponPrefab;
 
 
