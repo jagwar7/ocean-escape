@@ -15,11 +15,11 @@ public class LevelCompletePanel : MonoBehaviour
 
     void OnEnable()
     {
-        if(LevelManager.Instance != null)
-            UpdateTextUI(LevelManager.Instance.CurrentLevel);
-            UpdateRewardUI(LevelManager.Instance.CurrentLevelConfig);
+        // if(LevelManager.Instance != null)
+        //     UpdateTextUI(LevelManager.Instance.CurrentLevel);
+        //     UpdateRewardUI(LevelManager.Instance.CurrentLevelConfig);
 
-        EventBus.Subscribe<OnLevelCompleted>(OnLevelCompleted);
+        // EventBus.Subscribe<OnLevelCompleted>(OnLevelCompleted);
 
     }
 
@@ -47,14 +47,14 @@ public class LevelCompletePanel : MonoBehaviour
         }
     }
 
-    private void UpdateRewardUI(LevelConfig currentLevelConfig)
-    {
-        if(currentLevelConfig == null) return;
-        if(currentLevelConfig.cashAmount > 0)
-            ShowCashReward(currentLevelConfig.cashAmount);
-        if(currentLevelConfig.diamondAmount > 0)
-            ShowDiamonReard(currentLevelConfig.diamondAmount);
-    }
+    // private void UpdateRewardUI(LevelConfig currentLevelConfig)
+    // {
+    //     if(currentLevelConfig == null) return;
+    //     if(currentLevelConfig.cashAmount > 0)
+    //         ShowCashReward(currentLevelConfig.cashAmount);
+    //     if(currentLevelConfig.diamondAmount > 0)
+    //         ShowDiamonReard(currentLevelConfig.diamondAmount);
+    // }
 
     private void ShowCashReward(int cashAmount)
     {

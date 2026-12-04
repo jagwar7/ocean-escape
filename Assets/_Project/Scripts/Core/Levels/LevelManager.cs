@@ -1,22 +1,16 @@
 using System;
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class LevelManager : MonoBehaviour
 {
     public static LevelManager Instance { get; private set; }
 
-    [Header("LEVEL CONFIG SETUP")]
-    [Tooltip("Drag and drop LevelConfig scriptable objects here in the order you want them to be played.")]
-    [SerializeField] private List<LevelConfig> levelConfigs = new List<LevelConfig>();
-
     public int CurrentLevel { get; private set; }
     public int HighestUnlocked { get; private set; }
     public int CompletedLevelCount => HighestUnlocked - 1;
-    public int LevelCount => levelConfigs.Count;
-    public bool HasNextLevel => CurrentLevel >= 1 && LevelCount > 0;
-    public LevelConfig CurrentLevelConfig { get; private set; }
+    public int LevelCount => levelProvider != null ? levelProvider.LevelCount : 0;
+    public bool HasNextLevel => CurrentLevel >= 1 && CurrentLevel < LevelCount;
 
     [Serializable]
     private class LevelProgress
@@ -25,6 +19,8 @@ public class LevelManager : MonoBehaviour
     }
 
     private const string LevelProgressKey = "level.progress";
+
+    private ILevelProvider levelProvider;
 
     private void Awake()
     {
@@ -49,6 +45,15 @@ public class LevelManager : MonoBehaviour
         EventBus.Unsubscribe<OnGameStateChanged>(OnGameStateChanged);
     }
 
+    public void RegisterProvider(ILevelProvider provider)
+    {
+        if (levelProvider != null && levelProvider != provider)
+        {
+            Debug.LogWarning("[LevelManager] Level provider replaced. Only one provider should register.");
+        }
+        levelProvider = provider;
+    }
+
     private void OnGameStateChanged(OnGameStateChanged e)
     {
         // ON MAIN MENU ---> SETUP LEVEL
@@ -64,7 +69,7 @@ public class LevelManager : MonoBehaviour
 
 
 
-    // --------------------------------------------------------------------------------
+    // ————————————————————————————————————————
     /// <summary>
     /// This function will be called by the Play button on the Home screen.
     /// </summary>
@@ -82,7 +87,7 @@ public class LevelManager : MonoBehaviour
         }
         if (LevelCount == 0)
         {
-            Debug.LogWarning("[LevelManager] No LevelConfigs assigned in the Inspector.");
+            Debug.LogWarning("[LevelManager] No level provider registered, or it has no levels.");
             return;
         }
         if (level > HighestUnlocked)
@@ -91,7 +96,7 @@ public class LevelManager : MonoBehaviour
             return;
         }
 
-        if (CurrentLevel != level || CurrentLevelConfig == null)
+        if (CurrentLevel != level)
         {
             if (!StageLevel(level)) return;
         }
@@ -99,16 +104,12 @@ public class LevelManager : MonoBehaviour
         GameManager gm = GameManager.Instance;
         if (gm == null) return;
 
-        if (gm.CurrentState == GameState.Paused)
+        if (gm.CurrentState != GameState.Playing)
         {
-            gm.ResumeGame();
-        }
-        else if (gm.CurrentState != GameState.Playing)
-        {
-            StartCoroutine(PlayCoroutine(gm));
+            StartCoroutine(PlayCoroutine(gm, level));
         }
     }
-    // --------------------------------------------------------------------------------
+    // ————————————————————————————————————————
 
 
 
@@ -116,7 +117,7 @@ public class LevelManager : MonoBehaviour
 
 
 
-    // --------------------------------------------------------------------------------
+    // ————————————————————————————————————————
     /// <summary>
     /// THIS FUNCTION WILL BROADCAST LEVEL COMPLETE, SAVE CURRENT UNCLOCKED LEVEL 
     /// </summary>
@@ -124,8 +125,11 @@ public class LevelManager : MonoBehaviour
     {
         if (CurrentLevel == 0) return;
         if (GameManager.Instance == null || GameManager.Instance.CurrentState != GameState.Playing) return;
+        if (!TryGetProvider(out ILevelProvider provider)) return;
 
         int finished = CurrentLevel;
+        int cashAmount = provider.GetCashReward(finished);
+        int diamondAmount = provider.GetDiamondReward(finished);
 
         if (finished == HighestUnlocked)
         {
@@ -135,12 +139,12 @@ public class LevelManager : MonoBehaviour
                 highestUnlocked = HighestUnlocked
             });
         }
-        EventBus.Broadcast(new OnLevelCompleted(finished, CurrentLevelConfig.cashAmount, CurrentLevelConfig.diamondAmount));
-        CurrencyWallet.Instance.AddCash(CurrentLevelConfig.cashAmount);
-        CurrencyWallet.Instance.AddDiamond(CurrentLevelConfig.diamondAmount);
+        EventBus.Broadcast(new OnLevelCompleted(finished, cashAmount, diamondAmount));
+        CurrencyWallet.Instance.AddCash(cashAmount);
+        CurrencyWallet.Instance.AddDiamond(diamondAmount);
         GameManager.Instance.CompleteLevel();
     }
-    // --------------------------------------------------------------------------------
+    // ————————————————————————————————————————
 
 
 
@@ -162,40 +166,32 @@ public class LevelManager : MonoBehaviour
     }
 
     /// <summary>
-    /// SETUP LEVEL BASED ON LEVEL CONFIGURATIONS
+    /// SETUP LEVEL THROUGH THE REGISTERED PROVIDER
     /// </summary>
     private bool StageLevel(int level)
     {
-        if (LevelCount == 0)
+        if (!TryGetProvider(out ILevelProvider provider)) return false;
+        if (level < 1 || level > provider.LevelCount)
         {
-            Debug.LogWarning("[LevelManager] No LevelConfigs assigned in the Inspector.");
+            Debug.LogWarning($"[LevelManager] Level {level} is outside 1..{provider.LevelCount}.");
             return false;
         }
 
-
-        // GET LAST LEVEL FROM LEVEL CONFIG LIST
-        LevelConfig config = levelConfigs[(level - 1) % LevelCount];
-        Debug.Log($"STAGE LEVEL: LEVEL COUNT ----- {levelConfigs.Count}");
-        if (config == null)
-        {
-            Debug.LogWarning($"[LevelManager] Config slot for level {level} is empty.");
-            return false;
-        }
-
-        if (SpawnManager.Instance == null)
-        {
-            Debug.LogWarning("[LevelManager] SpawnManager is missing from the scene.");
-            return false;
-        }
-
-        Debug.Log($"LEVEL STAGE FINISHED:");
-
-        SpawnManager.Instance.Apply(config);
-        CurrentLevelConfig = config;
+        provider.StageLevel(level);
         CurrentLevel = level;
 
         EventBus.Broadcast(new OnLevelLoaded(CurrentLevel));
         return true;
+    }
+
+    private bool TryGetProvider(out ILevelProvider provider)
+    {
+        provider = levelProvider;
+        if (provider == null)
+        {
+            Debug.LogWarning("[LevelManager] No level provider registered. The game side must call RegisterProvider in Awake.");
+        }
+        return provider != null;
     }
 
 
@@ -205,14 +201,29 @@ public class LevelManager : MonoBehaviour
     {
         HighestUnlocked = 1;
         SaveSystem.Save(LevelProgressKey, new LevelProgress { highestUnlocked = 1 });
+        CurrentLevel = 0;
+
+        if (GameManager.Instance != null && GameManager.Instance.CurrentState == GameState.MainMenu)
+        {
+            StageLevel(HighestUnlocked);
+        }
         Debug.Log("[LevelManager] Progress reset to Level 1.");
     }
 
 
-    private IEnumerator PlayCoroutine(GameManager gm)
+    private IEnumerator PlayCoroutine(GameManager gm, int level)
     {
-        
-        yield return new WaitForSeconds(0.25f);
-        gm.StartPlaying();
+        yield return new WaitForSecondsRealtime(0.25f);
+        if (gm == null) yield break;
+        if (CurrentLevel != level) yield break;
+        if (gm.CurrentState == GameState.Playing) yield break;
+        if (gm.CurrentState == GameState.Paused)
+        {
+            gm.ResumeGame();
+        }
+        else
+        {
+            gm.StartPlaying();
+        }
     }
 }
